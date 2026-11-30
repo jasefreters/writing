@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waratah Base Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Nunito:wght@500;700;800;900&family=Special+Elite&display=swap">
+<style>
+/* Layout: one fixed 1600x900 board "stage", scaled to fit any screen. Mission track along the top, content in the middle, controls along the bottom. */
+:root{
+  color-scheme: light;
+  --night:#1B2440;      /* deep navy: space, frame */
+  --night-2:#24305a;
+  --rust:#B5452A;       /* rust red: Mars, Surface route */
+  --apricot:#E8A36C;    /* dusty apricot: sand, highlights */
+  --teal:#2FA4A0;       /* oxygen teal: Dome route, "go" */
+  --yellow:#F2C230;     /* warning yellow: alerts, timer */
+  --paper:#F4EFE6;      /* off-white panels */
+  --paper-2:#EAE2D4;
+  --ink:#15203A;        /* text on paper */
+  --ink-soft:#4B5675;
+  --line:#CFC4B2;
+  --danger:#C23B22;
+  --display:"Saira Stencil One", "Arial Black", Impact, sans-serif;
+  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  --log:"Special Elite", "Courier New", Courier, monospace;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--night);color:var(--paper);font-family:var(--body);overflow:hidden}
+*{box-sizing:border-box}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none;
+  background:
+    radial-gradient(1200px 500px at 70% 120%, #6b2a1d 0%, transparent 60%),
+    radial-gradient(900px 400px at 10% -10%, #2c3a6b 0%, transparent 60%),
+    var(--night);
+  border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px #2d3a63}
+#stars{position:absolute;inset:0;pointer-events:none;opacity:.7}
+
+/* ---------- top bar ---------- */
+.topbar{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:center;gap:22px;padding:0 28px;z-index:5}
+.homebtn{display:flex;align-items:center;gap:10px;background:transparent;border:2px solid #3a4778;color:var(--paper);border-radius:14px;padding:10px 18px;font-weight:800;font-size:20px}
+.homebtn:hover{border-color:var(--apricot)}
+.lessontag{font-family:var(--display);font-size:26px;color:var(--apricot);letter-spacing:.04em;white-space:nowrap}
+.track{flex:1;display:flex;align-items:center;min-width:0}
+.track ol{list-style:none;margin:0;padding:0;display:flex;flex:1;align-items:center}
+.track li{flex:1;display:flex;align-items:center;min-width:0}
+.track li:not(:last-child)::after{content:"";flex:1;height:3px;margin:0 6px;background:repeating-linear-gradient(90deg,#55608a 0 8px,transparent 8px 14px)}
+.track li.done:not(:last-child)::after{background:repeating-linear-gradient(90deg,var(--teal) 0 8px,transparent 8px 14px)}
+.node{display:flex;align-items:center;gap:8px;background:transparent;border:0;color:#9aa3c4;font-weight:800;font-size:17px;padding:4px;white-space:nowrap}
+.node .dot{width:30px;height:30px;border-radius:50%;border:3px solid #55608a;display:grid;place-items:center;font-size:15px;color:#9aa3c4;flex:none}
+.track li.done .dot{border-color:var(--teal);background:var(--teal);color:var(--night)}
+.track li.now .dot{border-color:var(--yellow);background:var(--yellow);color:var(--night);box-shadow:0 0 0 6px rgba(242,194,48,.22)}
+.track li.now .node{color:var(--paper)}
+.node .lbl{display:none}
+.track li.now .node .lbl{display:inline}
+
+/* ---------- content ---------- */
+#screen{position:absolute;left:28px;right:28px;top:96px;bottom:92px}
+.fade{animation:rise .35s ease both}
+@keyframes rise{from{opacity:.0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+h1,h2,h3{margin:0;text-wrap:balance}
+.eyebrow{font-weight:900;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--apricot)}
+.panel .eyebrow{color:var(--rust)}
+.display{font-family:var(--display);letter-spacing:.02em;font-weight:400}
+
+/* ---------- bottom bar ---------- */
+.bottombar{position:absolute;left:0;right:0;bottom:0;height:88px;display:flex;align-items:center;gap:14px;padding:0 28px;z-index:5}
+.ctl{display:flex;align-items:center;gap:10px;background:#26325c;border:2px solid #3a4778;color:var(--paper);border-radius:16px;padding:12px 20px;font-weight:800;font-size:20px}
+.ctl:hover{border-color:var(--apricot)}
+.ctl[aria-pressed="true"]{background:var(--apricot);color:var(--night);border-color:var(--apricot)}
+.ctl svg{width:24px;height:24px}
+.spacer{flex:1}
+.navbtn{background:var(--yellow);color:var(--night);border:0;border-radius:16px;padding:14px 28px;font-weight:900;font-size:22px;display:flex;align-items:center;gap:10px}
+.navbtn.back{background:#26325c;color:var(--paper);border:2px solid #3a4778}
+.navbtn:disabled{opacity:.35;cursor:default}
+.keyhint{color:#7d87ad;font-size:15px;font-weight:700}
+
+/* ---------- teacher notes ---------- */
+#notes{position:absolute;left:28px;right:28px;bottom:96px;background:#0f1630;border:2px solid var(--apricot);border-radius:16px;padding:16px 22px;color:#f4efe6;font-size:20px;line-height:1.45;z-index:6;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#notes b{color:var(--apricot)}
+#notes .nh{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:var(--apricot);margin-bottom:6px}
+
+/* ---------- timer ---------- */
+#timer{position:absolute;right:28px;top:100px;z-index:7;background:#0f1630;border:2px solid var(--yellow);border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#timer .ring{width:96px;height:96px;position:relative}
+#timer .ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+#timer .ring .t{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:24px;font-variant-numeric:tabular-nums;color:var(--paper)}
+#timer .presets{display:grid;grid-template-columns:repeat(3,auto);gap:8px}
+#timer .presets button,#timer .tc button{background:#26325c;border:2px solid #3a4778;color:var(--paper);border-radius:10px;padding:6px 10px;font-weight:800;font-size:16px}
+#timer .tc{display:flex;flex-direction:column;gap:8px}
+#timer.ended{animation:flash 0.6s ease 6}
+@keyframes flash{50%{background:var(--yellow)}}
+
+/* ---------- shared bits ---------- */
+.route-mark{display:inline-block;width:26px;height:26px;flex:none}
+.rm-dome{border-radius:50%;background:var(--teal)}
+.rm-surface{background:var(--rust)}
+.rm-orbit{background:var(--night);transform:rotate(45deg) scale(.8)}
+.ican{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700;line-height:1.25}
+.speak{display:inline-flex;align-items:center;gap:8px;background:var(--night);color:var(--paper);border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:18px}
+.speak.on{background:var(--rust)}
+.speak svg{width:22px;height:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--paper-2);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:800;font-size:22px}
+.seg{display:inline-flex;background:var(--paper-2);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:800;font-size:17px;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--night);color:var(--paper)}
+textarea.ideas{width:100%;flex:1;resize:none;border:3px dashed var(--line);border-radius:16px;background:#fffaf2;color:var(--ink);font-family:var(--body);font-size:26px;line-height:1.4;padding:16px 18px}
+textarea.ideas::placeholder{color:#a59b8a}
+
+/* ---------- MENU ---------- */
+.menu{position:absolute;inset:0;display:grid;grid-template-columns:640px 1fr;gap:28px;padding:34px 34px 30px}
+.menu-left{display:flex;flex-direction:column;gap:18px;min-width:0}
+.brand{display:flex;flex-direction:column;gap:6px}
+.brand h1{font-family:var(--display);font-size:78px;line-height:.95;color:var(--paper)}
+.brand .sub{font-size:24px;font-weight:800;color:var(--apricot)}
+.base-art{position:relative;height:300px;border-radius:22px;overflow:hidden;background:linear-gradient(#2a3563,#e8a36c 160%)}
+.base-art svg{position:absolute;inset:0;width:100%;height:100%}
+.rule{border:3px solid var(--yellow);border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:flex-start;background:rgba(242,194,48,.08)}
+.rule .k{font-weight:900;letter-spacing:.14em;font-size:15px;color:var(--yellow);text-transform:uppercase}
+.rule p{margin:4px 0 0;font-size:23px;font-weight:800;line-height:1.3}
+.systems{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sys{background:#26325c;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.sys .n{font-weight:800;font-size:17px;color:#b9c0dc}
+.sys .s{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px}
+.sys .s i{width:14px;height:14px;border-radius:50%;background:var(--teal);display:inline-block}
+.sys.bad{background:#4a1f1a;outline:3px solid var(--danger)}
+.sys.bad .s i{background:var(--danger);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.menu-right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.unit-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.unit-head h2{font-family:var(--display);font-size:44px;color:var(--paper)}
+.unit-head .li{font-size:21px;font-weight:700;color:#c9cfe6;max-width:560px}
+.weeks{display:grid;grid-template-rows:repeat(3,auto);gap:14px;flex:1}
+.week{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:stretch}
+.week .wl{display:flex;flex-direction:column;justify-content:center;border-right:3px solid #3a4778;padding-right:12px}
+.week .wl b{font-family:var(--display);font-size:30px;color:var(--apricot)}
+.week .wl span{font-size:16px;font-weight:800;color:#9aa3c4}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tile{position:relative;text-align:left;border:0;border-radius:18px;padding:14px 14px 16px;min-height:150px;display:flex;flex-direction:column;gap:6px;background:var(--paper);color:var(--ink);box-shadow:0 7px 0 rgba(0,0,0,.25);transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .num{font-family:var(--display);font-size:40px;line-height:1;color:var(--rust)}
+.tile .tt{font-weight:900;font-size:21px;line-height:1.15}
+.tile .st{margin-top:auto;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.tile.locked{background:#26325c;color:#8f98bb;box-shadow:none;cursor:default}
+.tile.locked .num{color:#4b578a}
+.tile.locked .st{color:#6c76a0}
+.tile.locked:hover{transform:none}
+.tile.done{background:#dff1ef}
+.tile.done .st{color:var(--night)}
+.tile.vote{outline:3px dashed var(--apricot);outline-offset:-3px}
+.menu-foot{display:flex;justify-content:space-between;align-items:center;color:#7d87ad;font-weight:700;font-size:16px}
+.menu-foot button{background:transparent;border:0;color:#7d87ad;font-weight:800;font-size:16px;text-decoration:underline}
+
+/* ---------- START screen ---------- */
+.start{position:absolute;inset:0;display:grid;grid-template-columns:1fr 520px;gap:28px}
+.start .main{padding:44px 50px;display:flex;flex-direction:column;gap:22px}
+.start h1{font-family:var(--display);font-size:92px;line-height:.95;color:var(--ink)}
+.li-box{background:var(--night);color:var(--paper);border-radius:18px;padding:18px 22px;font-size:28px;font-weight:800;line-height:1.3}
+.li-box b{color:var(--yellow)}
+.icans{display:flex;flex-direction:column;gap:16px}
+.books{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:22px;font-weight:800;color:var(--ink-soft)}
+.side-art{border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(#2a3563 0%,#8a3b2a 70%,#e8a36c 120%)}
+.side-art svg{position:absolute;inset:0;width:100%;height:100%}
+.side-art .cap{position:absolute;left:24px;right:24px;bottom:22px;font-weight:900;font-size:22px;color:var(--paper);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+
+/* ---------- RADIO (briefing) ---------- */
+.radio{position:absolute;inset:0;display:grid;grid-template-columns:1fr 470px;gap:24px}
+.radio .msg{background:#0f1630;border:3px solid #3a4778;border-radius:22px;padding:30px 36px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.radio .from{display:flex;align-items:center;gap:16px}
+.radio .from .who{font-weight:900;font-size:26px}
+.radio .from .where{font-weight:700;font-size:18px;color:#9aa3c4}
+.wave{display:flex;gap:4px;align-items:center;height:40px}
+.wave i{width:6px;border-radius:3px;background:var(--teal);height:10px}
+.wave.on i{animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}
+@keyframes wv{50%{height:38px}}
+.transcript{font-family:var(--log);font-size:29px;line-height:1.5;color:#e9e3d6;overflow:auto;flex:1}
+.transcript p{margin:0 0 14px}
+.transcript .cue{color:var(--apricot)}
+.transcript mark{background:transparent;color:var(--yellow);border-bottom:3px solid var(--yellow)}
+.tgr{display:flex;flex-direction:column;gap:14px}
+.reveal{text-align:left;border:0;border-radius:20px;padding:18px 20px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;gap:6px;box-shadow:0 7px 0 rgba(0,0,0,.25);min-height:150px}
+.reveal .k{font-family:var(--display);font-size:34px;line-height:1}
+.reveal .q{font-size:20px;font-weight:800;color:var(--ink-soft)}
+.reveal .a{font-size:24px;font-weight:800;line-height:1.3;display:none}
+.reveal.open .a{display:block}
+.reveal.open .q{display:none}
+.reveal.k-threat .k{color:var(--danger)}
+.reveal.k-goal .k{color:var(--teal)}
+.reveal.k-rule{background:var(--yellow)}
+.reveal.k-rule .k{color:var(--night)}
+
+/* ---------- BROCHURE ---------- */
+.broch{position:absolute;inset:0;display:grid;grid-template-columns:1fr 430px;gap:24px}
+.poster{border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:#fffaf2;color:#1d2a4a;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.poster .hero{position:relative;height:250px;background:linear-gradient(180deg,#7fc6e8 0%,#f6c08a 70%,#e58c5a 100%)}
+.poster .hero svg{position:absolute;inset:0;width:100%;height:100%}
+.poster .hero h2{position:absolute;left:34px;top:26px;font-family:var(--body);font-weight:900;font-size:52px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1}
+.poster .hero h2 small{display:block;font-size:26px;font-weight:800;margin-top:8px}
+.poster .body{padding:20px 34px 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;align-content:start;overflow:auto}
+.promise{display:flex;gap:12px;align-items:flex-start;font-size:23px;line-height:1.35}
+.promise .pn{flex:none;width:36px;height:36px;border-radius:50%;background:#1d8fb8;color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}
+.promise b{color:#1d8fb8}
+.promise.full{grid-column:1/-1}
+.slogan{grid-column:1/-1;font-style:italic;font-weight:800;font-size:25px;color:#c2552c;border-top:2px dashed #e0d2bc;padding-top:10px}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side .panel{padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.side h3{font-size:28px;font-weight:900}
+.side p{margin:0;font-size:22px;line-height:1.4}
+
+/* ---------- WORD PARTS ---------- */
+.words{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;gap:20px}
+.bigwords{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bw{border:0;border-radius:22px;background:var(--paper);color:var(--ink);padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.bw .w{font-size:56px;font-weight:900;letter-spacing:.01em}
+.bw .w span{display:inline-block}
+.bw.split .w span{margin:0 6px;padding:0 8px;border-radius:10px;background:var(--paper-2)}
+.bw.split .w span:first-child{background:#cdeceb}
+.bw .hint{font-size:19px;font-weight:800;color:var(--ink-soft)}
+.wall{background:#26325c;border-radius:22px;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.wall h3{font-family:var(--display);font-size:34px;color:var(--apricot)}
+.parts{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;flex:1}
+.part{border:0;border-radius:18px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;perspective:600px}
+.part .p{font-size:40px;font-weight:900}
+.part .m{font-size:22px;font-weight:800;color:var(--teal);visibility:hidden}
+.part .e{font-size:17px;font-weight:700;color:var(--ink-soft);visibility:hidden;text-align:center}
+.part.open .m,.part.open .e{visibility:visible}
+
+/* ---------- THINK / PREDICT ---------- */
+.think{position:absolute;inset:0;display:grid;grid-template-columns:520px 1fr;gap:24px}
+.think .q{padding:32px;display:flex;flex-direction:column;gap:18px}
+.think .q h2{font-family:var(--display);font-size:56px;line-height:1;color:var(--ink)}
+.think .q p{margin:0;font-size:24px;line-height:1.4}
+.promises{display:flex;flex-wrap:wrap;gap:10px}
+.board{padding:24px;display:flex;flex-direction:column;gap:12px}
+.board .bh{display:flex;justify-content:space-between;align-items:center}
+.board .bh h3{font-size:26px;font-weight:900}
+.small{font-size:17px;font-weight:700;color:var(--ink-soft)}
+
+/* ---------- ROUTES ---------- */
+.routes{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;gap:16px}
+.routes .head{display:flex;align-items:center;gap:22px}
+.routes .head h2{font-family:var(--display);font-size:50px;color:var(--paper)}
+.routes .head .li{font-size:21px;font-weight:800;color:#c9cfe6}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;min-height:0}
+.col{border-radius:22px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.col .ch{padding:16px 22px;display:flex;align-items:center;gap:14px;color:var(--paper)}
+.col .ch h3{font-family:var(--display);font-size:38px;line-height:1}
+.col .ch .route-mark{width:34px;height:34px;border:3px solid var(--paper)}
+.col.dome .ch{background:var(--teal)}
+.col.surface .ch{background:var(--rust)}
+.col.orbit .ch{background:var(--night)}
+.col .cb{padding:18px 22px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;overflow:auto}
+.col .can{font-size:22px;font-weight:900;line-height:1.3;padding-bottom:12px;border-bottom:3px dotted var(--line)}
+.col .task{font-size:25px;font-weight:700;line-height:1.4}
+.col .bank{display:flex;flex-wrap:wrap;gap:8px}
+.col .bank .chip{font-size:21px}
+.col .starter{font-size:25px;font-weight:800;background:#e3f3f2;border-radius:14px;padding:12px 16px;line-height:1.4}
+.col.surface .starter{background:#f7e3dc}
+.col.orbit .starter{background:#e3e6f2}
+.col .where{margin-top:auto;font-size:18px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:19px}
+.tbl th{background:var(--paper-2);color:var(--ink);text-align:left;padding:8px 10px;font-weight:900}
+.tbl td{border:2px solid var(--line);height:38px}
+.draw{border:3px dashed var(--line);border-radius:16px;height:110px;display:grid;place-items:center;color:#a59b8a;font-weight:800;font-size:20px}
+
+/* ---------- READ ---------- */
+.read{position:absolute;inset:0;display:grid;grid-template-columns:1fr 430px;gap:24px}
+.page{padding:28px 40px 24px;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+.page .ph{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.page .ph h2{font-family:var(--display);font-size:42px;color:var(--ink)}
+.story{flex:1;overflow:auto;font-size:29px;line-height:1.55;padding-right:10px}
+.story p{margin:0 0 16px}
+.story p.new{animation:rise .5s ease both}
+.story .dust{font-family:var(--log);color:var(--rust)}
+.story.small-text{font-size:24px}
+.pager{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--ink-soft)}
+.pager .pips{display:flex;gap:8px}
+.pager .pips i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.pager .pips i.on{background:var(--rust)}
+.stop{background:var(--night);color:var(--paper);border-radius:22px;padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.stop .sk{font-family:var(--display);font-size:38px;color:var(--yellow);line-height:1}
+.stop p{margin:0;font-size:24px;line-height:1.4;font-weight:700}
+.stop .ask{font-size:30px;font-weight:900;line-height:1.25}
+.stop.idle{background:#26325c}
+.wordnotes{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.wordnotes h3{font-size:24px;font-weight:900}
+.wn{display:grid;grid-template-columns:140px 1fr;gap:10px;font-size:19px;line-height:1.3;border-top:2px dotted var(--line);padding-top:8px}
+.wn b{font-weight:900}
+
+/* ---------- STRATEGIES ---------- */
+.strat{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;gap:18px}
+.strat .head h2{font-family:var(--display);font-size:52px;color:var(--paper)}
+.strat .head p{margin:6px 0 0;font-size:23px;font-weight:700;color:#c9cfe6}
+.scards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.scard{border:0;text-align:left;border-radius:22px;background:var(--paper);color:var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.scard .ic{width:84px;height:84px;border-radius:20px;background:var(--night);display:grid;place-items:center}
+.scard .ic svg{width:52px;height:52px}
+.scard h3{font-family:var(--display);font-size:38px;line-height:1;color:var(--rust)}
+.scard .how{font-size:22px;font-weight:700;line-height:1.35}
+.scard .eg{margin-top:auto;font-size:21px;line-height:1.4;background:var(--paper-2);border-radius:14px;padding:12px 14px;display:none}
+.scard .eg q{font-family:var(--log);color:var(--rust)}
+.scard.open .eg{display:block}
+.scard .tap{margin-top:auto;font-size:17px;font-weight:800;color:var(--teal)}
+.scard.open .tap{display:none}
+
+/* ---------- T-CHART ---------- */
+.tchart{position:absolute;inset:0;display:grid;grid-template-columns:1fr 400px;gap:24px}
+.tc{padding:26px 30px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.tc h2{font-family:var(--display);font-size:46px;color:var(--ink)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;border-top:4px solid var(--ink);flex:1;min-height:0;overflow:auto;align-content:start}
+.tgrid .th{font-weight:900;font-size:26px;padding:12px 16px;border-bottom:4px solid var(--ink)}
+.tgrid .th:first-child{border-right:4px solid var(--ink);color:#1d8fb8}
+.tgrid .th:nth-child(2){color:var(--rust)}
+.trow{display:contents}
+.tcell{padding:14px 16px;font-size:24px;line-height:1.35;border-bottom:2px dashed var(--line);min-height:70px}
+.tcell.l{border-right:4px solid var(--ink);font-weight:700}
+.tcell.r button{width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:800;padding:0}
+.tcell.r .hid{color:#a59b8a;font-weight:800;font-size:20px}
+.tcell.r .shown{color:var(--rust)}
+
+/* ---------- CONCEPT (subvert) ---------- */
+.concept{position:absolute;inset:0;display:grid;grid-template-columns:560px 1fr;gap:24px}
+.def{padding:34px;display:flex;flex-direction:column;gap:18px}
+.def .word{font-family:var(--display);font-size:110px;line-height:.9;color:var(--rust)}
+.def .say{font-size:24px;font-weight:800;color:var(--ink-soft)}
+.def .mean{font-size:34px;font-weight:900;line-height:1.3}
+.def .mean u{text-decoration-color:var(--teal);text-decoration-thickness:5px;text-underline-offset:6px}
+.egs{display:flex;flex-direction:column;gap:18px}
+.eg{padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.eg .src{grid-column:1/-1;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:15px;color:var(--ink-soft)}
+.eg .half{border-radius:16px;padding:16px 18px;font-size:26px;line-height:1.35;font-weight:700}
+.eg .exp{background:#e3f3f2}
+.eg .tw{background:#f7e3dc}
+.eg .half .lab{display:block;font-size:16px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.eg .exp .lab{color:var(--teal)}
+.eg .tw .lab{color:var(--rust)}
+.eg .tw.hidden-tw{background:var(--paper-2)}
+.eg .tw.hidden-tw .txt{visibility:hidden}
+.eg button.tw{border:0;text-align:left;color:var(--ink);font-family:inherit}
+
+/* ---------- CHECK ---------- */
+.check{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.self{padding:30px 34px;display:flex;flex-direction:column;gap:18px}
+.self h2,.quiz h2{font-family:var(--display);font-size:46px;line-height:1}
+.self .ican{font-size:26px}
+.thumbs{display:flex;gap:14px;font-size:21px;font-weight:800;color:var(--ink-soft);flex-wrap:wrap}
+.thumbs span{background:var(--paper-2);border-radius:12px;padding:8px 14px}
+.quiz{padding:30px 34px;display:flex;flex-direction:column;gap:14px}
+.quiz .qq{font-size:30px;font-weight:900;line-height:1.3}
+.opt{border:3px solid var(--line);background:#fffaf2;color:var(--ink);border-radius:16px;padding:14px 18px;text-align:left;font-size:24px;font-weight:700;display:flex;gap:14px;align-items:center}
+.opt .l{width:40px;height:40px;border-radius:12px;background:var(--night);color:var(--paper);display:grid;place-items:center;font-weight:900;flex:none}
+.opt.right{border-color:var(--teal);background:#dff1ef}
+.opt.right .l{background:var(--teal)}
+.opt.wrong{border-color:var(--danger);background:#f7e3dc;opacity:.7}
+.logbtn{margin-top:auto;align-self:flex-start;background:var(--teal);color:var(--night);border:0;border-radius:18px;padding:18px 26px;font-weight:900;font-size:26px;display:flex;align-items:center;gap:12px}
+.logbtn.done{background:var(--paper-2);color:var(--ink-soft)}
+.alert{background:#4a1f1a;border:3px solid var(--danger);color:var(--paper);border-radius:18px;padding:16px 20px;font-family:var(--log);font-size:24px;line-height:1.4}
+
+/* ---------- recap ---------- */
+.recap{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.recap .panel{padding:28px 32px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.recap h2{font-family:var(--display);font-size:46px;line-height:1}
+.recap .saved{flex:1;overflow:auto;font-size:25px;line-height:1.45;white-space:pre-wrap;background:#fffaf2;border-radius:16px;padding:14px 18px;border:3px dashed var(--line)}
+.facts{display:flex;flex-direction:column;gap:10px;font-size:25px;line-height:1.35;font-weight:700}
+.facts li{margin-left:22px}
+</style>
+
+<div id="viewport">
+  <div id="stage" role="application" aria-label="Waratah Base classroom board">
+    <canvas id="stars" width="1600" height="900" aria-hidden="true"></canvas>
+    <header class="topbar" id="topbar" hidden>
+      <button class="homebtn" id="homeBtn" title="Back to the mission menu (H)">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V7"/></svg>
+        Base
+      </button>
+      <div class="lessontag" id="lessonTag"></div>
+      <nav class="track" aria-label="Lesson steps"><ol id="track"></ol></nav>
+    </header>
+    <main id="screen"></main>
+    <div id="notes" hidden></div>
+    <div id="timer" hidden>
+      <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#26325c" stroke-width="10"/><circle id="ringArc" cx="50" cy="50" r="44" fill="none" stroke="#F2C230" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="t" id="timeTxt">5:00</div></div>
+      <div class="presets"><button data-min="1">1 min</button><button data-min="2">2 min</button><button data-min="5">5 min</button><button data-min="10">10 min</button><button data-min="15">15 min</button><button data-min="25">25 min</button></div>
+      <div class="tc"><button id="tGo">Start</button><button id="tReset">Reset</button></div>
+    </div>
+    <footer class="bottombar" id="bottombar" hidden>
+      <button class="ctl" id="notesBtn" aria-pressed="false" title="Teacher notes (N)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Teacher notes</button>
+      <button class="ctl" id="timerBtn" aria-pressed="false" title="Timer (T)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer</button>
+      <span class="keyhint">← → or clicker to move · N notes · T timer · H base</span>
+      <span class="spacer"></span>
+      <button class="navbtn back" id="prevBtn">◀ Back</button>
+      <button class="navbtn" id="nextBtn">Next ▶</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+/* ================= content ================= */
+const LI = "I am learning to write science fiction that surprises the reader.";
+const RULE = "Fix a broken system before the end of the unit, or the next one fails too.";
+
+const LESSON_LIST = [
+  {n:1, t:"Predictions", wk:1, ready:true},
+  {n:2, t:"Brochure or reality?", wk:1, ready:true},
+  {n:3, t:"My crew member", wk:1},
+  {n:4, t:"Fixing Leo's log", wk:1},
+  {n:5, t:"The vote", wk:2, vote:true},
+  {n:6, t:"Who is my character?", wk:2},
+  {n:7, t:"Plan the twist", wk:2},
+  {n:8, t:"First lines", wk:2},
+  {n:9, t:"The surprise", wk:3},
+  {n:10, t:"The ending", wk:3},
+  {n:11, t:"Edit and publish", wk:3},
+  {n:12, t:"Launch Broadcast", wk:3}
+];
+const WEEKS = {1:"Hook and learn",2:"Vote and practise",3:"Make and share"};
+
+const EP1 = {
+  crew:[
+    ["At 6:04 on a Tuesday morning, the school hall in Ambarvale was packed. Three hundred students stared at the big screen as the rocket shuddered, roared and clawed its way into the sky. Somewhere in that rocket, four of their classmates were holding their breath.",
+     "Seven months later, the capsule plunged through the thin pink air of Mars. Commander Priya gripped her checklist so tightly that the paper crumpled. \"Parachute in three, two, one,\" she announced, in her best in-charge voice.",
+     "The parachute opened. Then it twisted. The capsule spun sideways, bounced twice across the rocks and skidded to a stop in a cloud of red dust."],
+    ["For a long moment, nobody spoke. Then Tama, the crew's joker, unclipped his belt. \"Great landing,\" he said. \"Is this where we get the volcano view?\" He grinned, but his hands were shaking.",
+     "They had landed two kilometres from the base. Leo, an engineer who could fix anything but hated writing anything down, checked the oxygen gauges twice. Zara, who had only joined the school a year ago and already spoke three languages, pointed at a dull grey lump on the horizon. \"That's it,\" she whispered. \"That's Waratah Base.\"",
+     "It was nothing like the brochure. Red dust had buried half of the dome, like sand against a beach shed after a storm. Inside, the greenhouse trays were dry and empty. There were no private pods, only one cramped room with four narrow bunks and no window at all."],
+    ["A light blinked on the wall. <span class=\"dust\">\"WELCOME, CREW,\"</span> said a flat voice from the ceiling. <span class=\"dust\">\"I AM DUST. BREAKFAST IS NOT AVAILABLE. THE WATER RECYCLER IS NOT WORKING. YOU HAVE WATER FOR NINE DAYS.\"</span>"],
+    ["Leo stared at the red warning light. Priya looked down at her checklist. There was no line on it for this.",
+     "\"Nine days,\" Tama said quietly. For once, he didn't make a joke."]
+  ],
+  easier:["On Tuesday morning, everyone at school watched the big screen. A rocket roared into the sky. Four students from their school were inside.",
+    "Seven months later, the rocket reached Mars. Priya was the commander. She held her checklist tightly.",
+    "The parachute opened. Then it twisted! The capsule bounced across the rocks and stopped in a cloud of red dust.",
+    "Tama made a joke. \"Great landing!\" he said. But his hands were shaking.",
+    "Leo checked the air tanks. Zara pointed at a grey shape far away. \"That's the base,\" she said.",
+    "The base was not like the brochure. Red dust covered half of the dome. The greenhouse was empty. There was one small room with four beds and no window.",
+    "A voice spoke. <span class=\"dust\">\"I AM DUST. THERE IS NO BREAKFAST. THE WATER MACHINE IS BROKEN. YOU HAVE WATER FOR NINE DAYS.\"</span>",
+    "\"Nine days,\" said Tama. He did not make a joke."],
+  challenge:["By the time the countdown reached zero, the school hall in Ambarvale had fallen completely silent. Three hundred faces tilted towards the screen as the rocket shuddered, roared and clawed its way upward, dragging a ribbon of white smoke behind it. Somewhere inside it, four of their classmates were learning what it felt like to weigh three times as much as usual.",
+    "Seven months later, the capsule plunged into the thin, rust-coloured air of Mars. Commander Priya, who had rehearsed this moment four hundred times, kept her eyes fixed on her checklist. \"Parachute in three, two, one,\" she announced, as if saying it calmly could make it go calmly.",
+    "The parachute bloomed open. Then it twisted, folded in on itself and flapped like a broken umbrella. The capsule tipped sideways, bounced twice across a field of rocks and ground to a halt inside a cloud of red dust.",
+    "Nobody moved. Tama, the crew's joker and the loudest person in any room, was the first to unclip his harness. \"Smooth,\" he said. \"Do we tip the pilot?\" His grin was perfect. His hands were not.",
+    "They were two kilometres off target. Leo, an engineer who could rebuild a motor blindfolded but refused to write a single note about it, tapped each oxygen gauge as though it might be lying to him. Zara, the newest member of the crew and fluent in three languages, was the one who spotted it: a dull grey hump crouching on the horizon.",
+    "The brochure had promised a gleaming dome. What waited for them looked more like a forgotten beach shed after a storm, half swallowed by drifts of red sand. The greenhouse trays held nothing but cracked, dry foam. The private pods with volcano views turned out to be one cramped room, four narrow bunks and a wall where a window should have been.",
+    "Above them, a speaker crackled. <span class=\"dust\">\"WELCOME, CREW. I AM DUST. BREAKFAST IS NOT AVAILABLE. THE WATER RECYCLER IS NOT AVAILABLE. WATER SUPPLY: NINE DAYS.\"</span>",
+    "Leo's eyes went straight to the red warning light. Priya turned a page of her checklist, then another, searching for an instruction that did not exist.",
+    "\"Nine days,\" Tama said. Then he said nothing at all, which was the most frightening thing any of them had heard since landing."]
+};
+
+const STOPS = [
+  {k:"Stop 1", ask:"What just happened? Does that make sense?", hint:"The parachute opened, then it twisted. Did they crash? Reread the last sentence to check."},
+  {k:"Stop 2", ask:"Where are they? Is it what they expected?", hint:"Picture it: a dome half buried in red dust. What did the brochure promise?"},
+  {k:"Stop 3", ask:"Who is DUST? What is the problem now?", hint:"Read on to find out. Break up any tricky word: re-cy-cler."},
+  {k:"The end", ask:"How do the crew feel? How do you know?", hint:"Nobody says \"scared\". Look at what Priya and Tama do."}
+];
+
+/* ---- lesson definitions: steps are rendered by type ---- */
+const LESSONS = {
+ 1:{title:"Predictions", tag:"Lesson 1", art:"rocket",
+   cans:["I can draw the base and label two things.","I can predict five things and give a clue for each.","I can explain how a writer could twist three promises."],
+   books:["English book","Reference Book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"Read the learning intention together. Point to the three \"I can\" lines: <b>Dome</b>, <b>Surface</b>, <b>Orbit</b>. Students will choose their route at Your turn and can move up any time. Hand out Book 1 (Lessons 1 to 5)."},
+    {type:"radio", label:"Briefing", notes:"Play the briefing (it uses the browser's voice for now; Dr Okafor's recorded voice can replace it later). Ask: <b>What is the threat? What is the goal? What is the one rule?</b> Tap each card to reveal it after students answer. Keep \"Nothing will go wrong. Probably.\" for later: it is the unit's big idea in miniature."},
+    {type:"brochure", label:"Brochure", notes:"Read the brochure aloud (button) while students follow. Toggle <b>Easier</b> for the shorter version. Ask: which promise sounds too good to be true?"},
+    {type:"words", label:"Word parts", notes:"Tap each big word to break it into syllables and say it together: hy-dro-pon-ic, au-to-mat-ic, as-tro-naut. Then tap the word parts to start the Mars Morphology wall. Ask for other words with each part (hydrant, autograph, biology, geography)."},
+    {type:"predict", label:"Predict", notes:"Turn and talk for 2 minutes (press T). Type the class's best predictions into the box: they are saved on this computer and come back at the start of Lesson 2."},
+    {type:"routes", label:"Your turn", notes:"All three routes are on screen at once. Students choose and can move up. 25 minutes on the timer. Beginning EAL/D students label a drawing of the base on the Dome route (picture brochure at the table)."},
+    {type:"check", label:"Check", notes:"Thumbs on each \"I can\". Then the quick check: hands up for A, B, C or D before you reveal. Log the lesson to light up a module on the base."}
+   ],
+   routes:{
+    dome:{task:"Draw the base. Label two things.", bank:["bed","window","food","water","robot","dome"], starter:"I predict ___ because ___.", where:"Reference Book page 4"},
+    surface:{task:"In your English book, make a five-row table:", table:["Promise","My prediction","Clue"], where:"English book"},
+    orbit:{task:"How could a writer turn three promises into surprises?", starter:"The brochure promises ___. A writer could surprise us by ___.", where:"English book"}
+   },
+   quiz:{q:"What is the crew's one rule?", opts:["Keep the dome clean.","Fix a broken system before the end of the unit, or the next one fails too.","Never leave the base.","Read the brochure every day."], a:1}
+ },
+ 2:{title:"Brochure or reality?", tag:"Lesson 2", art:"dome",
+   cans:["I can say one thing that was different on Mars.","I can compare four promises and explain why the author changed them.","I can explain how the author sets up and breaks expectations."],
+   books:["English book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"Read the learning intention. Today the crew lands. Ask students to keep their Lesson 1 predictions in mind."},
+    {type:"recap", label:"Last time", notes:"Read back the class predictions saved in Lesson 1. Ask: which ones do you still believe?"},
+    {type:"read", label:"Episode 1", notes:"Read the <b>Crew read</b> aloud. Stop at each pause card and model monitoring out loud: \"What just happened? Does that make sense?\" Easier and Challenge reads are for rereading at tables; switch to them on the board if a group needs it."},
+    {type:"strategies", label:"Fix it", notes:"Teach the four repair strategies. Tap each card for an example from Episode 1. These are printed in Book 1, page 5."},
+    {type:"tchart", label:"T-chart", notes:"Build the T-chart together. Read each promise, ask the class what really happened, then tap to reveal. Students copy it on the Surface route."},
+    {type:"subvert", label:"Subvert", notes:"Introduce <b>subvert</b>. Tap the second half of each example to show the twist. Students write the definition in their English book."},
+    {type:"routes", label:"Your turn", notes:"All three routes at once, 25 minutes. Dome route uses the word bank and the sentence starter, then draws it."},
+    {type:"check", label:"Check", notes:"Quick check, then log the lesson. Logging Lesson 2 turns on the water alarm on the base screen: the crew has 9 days of water."}
+   ],
+   routes:{
+    dome:{task:"Say one thing that was different on Mars. Then draw it.", bank:["no window","no food","dust","small room","broken water machine"], starter:"On Mars there was ___.", where:"Reference Book page 5"},
+    surface:{task:"In your English book: a four-row T-chart. Then answer: why did the author change the base?", table:["Brochure promise","Reality"], where:"English book"},
+    orbit:{task:"What do Tama's grin and shaking hands tell you? Find two more broken expectations.", starter:"The author sets up ___, then ___.", where:"English book"}
+   },
+   quiz:{q:"What does subvert mean?", opts:["To write a very long story.","To set up what the reader expects, then do something different.","To copy what the brochure says.","To read the words again."], a:1}
+ }
+};
+
+/* ---- step-specific content ---- */
+const BRIEFING = [
+  {t:"[crackle] Good morning, crew. This is Dr Okafor at Mission Control, Campbelltown. Congratulations. Out of four thousand applications, your school was chosen to run Waratah Base, the first base on Mars run entirely by young people.", cue:true},
+  {t:"Here is your mission. Keep the base running for nine weeks, until the supply ship arrives. Here is your one rule: when a system breaks, you fix it before the end of the unit. If you don't, the next system fails too. Mars is like that. One problem invites its friends."},
+  {t:"Don't worry. Everything has been tested. Nothing will go wrong."},
+  {t:"[pause] Probably.", cue:true},
+  {t:"Your brochure is attached. Read it carefully. Launch is in three days. Okafor out."}
+];
+const BROCHURE = {
+  core:[
+    ["Living","Every junior gets a private sleeping pod with a window facing Olympus Mons, the tallest volcano in the solar system."],
+    ["Food","Our hydroponic greenhouse grows fresh strawberries, lettuce and tomatoes all year round, with no soil needed."],
+    ["Help","DUST, our friendly base computer, answers any question and cooks a delicious breakfast every morning."],
+    ["Safety","Waratah Base is fully automatic. Water is recycled, air is cleaned and power is stored by systems that never need repair."],
+    ["Fun","Low gravity means you can jump three times higher than on Earth!"]
+  ],
+  easier:[
+    ["Living","You get your own bed and a window."],
+    ["Food","A greenhouse grows fresh fruit and vegetables."],
+    ["Help","DUST, the base computer, cooks your breakfast."],
+    ["Safety","Machines clean the water and the air. They never break."],
+    ["Fun","You can jump very high on Mars!"]
+  ],
+  slogan:"“The adventure of a lifetime, with all the comforts of home.”"
+};
+const BIGWORDS = [["hy","dro","pon","ic"],["au","to","mat","ic"],["as","tro","naut"]];
+const PARTS = [["hydro","water","hydroponic, hydrant"],["astro","star","astronaut"],["naut","sailor","astronaut"],["auto","self","automatic"],["bio","life","biology"],["geo","earth","geography"],["sol","sun","solar, sol (a Mars day)"]];
+const STRATS = [
+  {h:"Reread", how:"Go back and read the sentence again, slowly.", eg:"<q>skidded to a stop in a cloud of red dust</q>. Reread: they crashed, but they stopped safely.", ic:'<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/>'},
+  {h:"Read on", how:"Keep going. The next sentence often explains.", eg:"<q>I AM DUST.</q> Who is DUST? Read on: DUST is the voice of the base.", ic:'<path d="M4 12h14"/><path d="M13 6l6 6-6 6"/>'},
+  {h:"Picture it", how:"Make a movie in your head. What do you see?", eg:"<q>like sand against a beach shed after a storm</q>. Picture a buried shed.", ic:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>'},
+  {h:"Break it up", how:"Split a long word into parts you know.", eg:"<q>re-cy-cler</q>: re means again. It makes water usable again.", ic:'<path d="M4 7h6M14 7h6M4 17h6M14 17h6"/><path d="M12 3v18"/>'}
+];
+const TCHART = [
+  ["A private sleeping pod with a window facing Olympus Mons","One cramped room, four narrow bunks, no window at all"],
+  ["A greenhouse with fresh strawberries, lettuce and tomatoes","The greenhouse trays were dry and empty"],
+  ["DUST cooks a delicious breakfast every morning","“BREAKFAST IS NOT AVAILABLE.”"],
+  ["Systems that never need repair","The water recycler is not working: water for nine days"]
+];
+const SUBVERT_EGS = [
+  {src:"Dr Okafor's briefing", exp:"“Everything has been tested. Nothing will go wrong.”", tw:"“Probably.”"},
+  {src:"Episode 1", exp:"“The parachute opened.”", tw:"“Then it twisted.”"},
+  {src:"Episode 1", exp:"Tama grinned and made a joke.", tw:"But his hands were shaking."}
+];
+
+/* ================= state ================= */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("wb:"+k); return v==null? d : JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem("wb:"+k, JSON.stringify(v)); }catch(e){} }
+};
+let view = {screen:"menu", lesson:null, step:0, sub:0};
+const $ = s => document.querySelector(s);
+const screen = $("#screen");
+
+/* ================= scaling ================= */
+function fit(){
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const s = Math.min(vw/1600, vh/900);
+  $("#stage").style.transform = `scale(${s})`;
+  $("#viewport").style.width = "100%";
+}
+window.addEventListener("resize", fit);
+
+/* ================= stars ================= */
+(function stars(){
+  const c = $("#stars"), x = c.getContext("2d");
+  let seed = 7; const r = () => (seed = (seed*9301+49297)%233280)/233280;
+  for(let i=0;i<180;i++){
+    const px=r()*1600, py=r()*600, a=r()*.8+.2, s=r()<.1?2:1;
+    x.fillStyle=`rgba(244,239,230,${a})`; x.fillRect(px,py,s,s);
+  }
+})();
+
+/* ================= speech ================= */
+let speaking = null;
+function speak(text, btn, opts={}){
+  if(!("speechSynthesis" in window)){ return; }
+  const synth = window.speechSynthesis;
+  if(speaking === btn){ synth.cancel(); speaking=null; setSpeakBtns(); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\[[^\]]*\]/g," ").replace(/<[^>]+>/g,""));
+  const voices = synth.getVoices();
+  const v = voices.find(v=>/en-AU/i.test(v.lang)) || voices.find(v=>/en-GB/i.test(v.lang)) || voices.find(v=>/^en/i.test(v.lang));
+  if(v) u.voice = v;
+  u.rate = opts.rate || 0.95; u.pitch = opts.pitch || 1;
+  u.onend = u.onerror = ()=>{ if(speaking===btn){speaking=null; setSpeakBtns(); opts.onend && opts.onend();} };
+  speaking = btn; setSpeakBtns(); opts.onstart && opts.onstart();
+  synth.speak(u);
+}
+function stopSpeech(){ try{window.speechSynthesis.cancel();}catch(e){} speaking=null; }
+function setSpeakBtns(){
+  document.querySelectorAll(".speak").forEach(b=>{
+    const on = b===speaking; b.classList.toggle("on", on);
+    b.querySelector(".sl").textContent = on ? "Stop" : (b.dataset.label||"Read aloud");
+  });
+  const w = document.querySelector(".wave"); if(w) w.classList.toggle("on", !!speaking);
+}
+const SPK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+function speakBtn(id,label){ return `<button class="speak" id="${id}" data-label="${label||"Read aloud"}">${SPK_ICON}<span class="sl">${label||"Read aloud"}</span></button>`; }
+
+/* ================= art ================= */
+function baseSVG(opts={}){
+  const lit = opts.lit||0, alarm = opts.alarm;
+  let lights = "";
+  for(let i=0;i<12;i++){
+    const a = Math.PI + (i+0.5)*(Math.PI/12);
+    const cx = 320 + Math.cos(a)*120, cy = 228 + Math.sin(a)*120*0.78;
+    lights += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="8" fill="${i<lit?'#F2C230':'#3b4570'}" stroke="#15203A" stroke-width="2"/>`;
+  }
+  return `<svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="540" cy="60" r="26" fill="#E8A36C" opacity=".85"/>
+    <path d="M0 210 Q120 160 230 200 T460 190 T640 200 V300 H0Z" fill="#8a3b2a"/>
+    <path d="M0 240 Q160 215 320 236 T640 230 V300 H0Z" fill="#B5452A"/>
+    <path d="M190 236 A130 102 0 0 1 450 236Z" fill="#cfd3dc" stroke="#15203A" stroke-width="4"/>
+    <path d="M230 236 A90 70 0 0 1 410 236" fill="none" stroke="#9aa3b8" stroke-width="3"/>
+    <path d="M320 134 V236 M262 150 L300 236 M378 150 L340 236" stroke="#9aa3b8" stroke-width="3"/>
+    <path d="M150 238 Q230 200 300 238Z" fill="#c9714a" opacity=".95"/>
+    <rect x="452" y="206" width="80" height="34" rx="6" fill="#b8bfcc" stroke="#15203A" stroke-width="4"/>
+    <rect x="466" y="214" width="22" height="14" rx="3" fill="${alarm?'#C23B22':'#2FA4A0'}"/>
+    <path d="M532 222 h30 l10 -30" stroke="#15203A" stroke-width="4" fill="none"/>
+    <rect x="556" y="176" width="40" height="18" fill="#2FA4A0" stroke="#15203A" stroke-width="3" transform="rotate(-20 576 185)"/>
+    ${lights}
+    <path d="M0 268 Q200 250 400 266 T640 262 V300 H0Z" fill="#7a2f20"/>
+  </svg>`;
+}
+function rocketSVG(){
+  return `<svg viewBox="0 0 520 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="400" cy="140" r="40" fill="#E8A36C" opacity=".8"/>
+    <g transform="translate(260 330) rotate(-8)">
+      <path d="M0 -190 C50 -140 58 -40 50 60 H-50 C-58 -40 -50 -140 0 -190Z" fill="#F4EFE6" stroke="#15203A" stroke-width="6"/>
+      <circle cx="0" cy="-70" r="24" fill="#2FA4A0" stroke="#15203A" stroke-width="6"/>
+      <path d="M-50 20 L-92 92 L-50 70Z M50 20 L92 92 L50 70Z" fill="#B5452A" stroke="#15203A" stroke-width="6"/>
+      <path d="M-30 64 Q0 170 30 64Z" fill="#F2C230"/>
+      <path d="M-16 64 Q0 130 16 64Z" fill="#E8A36C"/>
+    </g>
+    <path d="M0 600 Q160 560 260 590 T520 580 V700 H0Z" fill="#B5452A"/>
+    <path d="M0 640 Q200 610 520 640 V700 H0Z" fill="#7a2f20"/>
+  </svg>`;
+}
+
+/* ================= MENU ================= */
+function renderMenu(){
+  stopSpeech();
+  $("#topbar").hidden = true; $("#bottombar").hidden = true; $("#notes").hidden = true;
+  $("#screen").style.inset = "0"; screen.style.left=screen.style.right=screen.style.top=screen.style.bottom="0";
+  const done = store.get("done", []);
+  const alarm = done.includes(2);
+  const lit = done.length;
+  const tile = l => {
+    const isDone = done.includes(l.n);
+    const cls = ["tile"]; if(!l.ready) cls.push("locked"); if(isDone) cls.push("done"); if(l.vote) cls.push("vote");
+    const st = !l.ready ? "Not built yet" : isDone ? "Logged ✓" : "Ready";
+    return `<button class="${cls.join(" ")}" data-lesson="${l.n}" ${l.ready?"":"aria-disabled=\"true\" tabindex=\"-1\""}>
+      <span class="num">${l.n}</span><span class="tt">${l.t}</span><span class="st">${l.vote && !l.ready ? "Class vote" : st}</span></button>`;
+  };
+  const weeks = [1,2,3].map(w=>`<div class="week"><div class="wl"><b>Week ${w}</b><span>${WEEKS[w]}</span></div>
+     <div class="tiles">${LESSON_LIST.filter(l=>l.wk===w).map(tile).join("")}</div></div>`).join("");
+  screen.innerHTML = `<div class="menu fade">
+    <section class="menu-left">
+      <div class="brand"><span class="eyebrow">Junior Mars Program · Term 1</span><h1>Waratah Base</h1><span class="sub">Red Planet Juniors</span></div>
+      <div class="base-art">${baseSVG({lit, alarm})}</div>
+      <div class="rule"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2C230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
+        <div><div class="k">Mission rule</div><p>${RULE}</p></div></div>
+      <div class="systems">
+        <div class="sys ${alarm?"bad":""}"><span class="n">Water recycler</span><span class="s"><i></i>${alarm?"Offline: 9 days":"Online"}</span></div>
+        <div class="sys"><span class="n">Air cleaner</span><span class="s"><i></i>Online</span></div>
+        <div class="sys"><span class="n">Power store</span><span class="s"><i></i>Online</span></div>
+      </div>
+    </section>
+    <section class="menu-right">
+      <div class="unit-head"><div><span class="eyebrow">Unit 1 · Weeks 1 to 3</span><h2>Nothing Like the Brochure</h2></div>
+        <div class="li">${LI}<br><span class="small" style="color:#9aa3c4">Product: My First Shift at Waratah Base</span></div></div>
+      <div class="weeks">${weeks}</div>
+      <div class="menu-foot"><span>Lessons logged: ${lit} of 12 · each logged lesson lights a light on the dome</span><button id="resetBtn">Reset this board</button></div>
+    </section></div>`;
+  screen.querySelectorAll(".tile:not(.locked)").forEach(b=>b.addEventListener("click",()=>openLesson(+b.dataset.lesson)));
+  $("#resetBtn").addEventListener("click", e=>{
+    const b=e.currentTarget;
+    if(b.dataset.confirm){ try{ Object.keys(localStorage).filter(k=>k.startsWith("wb:")).forEach(k=>localStorage.removeItem(k)); }catch(err){} renderMenu(); }
+    else { b.dataset.confirm="1"; b.textContent="Tap again to clear logged lessons and saved ideas"; setTimeout(()=>{ if(b.isConnected){b.textContent="Reset this board"; delete b.dataset.confirm;} },4000); }
+  });
+  view = {screen:"menu", lesson:null, step:0, sub:0};
+}
+
+/* ================= LESSON shell ================= */
+function openLesson(n){ view = {screen:"lesson", lesson:n, step:0, sub:0}; renderLesson(); }
+function renderLesson(){
+  stopSpeech();
+  const L = LESSONS[view.lesson];
+  $("#topbar").hidden = false; $("#bottombar").hidden = false;
+  screen.style.left="28px"; screen.style.right="28px"; screen.style.top="96px"; screen.style.bottom="92px";
+  $("#lessonTag").textContent = L.tag;
+  $("#track").innerHTML = L.steps.map((s,i)=>`<li class="${i<view.step?"done":i===view.step?"now":""}"><button class="node" data-step="${i}" aria-current="${i===view.step?"step":"false"}"><span class="dot">${i+1}</span><span class="lbl">${s.label}</span></button></li>`).join("");
+  $("#track").querySelectorAll(".node").forEach(b=>b.addEventListener("click",()=>{view.step=+b.dataset.step; view.sub=0; renderLesson();}));
+  const step = L.steps[view.step];
+  const notes = $("#notes");
+  notes.innerHTML = `<div class="nh">Teacher notes · ${step.label}</div>${step.notes||""}`;
+  notes.hidden = $("#notesBtn").getAttribute("aria-pressed")!=="true";
+  screen.innerHTML = "";
+  const wrap = document.createElement("div"); wrap.className="fade"; wrap.style.position="absolute"; wrap.style.inset="0";
+  screen.appendChild(wrap);
+  RENDER[step.type](wrap, L, step);
+  $("#prevBtn").disabled = view.step===0 && view.sub===0;
+  const last = view.step===L.steps.length-1;
+  $("#nextBtn").innerHTML = last ? "Base ▶" : "Next ▶";
+}
+function next(){
+  if(view.screen!=="lesson") return;
+  const L = LESSONS[view.lesson], step = L.steps[view.step];
+  if(step.type==="read" && view.sub < EP1.crew.length-1 && readMode()==="crew"){ view.sub++; renderLesson(); return; }
+  if(view.step < L.steps.length-1){ view.step++; view.sub=0; renderLesson(); }
+  else renderMenu();
+}
+function prev(){
+  if(view.screen!=="lesson") return;
+  const L = LESSONS[view.lesson], step = L.steps[view.step];
+  if(step.type==="read" && view.sub>0 && readMode()==="crew"){ view.sub--; renderLesson(); return; }
+  if(view.step>0){ view.step--; const s=L.steps[view.step]; view.sub = (s.type==="read" && readMode()==="crew") ? EP1.crew.length-1 : 0; renderLesson(); }
+}
+function readMode(){ return store.get("readMode","crew"); }
+function icans(L){
+  const marks=["rm-dome","rm-surface","rm-orbit"], names=["Dome","Surface","Orbit"];
+  return L.cans.map((c,i)=>`<div class="ican"><span class="route-mark ${marks[i]}" title="${names[i]} route" aria-label="${names[i]} route"></span><span>${c}</span></div>`).join("");
+}
+
+/* ================= step renderers ================= */
+const RENDER = {
+ start(el, L){
+   el.innerHTML = `<div class="start"><div class="main panel">
+      <span class="eyebrow">${L.tag} · Week 1</span><h1>${L.title}</h1>
+      <div class="li-box"><b>LI:</b> ${LI}</div>
+      <div class="icans">${icans(L)}</div>
+      <div class="books">Books today: ${L.books.map(b=>`<span class="chip">${b}</span>`).join("")}</div>
+     </div>
+     <div class="side-art">${L.art==="rocket"?rocketSVG():baseSVG({lit:store.get("done",[]).length})}
+       <div class="cap">${L.art==="rocket"?"Launch is in three days.":"Seven months later: Mars."}</div></div></div>`;
+ },
+
+ radio(el){
+   el.innerHTML = `<div class="radio">
+     <div class="msg">
+       <div class="from"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#2FA4A0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 13v8M8 21h8"/><circle cx="12" cy="11" r="2"/><path d="M8.5 7.5a5 5 0 0 0 0 7M15.5 7.5a5 5 0 0 1 0 7M5.5 4.5a9 9 0 0 0 0 13M18.5 4.5a9 9 0 0 1 0 13"/></svg>
+         <div><div class="who">Incoming: Dr Okafor</div><div class="where">Mission Control, Campbelltown</div></div>
+         <div class="wave" aria-hidden="true">${"<i></i>".repeat(14)}</div>
+         <span class="spacer" style="flex:1"></span>${speakBtn("playBrief","Play briefing")}</div>
+       <div class="transcript">${BRIEFING.map(p=>`<p class="${p.cue?"cue":""}">${p.t.replace("Here is your one rule","<mark>Here is your one rule</mark>")}</p>`).join("")}</div>
+     </div>
+     <div class="tgr">
+       <button class="reveal k-threat"><span class="k">Threat</span><span class="q">What could go wrong? Tap to reveal.</span><span class="a">Systems break, and one problem invites its friends.</span></button>
+       <button class="reveal k-goal"><span class="k">Goal</span><span class="q">What must the crew do? Tap to reveal.</span><span class="a">Keep the base running for nine weeks, until the supply ship arrives.</span></button>
+       <button class="reveal k-rule"><span class="k">Rule</span><span class="q">What is the one rule? Tap to reveal.</span><span class="a">${RULE}</span></button>
+     </div></div>`;
+   el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("open")));
+   const pb = el.querySelector("#playBrief");
+   pb.addEventListener("click",()=>speak(BRIEFING.map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9}));
+ },
+
+ brochure(el){
+   const mode = store.get("brochMode","core");
+   const items = BROCHURE[mode];
+   el.innerHTML = `<div class="broch">
+     <div class="poster">
+       <div class="hero"><svg viewBox="0 0 900 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g transform="translate(130,0)"><path d="M520 250 L640 90 L760 250Z" fill="#c9714a"/><path d="M600 143 L640 90 L680 143 Q640 128 600 143Z" fill="#fff" opacity=".7"/></g>
+          <path d="M0 210 Q200 180 420 205 T900 200 V250 H0Z" fill="#e58c5a"/>
+          <g transform="translate(300,0)"><path d="M180 214 A120 96 0 0 1 420 214Z" fill="#fff" stroke="#1d8fb8" stroke-width="5"/>
+          <path d="M215 214 A85 66 0 0 1 385 214" fill="#bfe6f5"/>
+          <circle cx="300" cy="150" r="6" fill="#F2C230"/>
+          <g fill="#2a8a3a"><circle cx="250" cy="200" r="10"/><circle cx="280" cy="196" r="12"/><circle cx="320" cy="198" r="10"/><circle cx="352" cy="202" r="9"/></g>
+          <g fill="#e2313a"><circle cx="262" cy="196" r="4"/><circle cx="300" cy="192" r="4"/><circle cx="338" cy="196" r="4"/></g></g>
+       </svg><h2>WARATAH BASE<small>${mode==="core"?"Your Home on the Red Planet":"Your Home on Mars"}</small></h2></div>
+       <div class="body">
+         ${items.map((p,i)=>`<div class="promise ${i===4?"full":""}"><span class="pn">${i+1}</span><div><b>${p[0]}.</b> ${p[1]}</div></div>`).join("")}
+         ${mode==="core"?`<div class="slogan">${BROCHURE.slogan}</div>`:""}
+       </div>
+     </div>
+     <div class="side">
+       <div class="panel"><span class="eyebrow">Text 2</span><h3>The Junior Mars Program brochure</h3>
+         <div class="seg" role="group" aria-label="Brochure version"><button data-m="core" aria-pressed="${mode==="core"}">Crew read</button><button data-m="easier" aria-pressed="${mode==="easier"}">Easier read</button></div>
+         <div>${speakBtn("readBroch")}</div></div>
+       <div class="panel"><h3>Think</h3><p>Which promise sounds too good to be true?</p><p>Dr Okafor said <b>"Read it carefully."</b> Why?</p></div>
+     </div></div>`;
+   el.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{store.set("brochMode",b.dataset.m); renderLesson();}));
+   const rb = el.querySelector("#readBroch");
+   rb.addEventListener("click",()=>speak("Waratah Base. "+items.map(p=>p[0]+". "+p[1]).join(" ")+(mode==="core"?" "+BROCHURE.slogan:""), rb));
+ },
+
+ words(el){
+   el.innerHTML = `<div class="words">
+     <div class="bigwords">${BIGWORDS.map((w,i)=>`<button class="bw" data-i="${i}"><span class="w">${w.map(s=>`<span>${s}</span>`).join("")}</span><span class="hint">Tap to break it up</span></button>`).join("")}</div>
+     <div class="wall"><h3>Mars word parts</h3>
+       <div class="parts">${PARTS.map(p=>`<button class="part"><span class="p">${p[0]}</span><span class="m">${p[1]}</span><span class="e">${p[2]}</span></button>`).join("")}</div></div></div>`;
+   el.querySelectorAll(".bw").forEach(b=>b.addEventListener("click",()=>{
+     b.classList.toggle("split");
+     b.querySelector(".hint").textContent = b.classList.contains("split") ? "Clap the parts. Say it together." : "Tap to break it up";
+     if(b.classList.contains("split")){ const w=BIGWORDS[+b.dataset.i]; speak(w.join(" ... ")+". "+w.join(""), b, {rate:.7}); }
+   }));
+   el.querySelectorAll(".part").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("open")));
+ },
+
+ predict(el){
+   const saved = store.get("predictions","");
+   el.innerHTML = `<div class="think">
+     <div class="q panel"><span class="eyebrow">Turn and talk · 2 minutes</span><h2>What might really be waiting on Mars?</h2>
+       <p>Pick a brochure promise. What do you predict? What is your clue?</p>
+       <div class="promises">${BROCHURE.core.map((p,i)=>`<span class="chip">${i+1} ${p[0]}</span>`).join("")}</div>
+       <p style="font-weight:800">I predict ___ because ___.</p></div>
+     <div class="board panel"><div class="bh"><h3>Our predictions</h3><span class="small" id="saveState">${saved?"Saved on this computer":"Type the class's ideas here"}</span></div>
+       <textarea class="ideas" id="predBox" placeholder="Example: I predict the greenhouse will be empty because the brochure says it never needs repair.">${saved.replace(/</g,"&lt;")}</textarea></div></div>`;
+   const box = el.querySelector("#predBox");
+   box.addEventListener("input",()=>{ store.set("predictions", box.value); el.querySelector("#saveState").textContent="Saved on this computer"; });
+   box.addEventListener("keydown", e=>e.stopPropagation());
+ },
+
+ routes(el, L){
+   const R = L.routes;
+   const table = cols => `<table class="tbl"><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>${"<tr>"+cols.map(()=>"<td></td>").join("")+"</tr>"}${"<tr>"+cols.map(()=>"<td></td>").join("")+"</tr>"}</table>`;
+   const col = (key, name, mark, can, r) => `<section class="col ${key}">
+      <div class="ch"><span class="route-mark ${mark}"></span><h3>${name} route</h3></div>
+      <div class="cb"><div class="can">${can}</div>
+        <div class="task">${r.task}</div>
+        ${r.table?table(r.table):""}
+        ${r.bank?`<div class="bank">${r.bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:""}
+        ${r.starter?`<div class="starter">${r.starter}</div>`:""}
+        ${key==="dome"?`<div class="draw">Draw it</div>`:""}
+        <div class="where"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/></svg>${r.where}</div>
+      </div></section>`;
+   el.innerHTML = `<div class="routes">
+     <div class="head"><h2>Your turn</h2><span class="li">Choose your route. Move up whenever you are ready.</span></div>
+     <div class="cols">${col("dome","Dome","rm-dome",L.cans[0],R.dome)}${col("surface","Surface","rm-surface",L.cans[1],R.surface)}${col("orbit","Orbit","rm-orbit",L.cans[2],R.orbit)}</div></div>`;
+ },
+
+ check(el, L){
+   const done = store.get("done",[]); const isDone = done.includes(view.lesson);
+   const Q = L.quiz;
+   el.innerHTML = `<div class="check">
+     <div class="self panel"><span class="eyebrow">Check in</span><h2>How did you go?</h2>
+       <div class="icans">${icans(L)}</div>
+       <div class="thumbs"><span>👍 I can</span><span>👋 Nearly</span><span>👎 Not yet</span></div>
+       ${view.lesson===2?`<div class="alert" id="alarmBox" ${isDone?"":"hidden"}>DUST: WATER RECYCLER OFFLINE. WATER SUPPLY: NINE DAYS.</div>`:""}
+       <button class="logbtn ${isDone?"done":""}" id="logBtn">${isDone?"Lesson logged ✓":"Log this lesson"}</button></div>
+     <div class="quiz panel"><span class="eyebrow">Quick check · hands up first</span>
+       <div class="qq">${Q.q}</div>
+       ${Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}
+     </div></div>`;
+   el.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+     el.querySelectorAll(".opt").forEach(o=>{ const i=+o.dataset.i; o.classList.toggle("right", i===Q.a); o.classList.toggle("wrong", i!==Q.a && o===b); });
+   }));
+   el.querySelector("#logBtn").addEventListener("click",()=>{
+     const d = store.get("done",[]); if(!d.includes(view.lesson)) d.push(view.lesson); store.set("done", d);
+     const lb = el.querySelector("#logBtn"); lb.classList.add("done"); lb.textContent="Lesson logged ✓";
+     const ab = el.querySelector("#alarmBox"); if(ab){ ab.hidden=false; }
+   });
+ },
+
+ recap(el){
+   const saved = store.get("predictions","");
+   el.innerHTML = `<div class="recap">
+     <div class="panel"><span class="eyebrow">The story so far</span><h2>Last time</h2>
+       <ul class="facts" style="padding:0;margin:0">
+         <li>Four Juniors, Priya, Leo, Tama and Zara, will run Waratah Base on Mars.</li>
+         <li>DUST is the base robot. Dr Okafor is Mission Control.</li>
+         <li>The brochure promised pods with windows, fresh food, breakfast and systems that never break.</li>
+         <li>The rule: ${RULE}</li></ul></div>
+     <div class="panel"><span class="eyebrow">Lesson 1</span><h2>Our predictions</h2>
+       <div class="saved">${saved?saved.replace(/</g,"&lt;"):"No predictions saved on this computer yet. Ask the class to recall two."}</div>
+       <span class="small">Which ones do you still believe?</span></div></div>`;
+ },
+
+ read(el){
+   const mode = readMode();
+   const L2 = view.sub;
+   let story, side;
+   if(mode==="crew"){
+     story = EP1.crew.slice(0, L2+1).map((chunk,ci)=>chunk.map(p=>`<p class="${ci===L2?"new":""}">${p}</p>`).join("")).join("");
+     const s = STOPS[L2];
+     side = `<div class="stop"><span class="sk">${s.k}</span><div class="ask">${s.ask}</div><p>${s.hint}</p></div>`;
+   } else {
+     story = EP1[mode].map(p=>`<p>${p}</p>`).join("");
+     side = `<div class="stop idle"><span class="sk">${mode==="easier"?"Easier read":"Challenge read"}</span>
+       ${mode==="challenge"?`<p>The author puts Tama's perfect grin next to his shaking hands. What does that tell you about him? Why show it instead of writing "Tama was scared"?</p>`:`<p>Same story, shorter sentences. Read it with a partner, then tell what happened in your own words.</p>`}</div>`;
+   }
+   const plain = (mode==="crew"? EP1.crew[L2] : EP1[mode]).join(" ");
+   el.innerHTML = `<div class="read">
+     <div class="page panel">
+       <div class="ph"><div><span class="eyebrow">Text 3 · Episode 1</span><h2>Nothing Like the Brochure</h2></div>
+         <div style="display:flex;gap:12px;align-items:center">${speakBtn("readEp", mode==="crew"?"Read this part":"Read aloud")}</div></div>
+       <div class="seg" role="group" aria-label="Which read"><button data-m="crew" aria-pressed="${mode==="crew"}">Crew read</button><button data-m="easier" aria-pressed="${mode==="easier"}">Easier read</button><button data-m="challenge" aria-pressed="${mode==="challenge"}">Challenge read</button></div>
+       <div class="story ${mode==="challenge"?"small-text":""}" id="story">${story}</div>
+       ${mode==="crew"?`<div class="pager"><span class="pips">${EP1.crew.map((_,i)=>`<i class="${i<=L2?"on":""}"></i>`).join("")}</span><span>${L2<EP1.crew.length-1?"Next ▶ reads on to the next stop":"End of the episode"}</span></div>`:""}
+     </div>
+     <div class="side">${side}
+       <div class="panel wordnotes"><h3>Word help</h3>
+         <div class="wn"><b>capsule</b><span>the small part of a rocket where people sit</span></div>
+         <div class="wn"><b>plunged</b><span>fell fast</span></div>
+         <div class="wn"><b>gauge</b><span>a dial that measures something</span></div>
+         <div class="wn"><b>cramped</b><span>too small, not enough room</span></div>
+         <div class="wn"><b>bunks</b><span>beds stacked on top of each other</span></div></div></div></div>`;
+   el.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{store.set("readMode",b.dataset.m); view.sub=0; renderLesson();}));
+   const rb = el.querySelector("#readEp");
+   rb.addEventListener("click",()=>speak(plain, rb, {rate:.92}));
+   const st = el.querySelector("#story"); const nw = st.querySelector("p.new"); if(nw) st.scrollTop = nw.offsetTop - 20;
+ },
+
+ strategies(el){
+   el.innerHTML = `<div class="strat">
+     <div class="head"><h2>When reading stops making sense</h2><p>Good readers notice when they are lost, then fix it. Tap a card for an example from Episode 1.</p></div>
+     <div class="scards">${STRATS.map(s=>`<button class="scard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F4EFE6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.ic}</svg></span>
+        <h3>${s.h}</h3><span class="how">${s.how}</span><span class="eg">${s.eg}</span><span class="tap">Tap for an example</span></button>`).join("")}</div></div>`;
+   el.querySelectorAll(".scard").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("open")));
+ },
+
+ tchart(el){
+   el.innerHTML = `<div class="tchart">
+     <div class="tc panel"><h2>Brochure or reality?</h2>
+       <div class="tgrid"><div class="th">The brochure promised</div><div class="th">What really happened</div>
+       ${TCHART.map((r,i)=>`<div class="trow"><div class="tcell l">${r[0]}</div><div class="tcell r"><button data-i="${i}"><span class="hid">Tap to reveal</span></button></div></div>`).join("")}</div></div>
+     <div class="side"><div class="panel"><h3>Why?</h3><p>Why did the author make the base so different from the brochure?</p><p class="small">Hint: what problem does it give the crew?</p></div>
+       <div class="panel"><h3>Your T-chart</h3><p>Surface route: copy four rows into your English book.</p></div></div></div>`;
+   el.querySelectorAll(".tcell.r button").forEach(b=>b.addEventListener("click",()=>{
+     const i=+b.dataset.i; const shown=b.querySelector(".shown");
+     b.innerHTML = shown ? `<span class="hid">Tap to reveal</span>` : `<span class="shown">${TCHART[i][1]}</span>`;
+   }));
+ },
+
+ subvert(el){
+   el.innerHTML = `<div class="concept">
+     <div class="def panel"><span class="eyebrow">New word</span><div class="word">subvert</div><div class="say">sub · vert</div>
+       <div class="mean">To <u>set up what the reader expects</u>, then do something different.</div>
+       <p class="small" style="font-size:20px;margin:0">Writers subvert expectations to surprise us. That is our whole unit: science fiction that surprises the reader.</p></div>
+     <div class="egs">${SUBVERT_EGS.map((e,i)=>`<div class="eg panel"><span class="src">${e.src}</span>
+        <div class="half exp"><span class="lab">Sets up</span>${e.exp}</div>
+        <button class="half tw hidden-tw" data-i="${i}"><span class="lab">Then</span><span class="txt">${e.tw}</span></button></div>`).join("")}</div></div>`;
+   el.querySelectorAll("button.tw").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("hidden-tw")));
+ }
+};
+
+/* ================= controls ================= */
+$("#homeBtn").addEventListener("click", renderMenu);
+$("#nextBtn").addEventListener("click", next);
+$("#prevBtn").addEventListener("click", prev);
+function toggleNotes(){
+  const b=$("#notesBtn"); const on = b.getAttribute("aria-pressed")!=="true";
+  b.setAttribute("aria-pressed", on); $("#notes").hidden = !on || view.screen!=="lesson";
+}
+$("#notesBtn").addEventListener("click", toggleNotes);
+
+/* timer */
+let tTotal=300, tLeft=300, tRun=null;
+function drawTimer(){
+  const m=Math.floor(tLeft/60), s=tLeft%60;
+  $("#timeTxt").textContent = `${m}:${String(s).padStart(2,"0")}`;
+  $("#ringArc").setAttribute("stroke-dashoffset", (276.46*(1-tLeft/tTotal)).toFixed(2));
+  $("#tGo").textContent = tRun ? "Pause" : "Start";
+}
+function beep(){
+  try{ const a=new (window.AudioContext||window.webkitAudioContext)(); [0,.35,.7].forEach(t=>{const o=a.createOscillator(), g=a.createGain(); o.frequency.value=880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2,a.currentTime+t); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3); o.start(a.currentTime+t); o.stop(a.currentTime+t+.3);}); }catch(e){}
+}
+function tick(){ tLeft--; if(tLeft<=0){ tLeft=0; clearInterval(tRun); tRun=null; $("#timer").classList.add("ended"); beep(); setTimeout(()=>$("#timer").classList.remove("ended"),4000);} drawTimer(); }
+$("#tGo").addEventListener("click",()=>{ if(tRun){clearInterval(tRun); tRun=null;} else { if(tLeft<=0) tLeft=tTotal; tRun=setInterval(tick,1000);} drawTimer(); });
+$("#tReset").addEventListener("click",()=>{ clearInterval(tRun); tRun=null; tLeft=tTotal; drawTimer(); });
+document.querySelectorAll("#timer .presets button").forEach(b=>b.addEventListener("click",()=>{ clearInterval(tRun); tRun=null; tTotal=tLeft=+b.dataset.min*60; drawTimer(); }));
+function toggleTimer(){ const b=$("#timerBtn"); const on=b.getAttribute("aria-pressed")!=="true"; b.setAttribute("aria-pressed",on); $("#timer").hidden=!on; }
+$("#timerBtn").addEventListener("click", toggleTimer);
+
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName==="TEXTAREA") return;
+  if(["ArrowRight","PageDown"].includes(e.key) || (e.key===" " && view.screen==="lesson" && e.target===document.body)){ e.preventDefault(); next(); }
+  else if(["ArrowLeft","PageUp"].includes(e.key)){ e.preventDefault(); prev(); }
+  else if(e.key==="n"||e.key==="N"){ if(view.screen==="lesson") toggleNotes(); }
+  else if(e.key==="t"||e.key==="T"){ if(view.screen==="lesson") toggleTimer(); }
+  else if(e.key==="h"||e.key==="H"||e.key==="Escape"){ renderMenu(); }
+});
+
+if("speechSynthesis" in window){ window.speechSynthesis.onvoiceschanged = ()=>{}; }
+fit(); drawTimer(); renderMenu();
+</script>
+
+</html>
