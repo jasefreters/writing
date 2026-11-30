@@ -506,6 +506,28 @@ textarea.ideas::placeholder{color:#a59b8a}
 #dustbox .face.photo{position:static;width:200px;height:200px;border-radius:24px;object-fit:cover;border:5px solid #2FA4A0}
 .file .av.pic{background-size:cover!important;background-position:center;color:transparent}
 .realpic{border-radius:18px;overflow:hidden;position:relative;height:300px}
+
+/* key words light up when typed */
+.bank .chip{transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+.bank .chip.lit{background:var(--yellow);color:var(--night);box-shadow:0 0 0 3px #fff3c4,0 0 18px rgba(242,194,48,.8);transform:scale(1.06)}
+.bank .chip.chosen{background:var(--teal);color:#fff}
+.bank .chip.named{background:#fff;color:var(--rust);box-shadow:inset 0 0 0 3px var(--rust)}
+.namenote{display:none;margin:4px 0;padding:10px 14px;border-radius:12px;background:#f7e3dc;font-weight:800;font-size:18px;color:var(--rust);line-height:1.3}
+.namenote.on{display:block;animation:rise .4s ease both}
+
+/* dome lights: zones sit on a box with the photo's own shape, so they stay put at any size */
+.domestage{position:absolute;left:50%;top:50%;width:max(100%,calc(300px * 1600 / 904));aspect-ratio:1600/904;transform:translate(-50%,-50%)}
+.domestage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.domestage .dim{filter:brightness(.42) saturate(.55) hue-rotate(-8deg);
+  -webkit-mask-image:radial-gradient(ellipse 25% 46% at 41% 52%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 25% 46% at 41% 52%,#000 72%,transparent 100%)}
+.domestage .lit{opacity:1}
+.domestage .glow{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.domestage .glow i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,190,90,.42),rgba(255,150,50,.14) 55%,transparent);animation:zoneon 1.4s ease-out both}
+.domestage .glow i.newest{animation:zoneon 1.4s ease-out both,flick 2.6s 1.4s ease-in-out infinite}
+@keyframes zoneon{0%{opacity:0}30%{opacity:1}45%{opacity:.35}60%{opacity:1}100%{opacity:1}}
+@keyframes flick{50%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.domestage .glow i{animation:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 
 <div id="viewport">
@@ -738,7 +760,7 @@ const LESSONS = {
    together:{title:"Our crew member", fields:["Name","Job","Strength","Flaw","Wants"],
      task:"Invent a crew member together. Use a made-up name. Then write two sentences that show a strength and a flaw without naming them.",
      example:"When the lights flickered, he pressed his back against the wall. (shows: afraid of the dark)",
-     banks:[{h:"Strengths",w:["brave","patient","clever","kind","funny","careful"]},{h:"Flaws",w:["bossy","messy","scared of the dark","impatient","forgetful","shy"]}],
+     noName:true, banks:[{h:"Strengths",w:["brave","patient","clever","kind","funny","careful"]},{h:"Flaws",w:["bossy","messy","scared of the dark","impatient","forgetful","shy"]}],
      frame:"When ___, she / he / they ___.", ph:"Type the class's two show sentences here..."},
    yourturn:{
      orbit:{task:"Keep building your crew member from First lines. Use a made-up name, not anyone in our class.",
@@ -842,6 +864,16 @@ function speakBtn(id,label){ return `<button class="speak" id="${id}" data-label
 /* ================= art ================= */
 const ART="art/";
 function pic(name,alt,cls="photo"){ return `<img class="${cls}" src="${ART}${name}.jpg" alt="${alt}" draggable="false">`; }
+// Dome light zones, in % of the menu photo (x, y, glow width, glow height). One switches on per logged lesson.
+const DOME_ZONES=[[41,61,9,11],[29,62,12,10],[54,62,12,10],[17,60,6,8],[63,60,9,8],[30,47,11,8],[55,47,11,8],[35,45,6,7],[34,41,10,6],[45,42,12,6],[42,33,7,8],[41,5,4,5]];
+function domeArt(lit){
+  const z=DOME_ZONES.slice(0,lit);
+  const mask=z.length?z.map(([x,y,w,h])=>`radial-gradient(ellipse ${w*0.85}% ${h*0.85}% at ${x}% ${y}%,#000 50%,transparent 100%)`).join(","):"linear-gradient(transparent,transparent)";
+  const src=`${ART}menu-base.jpg`;
+  return `<div class="domestage" aria-hidden="true"><img src="${src}" alt="" draggable="false"><img class="dim" src="${src}" alt="" draggable="false" style="opacity:${lit>=12?0:(1-lit*0.045).toFixed(2)}">`+
+    `<img class="lit" src="${src}" alt="" draggable="false" style="-webkit-mask-image:${mask};mask-image:${mask}">`+
+    `<div class="glow">${z.map(([x,y,w,h],i)=>`<i class="${i===z.length-1?"newest":""}" style="left:${x}%;top:${y}%;width:${w*1.25}%;height:${h*1.25}%"></i>`).join("")}</div></div>`;
+}
 function lightRow(lit){ let s=""; for(let i=0;i<12;i++) s+=`<i class="${i<lit?"on":""}"></i>`; return `<div class="lightrow" aria-hidden="true">${s}</div>`; }
 function dustFX(n=26){ let s=""; let seed=3; const r=()=>(seed=(seed*9301+49297)%233280)/233280;
   for(let i=0;i<n;i++){ s+=`<i style="top:${(40+r()*58).toFixed(1)}%;left:${(-10+r()*20).toFixed(1)}%;opacity:${(.3+r()*.6).toFixed(2)};animation-duration:${(9+r()*14).toFixed(1)}s;animation-delay:-${(r()*20).toFixed(1)}s;transform:scale(${(.6+r()*1.6).toFixed(2)})"></i>`; }
@@ -953,7 +985,7 @@ function renderMenu(){
   screen.innerHTML = `<div class="menu fade">
     <section class="menu-left">
       <div class="brand"><span class="eyebrow">Junior Mars Program · Term 1</span><h1>Waratah Base</h1><span class="sub">Red Planet Juniors</span></div>
-      <div class="base-art">${pic("menu-base","Waratah Base, a glass dome on Mars at dusk")}${dustFX()}${lightRow(lit)}${alarm?'<span class="alarmtag">WATER ALARM</span>':""}</div>
+      <div class="base-art"><span class="sr-only">Waratah Base, a glass dome on Mars at dusk. ${lit} of 12 dome lights on.</span>${domeArt(lit)}${dustFX()}${lightRow(lit)}${alarm?'<span class="alarmtag">WATER ALARM</span>':""}</div>
       <div class="rule"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2C230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
         <div><div class="k">Mission rule</div><p>${RULE}</p></div></div>
       <div class="systems">
@@ -1021,6 +1053,29 @@ function icans(L){
   return L.cans.map((c,i)=>`<div class="ican"><span class="route-mark ${marks[i]}" title="${names[i]} route" aria-label="${names[i]} route"></span><span>${c}</span></div>`).join("");
 }
 const BOOK_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/></svg>';
+function wordRe(w){ const e=w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+"); return new RegExp("\\b"+e+"(s|es|ed|ing|ly|y|er|est)?\\b","i"); }
+function lightBank(el, noName){
+  const chips=[...el.querySelectorAll(".bank .chip")]; if(!chips.length) return;
+  const box=el.querySelector("textarea"); const inputs=[...el.querySelectorAll(".fields input")];
+  const note=el.querySelector(".namenote");
+  const run=(quiet)=>{
+    const prose=box?box.value:""; const fields=inputs.map(i=>i.value).join(" ");
+    let named=false, newly=false;
+    chips.forEach(c=>{
+      const re=wordRe(c.textContent.trim()); const inProse=re.test(prose), inField=re.test(fields);
+      const was=c.className;
+      c.classList.remove("lit","chosen","named");
+      if(noName){ if(inProse){ c.classList.add("named"); named=true; } else if(inField) c.classList.add("chosen"); }
+      else if(inProse||inField) c.classList.add("lit");
+      if(c.className!==was && (c.classList.contains("lit")||c.classList.contains("chosen"))) newly=true;
+    });
+    if(note) note.classList.toggle("on", named);
+    if(newly && !quiet) sfx("reveal");
+  };
+  if(box) box.addEventListener("input",()=>run(false));
+  inputs.forEach(i=>i.addEventListener("input",()=>run(false)));
+  run(true);
+}
 function bindArea(el, key){ const box=el.querySelector("textarea"); if(!box) return; box.addEventListener("input",()=>{ store.set(key, box.value); const s=el.querySelector(".saveState"); if(s) s.textContent="Saved on this computer"; }); box.addEventListener("keydown", e=>e.stopPropagation()); }
 
 /* ================= DUST log line ================= */
@@ -1179,10 +1234,12 @@ const RENDER = {
        ${T.fields?`<div class="fields">${T.fields.map(f=>`<label>${f}<input data-f="${f}" value="${esc(fieldsVal[f]||"").replace(/"/g,"&quot;")}"></label>`).join("")}</div>`:""}
        <div class="bh"><h3>Our class writing</h3><span class="small saveState">${saved?"Saved on this computer":"Type as the class suggests"}</span></div>
        <textarea class="ideas" placeholder="${T.ph}">${esc(saved)}</textarea>
+       ${T.noName?`<div class="namenote">A red word has been named in our writing. Can we show it instead?</div>`:""}
        <span class="small">${BOOK_ICON} Copy our class writing into your English book.</span>
      </div></div>`;
    bindArea(el, key);
    el.querySelectorAll(".fields input").forEach(inp=>{ inp.addEventListener("keydown",e=>e.stopPropagation()); inp.addEventListener("input",()=>{ const v=store.get(key+"f",{}); v[inp.dataset.f]=inp.value; store.set(key+"f",v); }); });
+   lightBank(el, !!T.noName);
    el.querySelectorAll(".pr button").forEach(b=>b.addEventListener("click",()=>{ const r=T.reality[+b.dataset.i]; const h=b.classList.toggle("hid"); b.textContent = h? "Tap" : r[1]; sfx("reveal"); }));
  },
 
