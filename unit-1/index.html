@@ -330,6 +330,18 @@ textarea.ideas::placeholder{color:#a59b8a}
 .first .head h2{font-family:var(--display);font-size:56px;color:var(--paper);line-height:1;margin:6px 0 0}
 .first .prompt{padding:26px 32px;font-size:36px;font-weight:800;line-height:1.35}
 .fcols{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;min-height:0}
+.fhead{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ftimer{display:flex;align-items:center;gap:14px;background:#0f1630;color:var(--paper);border:3px solid var(--yellow);border-radius:22px;padding:8px 22px 8px 10px;font-weight:900;cursor:pointer;position:relative}
+.ftimer svg{width:74px;height:74px;transform:rotate(-90deg)}
+.ftimer circle{fill:none;stroke-width:10}
+.ftimer .trk{stroke:#26325c}
+.ftimer .arc{stroke:var(--yellow);stroke-dasharray:276.46;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ftimer .ft{font-size:40px;font-variant-numeric:tabular-nums;min-width:92px}
+.ftimer .fl{font-size:22px;color:var(--yellow)}
+.ftimer.low .arc{stroke:#ff5a3c}
+.ftimer.done{animation:flash .6s ease 6}
+.fc .ddraw{font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px;color:var(--rust)}
+.fc .ddraw svg{flex:none}
 .fc{padding:24px 28px;display:flex;flex-direction:column;gap:16px}
 .fc .ch{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:30px}
 .fc .do{font-size:30px;font-weight:900}
@@ -492,6 +504,7 @@ textarea.ideas::placeholder{color:#a59b8a}
 .lightrow i{width:16px;height:16px;border-radius:50%;background:#3b4570;border:2px solid #15203A}
 .lightrow i.on{background:#F2C230;box-shadow:0 0 12px #F2C230}
 .zonecap{position:absolute;left:14px;top:14px;max-width:60%;background:rgba(14,22,48,.82);color:#F2C230;font-weight:800;font-size:16px;padding:6px 12px;border-radius:10px;border:2px solid #F2C230;animation:rise .6s ease both}
+.alarmtag.low{background:#e8a33a;animation:none}
 .alarmtag{position:absolute;right:14px;top:14px;background:#ff5a3c;color:#fff;font-weight:900;font-size:16px;letter-spacing:.06em;padding:6px 12px;border-radius:10px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
 .side-art .cap{z-index:2}
@@ -707,8 +720,9 @@ const LESSON_LIST = [
   {n:12, t:"Launch Broadcast", wk:3}
 ];
 const WEEKS = {1:"Lift-off",2:"The Choice",3:"First Shift"};
-/* Sol clock: one lesson = one sol. Water at the start of lesson n = 12 - n. The recycler is fixed in Episode 2 (Lesson 6), so the alarm clears once Lesson 6 is logged. */
-function waterNow(){ const d=store.get("done",[]); if(!d.includes(2) || d.includes(6)) return null; const m=Math.max(...d); return Math.max(0, 11-m); }
+/* Sol clock: one lesson = one sol. Water at the start of lesson n = 12 - n. Episode 2 (Lesson 6) gets the recycler dripping: water holds at 5 sols (amber WATER LOW) until Text 7 in Lesson 12 solves it. */
+function waterNow(){ const d=store.get("done",[]); if(!d.includes(2) || d.includes(12)) return null; if(d.includes(6)) return 5; const m=Math.max(...d); return Math.max(0, 11-m); }
+function waterTrickle(){ const d=store.get("done",[]); return d.includes(6) && !d.includes(12); }
 
 const DUST_LINES = {
  1:"MISSION LOG SAVED.\nDUST PREDICTS YOUR STAY WILL BE PERFECT. DUST IS PROGRAMMED TO PREDICT THAT.\nLAUNCH IS NEXT LESSON. PLEASE KEEP YOUR ARMS INSIDE THE ROCKET.",
@@ -718,8 +732,8 @@ const DUST_LINES = {
  5:()=>branch()==="rover" ? "VOTE LOCKED IN: THE ROVER. MESSAGE SENT TO MISSION CONTROL.\nPIP HAS NOT ANSWERED A SIGNAL IN ELEVEN YEARS. DUST IS SURE THAT IS FINE.\nPACK A TORCH."
    : branch()==="crater" ? "VOTE LOCKED IN: THE CRATER. MESSAGE SENT TO MISSION CONTROL.\nTAMA HAS ASKED DUST TO PACK AN ALIEN NET. DUST DOES NOT HAVE AN ALIEN NET.\nPACK A TORCH."
    : "MISSION LOG SAVED. THE VOTE IS NOT LOCKED IN YET. THE CREW IS STILL STANDING AT THE DOOR.",
- 6:()=>branch()==="rover" ? "WATER RECYCLER: ONLINE. CUPS: FULL.\nPIP IS STILL ON THE RIDGE, FOLLOWING THE SUN. DUST HAS SENT IT A HELLO. DUST IS WAITING FOR A REPLY.\nNEXT LESSON: YOU PLAN A TWIST OF YOUR OWN."
-   : "WATER RECYCLER: ONLINE. ICE POOL: LOGGED. ALIENS FOUND: ZERO.\nTAMA SAYS \"YET.\" DUST HAS NOTED THIS.\nNEXT LESSON: YOU PLAN A TWIST OF YOUR OWN.",
+ 6:()=>branch()==="rover" ? "WATER RECYCLER: DRIPPING. WATER: HOLDING AT 5 SOLS. NOT FIXED. NOT BROKEN. DUST CALLS THIS 'FINE-ISH'.\nPIP IS STILL ON THE RIDGE, FOLLOWING THE SUN. DUST HAS SENT IT A HELLO. DUST IS WAITING FOR A REPLY.\nNEXT LESSON: YOU PLAN A TWIST OF YOUR OWN."
+   : "WATER RECYCLER: DRIPPING. WATER: HOLDING AT 5 SOLS. ICE POOL: LOGGED. ALIENS FOUND: ZERO.\nTAMA SAYS \"YET.\" DUST HAS NOTED THIS.\nNEXT LESSON: YOU PLAN A TWIST OF YOUR OWN.",
  7:"PLANS RECEIVED. DUST HAS NEVER SEEN SO MANY TWISTS. DUST IS NOW DIZZY.",
  8:"OPENING LINES STORED. DUST READ THEM ALL TWICE. DUST DOES NOT SLEEP, BUT IF IT DID, IT WOULD NOT HAVE.",
  9:"TWIST DETECTED. TWIST DETECTED. TWIST DETECTED.\nPLEASE STOP SURPRISING DUST.",
@@ -962,7 +976,7 @@ const EP2 = {
     "\"What is it?\" Priya shouted. \"Zara? Talk to us!\"",
     "\"Water!\" Zara shouted back. \"And a delivery!\""],
    ["Inside the pod, wrapped in plastic, were a brand-new filter cartridge and a spare pump. By the time the four of them had hauled the pod up the crater wall, the sky had turned from butterscotch to deep blue, which is what sunset looks like on Mars.",
-    "That night, Leo slid the cartridge into the recycler. It hummed, gurgled and began to drip clean water into the tank. Tama watched it for a long time.",
+    "That night, Leo slid the cartridge into the recycler. It hummed, gurgled and began to drip clean water into the tank. Only a trickle. Tama watched it for a long time anyway.",
     "\"I still think there might be aliens,\" he said. \"They just didn't come today.\""]],
   stops:[
    {k:"Expectation", ask:"A strange glow at the bottom of a crater. What do you expect it to be?", hint:"Tama has already decided. Lots of science fiction starts exactly like this."},
@@ -984,7 +998,7 @@ const EP2 = {
     "That was when Leo understood. \"It's not haunted,\" he said. \"It's solar powered. It sleeps to save energy, and it moves to follow the sunlight. It's been alive this whole time. It's just been alone.\""],
    ["PIP, a rover built to collect rock samples, had kept a full set of spare parts in its storage bay: two filter cartridges and a pump still sealed in its packet. Leo lifted them out as gently as if they were eggs.",
     "As the crew walked home, Zara looked back. On the ridge, PIP flashed its lights twice. She decided that meant thank you.",
-    "That night, the recycler hummed, gurgled and began to drip clean water into the tank. For the first time since landing, the crew filled their cups right to the top."]],
+    "That night, the recycler hummed, gurgled and began to drip clean water into the tank. It was only a trickle, but for the first time since landing, the water number stopped going down."]],
   stops:[
    {k:"Expectation", ask:"Leo says PIP is dead. What does Priya's clue make you expect?", hint:"\"Dead things don't move.\" The author is setting something up."},
    {k:"Build-up", ask:"Which sentences make this moment slow and scary?", hint:"Short sentences. Sounds (hissed, clunk). The last line stands on its own."},
@@ -1061,7 +1075,7 @@ const LESSONS_456 = {
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today the class decides what happens next in the story."},
     {type:"radio", key:"vote", label:"Briefing", notes:"<b>4 min. Story moment.</b> Play Dr Okafor's briefing, then DUST. Tap each card after students answer. Keep it neutral: don't hint which way you'd vote."},
     {type:"chat", label:"Crew chat", notes:"<b>3 min.</b> Four students read the crew chat aloud in parts. Then tap the table rows: <b>how does each speaker sound, and why?</b> Point at Priya's row: that's what we write today."},
-    {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Before any talk, students write which they'd choose and why (Dome: one sentence in Book 1, page 8). Most will write it casually. That's fine: they turn it into a formal message in Your turn."},
+    {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Before any talk, students write which they'd choose and why (Dome: one sentence plus a quick drawing of what the crew will find, in Book 1, page 8). Tap the timer: 3 minutes. Most will write it casually. That's fine: they turn it into a formal message in Your turn."},
     {type:"move", key:"m5", label:"Writer's move", notes:"<b>4 min. Writer's move: write for your audience.</b> Read the weak line (the crew chat way), then the strong one. <b>Why would Mission Control prefer the strong one?</b> Tap each card to light up the decision, the reasons and the times. The example is about jam on purpose, so it doesn't sway the vote."},
     {type:"built", key:"nursery", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> A message about a different decision. Before each press, ask: <b>what does Mission Control need to know next?</b>"},
     {type:"vote", label:"The vote", notes:"<b>7 min. The vote.</b> 3 minutes: partners talk it over using a stem from the board. Then a show of hands for each option; tap + to count. Press Lock in the vote. Read the result in role, as Commander Priya. Once it's locked, the board takes the class down that path. Only download or print the winning Book 2."},
@@ -1089,7 +1103,7 @@ const LESSONS_456 = {
      revisit:{orbit:"Read your first lines. Turn them into a formal message with two reasons and times.", dome:"Read your sentence. Add because and a reason."}},
    first:{prompt:"Crater or rover? Before we talk, what would you choose, and why?",
      orbit:"Write 2 sentences.", ostarter:"I would choose the ___ because ___.",
-     dome:"Write 1 sentence.", dstarter:"I pick the ___.", dwhere:"Book 1, page 8"},
+     dome:"Write 1 sentence.", dstarter:"I pick the ___.", ddraw:"Then draw what the crew will find there.", dwhere:"Book 1, page 8"},
    quiz:{q:"Which line would you send to Mission Control?", opts:["crater!!! glowing = cool","Dr Okafor, the crew has voted to investigate the crater because it may hold water.","Tama says no aliens pls","we go now bye"], a:1}
  },
  6:{title:"Into the unknown", tag:"Lesson 6", pic:"l3-rover", picAlt:"A crew member heading out across the red dust", cap:"One trip. One chance.", episode:true,
@@ -1351,11 +1365,11 @@ function renderMenu(){
   screen.innerHTML = `<div class="menu fade">
     <section class="menu-left">
       <div class="brand"><span class="eyebrow">Junior Mars Program · Term 1</span><h1>Waratah Base</h1><span class="sub">Red Planet Juniors</span></div>
-      <div class="base-art"><span class="sr-only">Waratah Base, a glass dome on Mars at dusk. ${lit} of 12 dome lights on.</span>${domeArt(lit)}${dustFX()}${lightRow(lit)}${lit?`<span class="zonecap">Lesson ${lit} lit ${ZONE_NAMES[lit-1]}</span>`:""}${alarm?'<span class="alarmtag">WATER ALARM</span>':""}</div>
+      <div class="base-art"><span class="sr-only">Waratah Base, a glass dome on Mars at dusk. ${lit} of 12 dome lights on.</span>${domeArt(lit)}${dustFX()}${lightRow(lit)}${lit?`<span class="zonecap">Lesson ${lit} lit ${ZONE_NAMES[lit-1]}</span>`:""}${alarm?(waterTrickle()?'<span class="alarmtag low">WATER LOW</span>':'<span class="alarmtag">WATER ALARM</span>'):""}</div>
       <div class="rule"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2C230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
         <div><div class="k">Mission rule</div><p>${RULE}</p></div></div>
       <div class="systems">
-        <div class="sys ${alarm?"bad":""}"><span class="n">Water recycler</span><span class="s"><i></i>${alarm?"Offline":"Online"}</span>${alarm?`<span class="w">Water left: ${water} sol${water===1?"":"s"}</span>`:""}</div>
+        <div class="sys ${alarm?"bad":""}"><span class="n">Water recycler</span><span class="s"><i></i>${alarm?(waterTrickle()?"Dripping":"Offline"):"Online"}</span>${alarm?`<span class="w">Water left: ${water} sol${water===1?"":"s"}</span>`:""}</div>
         <div class="sys"><span class="n">Air cleaner</span><span class="s"><i></i>Online</span></div>
         <div class="sys"><span class="n">Power store</span><span class="s"><i></i>Online</span></div>
       </div>
@@ -1418,6 +1432,7 @@ function icans(L){
   const marks=["rm-dome","rm-surface","rm-orbit"], names=["Dome","Surface","Orbit"];
   return L.cans.map((c,i)=>`<div class="ican"><span class="route-mark ${marks[i]}" title="${names[i]} route" aria-label="${names[i]} route"></span><span>${c}</span></div>`).join("");
 }
+const PENCIL = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg>';
 const BOOK_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/></svg>';
 function wordRe(w){ const e=w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+"); return new RegExp("\\b"+e+"(s|es|ed|ing|ly|y|er|est)?\\b","i"); }
 function lightBank(el, noName){
@@ -1479,7 +1494,7 @@ const RENDER = {
       ${pathNote}${needPick?`<div class="pick"><b>No vote is saved on this computer.</b> Which path did the class vote for in Lesson 5?<div class="pickrow"><button data-b="crater">The Crater</button><button data-b="rover">The Rover</button></div></div>`:""}
      </div>
      <div class="side-art">${L.pic?pic(L.pic,L.picAlt||""):(L.art==="rocket"?rocketSVG():baseSVG({lit:store.get("done",[]).length, alarm:waterNow()!==null}))}${dustFX(14)}
-       <div class="cap">${L.cap}${waterNow()!==null&&view.lesson>2?` Water left: ${12-view.lesson} sols.`:""}</div></div></div>`;
+       <div class="cap">${L.cap}${waterNow()!==null&&view.lesson>2?` Water left: ${view.lesson>6?5:12-view.lesson} sols${view.lesson>6?' (a trickle is holding it)':''}.`:""}</div></div></div>`;
    el.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{ store.set("vote", b.dataset.b); sfx("log"); renderLesson(); }));
  },
 
@@ -1617,13 +1632,15 @@ const RENDER = {
  first(el, L){
    const F = L.first;
    el.innerHTML = `<div class="first">
-     <div class="head"><span class="eyebrow">First lines</span><h2>Start your writing</h2></div>
+     <div class="head fhead"><div><span class="eyebrow">First lines</span><h2>Start your writing</h2></div>
+       <button class="ftimer" type="button" aria-label="Start the 3 minute timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">3:00</span><span class="fl">Start</span></button></div>
      <div class="prompt panel">${F.prompt}</div>
      <div class="fcols">
-       <div class="fc panel"><div class="ch"><span class="route-mark rm-dome"></span><b>Dome</b></div><div class="do">${F.dome}</div><div class="starter">${F.dstarter}</div><div class="where">${BOOK_ICON}${F.dwhere}</div></div>
+       <div class="fc panel"><div class="ch"><span class="route-mark rm-dome"></span><b>Dome</b></div><div class="do">${F.dome}</div><div class="starter">${F.dstarter}</div>${F.ddraw?`<div class="ddraw">${PENCIL}${F.ddraw}</div>`:""}<div class="where">${BOOK_ICON}${F.dwhere}</div></div>
        <div class="fc panel"><div class="ch"><span class="route-mark rm-surface"></span><span class="route-mark rm-orbit"></span><b>Surface and Orbit</b></div><div class="do">${F.orbit}</div><div class="starter">${F.ostarter}</div><div class="where">${BOOK_ICON}Draft Writing book</div></div>
      </div>
      <div class="later">Just start. You will come back to these lines later and make them better.</div></div>`;
+   firstTimer(el.querySelector(".ftimer"), F.secs||180);
  },
 
  subvert(el, L){
@@ -1789,6 +1806,12 @@ function toggleNotes(){ const b=$("#notesBtn"); const on = b.getAttribute("aria-
 $("#notesBtn").addEventListener("click", toggleNotes);
 
 let tTotal=300, tLeft=300, tRun=null;
+function firstTimer(btn,total){
+  if(!btn) return; let left=total, run=null; const arc=btn.querySelector(".arc"), ft=btn.querySelector(".ft"), fl=btn.querySelector(".fl"), C=276.46;
+  const draw=()=>{ ft.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`; arc.style.strokeDashoffset=(C*(1-left/total)).toFixed(2); fl.textContent= run?"Pause":(left<=0?"Again":(left<total?"Go on":"Start")); btn.classList.toggle("low", left<=30 && left>0); };
+  btn.addEventListener("click",()=>{ ac(); if(run){clearInterval(run); run=null;} else { if(left<=0) left=total; run=setInterval(()=>{ if(!btn.isConnected){clearInterval(run);return;} left--; if(left<=0){left=0; clearInterval(run); run=null; btn.classList.add("done"); beep(); setTimeout(()=>btn.classList.remove("done"),4000);} draw(); },1000);} draw(); });
+  draw();
+}
 function drawTimer(){ const m=Math.floor(tLeft/60), s=tLeft%60; $("#timeTxt").textContent = `${m}:${String(s).padStart(2,"0")}`; $("#ringArc").setAttribute("stroke-dashoffset", (276.46*(1-tLeft/tTotal)).toFixed(2)); $("#tGo").textContent = tRun ? "Pause" : "Start"; }
 function beep(){ if(muted()) return; [0,.35,.7].forEach(t=>tone(880,880,.3,"sine",.2,t)); }
 function tick(){ tLeft--; if(tLeft<=0){ tLeft=0; clearInterval(tRun); tRun=null; $("#timer").classList.add("ended"); beep(); setTimeout(()=>$("#timer").classList.remove("ended"),4000);} drawTimer(); }
