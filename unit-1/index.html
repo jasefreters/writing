@@ -528,6 +528,32 @@ textarea.ideas::placeholder{color:#a59b8a}
 @keyframes flick{50%{opacity:.7}}
 @media (prefers-reduced-motion:reduce){.domestage .glow i{animation:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- centring + phone (portrait) layout ---------- */
+#stage{position:absolute;left:50%;top:50%;margin:-450px 0 0 -800px}
+body.portrait{overflow-x:hidden;overflow-y:auto}
+body.portrait #viewport{position:static;display:block;overflow:visible}
+body.portrait #stage{position:relative;left:auto;top:auto;margin:0;width:1000px;height:auto;border-radius:0;box-shadow:none;transform:none;display:flex;flex-direction:column}
+body.portrait #stars{position:fixed;width:1000px;height:100%}
+body.portrait .topbar{position:sticky;top:0;height:auto;min-height:84px;flex-wrap:wrap;row-gap:6px;padding:10px 22px;background:var(--night);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body.portrait .topbar .track{flex-basis:100%;order:3}
+body.portrait #screen{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:18px 22px 22px;flex:1}
+body.portrait #screen > *{position:relative;inset:auto;align-content:start}
+body.portrait #screen > * > *{min-height:0}
+body.portrait .parts .part{min-height:110px}
+body.portrait .menu,body.portrait .start,body.portrait .radio,body.portrait .broch,body.portrait .concept,body.portrait .check,body.portrait .read,body.portrait .built,body.portrait .together{grid-template-columns:1fr!important;grid-template-rows:none!important}
+body.portrait .words,body.portrait .move,body.portrait .first,body.portrait .yt,body.portrait .files{grid-template-rows:none!important}
+body.portrait .menu{padding:8px 0 0}
+body.portrait .cols,body.portrait .fcols,body.portrait .ways,body.portrait .poster .body{grid-template-columns:1fr!important}
+body.portrait .parts{grid-template-columns:repeat(4,1fr)!important}
+body.portrait .col .cb{overflow:visible}
+body.portrait textarea{min-height:240px}
+body.portrait .count{min-height:620px}
+body.portrait .bottombar{position:sticky;bottom:0;height:auto;min-height:84px;flex-wrap:wrap;row-gap:10px;padding:12px 22px;background:var(--night);box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+body.portrait .keyhint{display:none}
+body.portrait #notes{position:fixed;left:16px;right:16px;bottom:110px;max-height:60vh;overflow:auto}
+body.portrait #timer{position:fixed;top:110px;right:16px}
+body.portrait #dustbox{position:fixed}
 </style>
 
 <div id="viewport">
@@ -788,7 +814,13 @@ const screen = $("#screen");
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 
 /* ================= scaling ================= */
-function fit(){ const s = Math.min(window.innerWidth/1600, window.innerHeight/900); $("#stage").style.transform = `scale(${s})`; }
+function fit(){
+  const W=window.innerWidth, H=window.innerHeight, st=$("#stage");
+  const portrait = H>W && W<1000;            // phones held upright get a stacked, scrolling layout
+  document.body.classList.toggle("portrait", portrait);
+  if(portrait){ const z=W/1000; st.style.transform=""; st.style.zoom=z; st.style.minHeight=(H/z)+"px"; }
+  else { st.style.zoom=""; st.style.minHeight=""; st.style.transform=`scale(${Math.min(W/1600, H/900)})`; }
+}
 window.addEventListener("resize", fit);
 
 /* ================= stars ================= */
@@ -967,7 +999,7 @@ function countSVG(){
 
 /* ================= MENU ================= */
 function renderMenu(){
-  stopSpeech();
+  stopSpeech(); window.scrollTo(0,0);
   $("#topbar").hidden = true; $("#bottombar").hidden = true; $("#notes").hidden = true;
   screen.style.left=screen.style.right=screen.style.top=screen.style.bottom="0";
   const done = store.get("done", []);
@@ -1015,7 +1047,7 @@ function goBase(){ if(view.screen==="lesson") sfx("base"); renderMenu(); }
 /* ================= LESSON shell ================= */
 function openLesson(n){ view = {screen:"lesson", lesson:n, step:0, sub:0}; renderLesson(); }
 function renderLesson(){
-  stopSpeech();
+  stopSpeech(); window.scrollTo(0,0);
   const L = LESSONS[view.lesson];
   $("#topbar").hidden = false; $("#bottombar").hidden = false;
   screen.style.left="28px"; screen.style.right="28px"; screen.style.top="96px"; screen.style.bottom="92px";
