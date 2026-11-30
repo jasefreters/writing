@@ -491,6 +491,7 @@ textarea.ideas::placeholder{color:#a59b8a}
 .lightrow{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px}
 .lightrow i{width:16px;height:16px;border-radius:50%;background:#3b4570;border:2px solid #15203A}
 .lightrow i.on{background:#F2C230;box-shadow:0 0 12px #F2C230}
+.zonecap{position:absolute;left:14px;top:14px;max-width:60%;background:rgba(14,22,48,.82);color:#F2C230;font-weight:800;font-size:16px;padding:6px 12px;border-radius:10px;border:2px solid #F2C230;animation:rise .6s ease both}
 .alarmtag{position:absolute;right:14px;top:14px;background:#ff5a3c;color:#fff;font-weight:900;font-size:16px;letter-spacing:.06em;padding:6px 12px;border-radius:10px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
 .side-art .cap{z-index:2}
@@ -519,10 +520,10 @@ textarea.ideas::placeholder{color:#a59b8a}
 .domestage{position:absolute;left:50%;top:50%;width:max(100%,calc(300px * 1600 / 904));aspect-ratio:1600/904;transform:translate(-50%,-50%)}
 .domestage img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .domestage .dim{filter:brightness(.42) saturate(.55) hue-rotate(-8deg);
-  -webkit-mask-image:radial-gradient(ellipse 25% 46% at 41% 52%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 25% 46% at 41% 52%,#000 72%,transparent 100%)}
+  --dm:radial-gradient(ellipse 25% 46% at 41% 52%,#000 72%,transparent 100%),radial-gradient(ellipse 5% 8% at 17% 61%,#000 60%,transparent 100%),radial-gradient(ellipse 4.5% 8% at 63.5% 61%,#000 60%,transparent 100%);-webkit-mask-image:var(--dm);mask-image:var(--dm)}
 .domestage .lit{opacity:1}
 .domestage .glow{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
-.domestage .glow i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,190,90,.42),rgba(255,150,50,.14) 55%,transparent);animation:zoneon 1.4s ease-out both}
+.domestage .glow i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,200,100,.62),rgba(255,150,50,.2) 55%,transparent);animation:zoneon 1.4s ease-out both}
 .domestage .glow i.newest{animation:zoneon 1.4s ease-out both,flick 2.6s 1.4s ease-in-out infinite}
 @keyframes zoneon{0%{opacity:0}30%{opacity:1}45%{opacity:.35}60%{opacity:1}100%{opacity:1}}
 @keyframes flick{50%{opacity:.7}}
@@ -1228,7 +1229,8 @@ function speakBtn(id,label){ return `<button class="speak" id="${id}" data-label
 const ART="art/";
 function pic(name,alt,cls="photo"){ return `<img class="${cls}" src="${ART}${name}.jpg" alt="${alt}" draggable="false">`; }
 // Dome light zones, in % of the menu photo (x, y, glow width, glow height). One switches on per logged lesson.
-const DOME_ZONES=[[41,61,9,11],[29,62,12,10],[54,62,12,10],[17,60,6,8],[63,60,9,8],[30,47,11,8],[55,47,11,8],[35,45,6,7],[34,41,10,6],[45,42,12,6],[42,33,7,8],[41,5,4,5]];
+const DOME_ZONES=[[41,61,9,11],[29,62,12,10],[54,62,12,10],[17,60,8,10],[63,60,8,10],[30,47,11,8],[55,47,11,8],[35,45,6,7],[34,41,10,6],[45,42,12,6],[42,33,7,8],[41,5,4,5]];
+const ZONE_NAMES=["the main airlock","the west sleeping pod","the east sleeping pod","the west storage pod","the east workshop pod","the west garden deck","the east garden deck","the kitchen","the science lab","the upper walkway","the control tower","the beacon on the roof"];
 function domeArt(lit){
   const z=DOME_ZONES.slice(0,lit);
   const mask=z.length?z.map(([x,y,w,h])=>`radial-gradient(ellipse ${w*0.85}% ${h*0.85}% at ${x}% ${y}%,#000 50%,transparent 100%)`).join(","):"linear-gradient(transparent,transparent)";
@@ -1349,7 +1351,7 @@ function renderMenu(){
   screen.innerHTML = `<div class="menu fade">
     <section class="menu-left">
       <div class="brand"><span class="eyebrow">Junior Mars Program · Term 1</span><h1>Waratah Base</h1><span class="sub">Red Planet Juniors</span></div>
-      <div class="base-art"><span class="sr-only">Waratah Base, a glass dome on Mars at dusk. ${lit} of 12 dome lights on.</span>${domeArt(lit)}${dustFX()}${lightRow(lit)}${alarm?'<span class="alarmtag">WATER ALARM</span>':""}</div>
+      <div class="base-art"><span class="sr-only">Waratah Base, a glass dome on Mars at dusk. ${lit} of 12 dome lights on.</span>${domeArt(lit)}${dustFX()}${lightRow(lit)}${lit?`<span class="zonecap">Lesson ${lit} lit ${ZONE_NAMES[lit-1]}</span>`:""}${alarm?'<span class="alarmtag">WATER ALARM</span>':""}</div>
       <div class="rule"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2C230" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
         <div><div class="k">Mission rule</div><p>${RULE}</p></div></div>
       <div class="systems">
