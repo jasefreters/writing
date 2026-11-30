@@ -1032,7 +1032,7 @@ Object.assign(BUILT, {
 });
 
 const LESSONS_456 = {
- 4:{title:"Fixing Leo's log", tag:"Lesson 4", pic:"l2-real-base", picAlt:"Inside the cramped base", cap:"Sol 3 at Waratah Base.",
+ 4:{title:"Fixing Leo's log", tag:"Lesson 4", pic:"l4-log", picAlt:"Leo writing his log in the cramped base, under a red warning light by the dripping water tank", cap:"Sol 3 at Waratah Base.",
    cans:["I can pick a better doing word and write a sentence.","I can swap lazy verbs for precise verbs.","I can turn log notes into a story paragraph with precise verbs."],
    books:["English book","Draft Writing book","Reference Book"],
    steps:[
@@ -1068,7 +1068,7 @@ const LESSONS_456 = {
      dome:"Write 1 sentence.", dstarter:"My crew member went to the ___.", dwhere:"Book 1, page 7"},
    quiz:{q:"Which sentence uses the most precise verb?", opts:["Leo went to the pump.","Leo did the pump.","Leo got to the pump.","Leo scrambled over to the pump."], a:3}
  },
- 5:{title:"The vote", tag:"Lesson 5", pic:"menu-base", picAlt:"Waratah Base under a dusty Mars sky", cap:"Two choices. One trip.",
+ 5:{title:"The vote", tag:"Lesson 5", pic:"l5-comms", picPos:"22% 50%", picAlt:"Commander Priya at the radio console, a map with two routes on the screen", cap:"Two choices. One trip.",
    cans:["I can pick crater or rover and say why.","I can write a polite message with reasons and times.","I can show how my words change for different audiences."],
    books:["Reference Book","Draft Writing book","English book"],
    steps:[
@@ -1106,7 +1106,7 @@ const LESSONS_456 = {
      dome:"Write 1 sentence.", dstarter:"I pick the ___.", ddraw:"Then draw what the crew will find there.", dwhere:"Book 1, page 8"},
    quiz:{q:"Which line would you send to Mission Control?", opts:["crater!!! glowing = cool","Dr Okafor, the crew has voted to investigate the crater because it may hold water.","Tama says no aliens pls","we go now bye"], a:1}
  },
- 6:{title:"Into the unknown", tag:"Lesson 6", pic:"l3-rover", picAlt:"A crew member heading out across the red dust", cap:"One trip. One chance.", episode:true,
+ 6:{title:"Into the unknown", tag:"Lesson 6", pic:"l6-crater", picBy:{crater:["l6-crater","The crew climbing down into the crater towards the blue glow","photo","60% 50%"],rover:["l6-rover","The crew walking up the ridge towards PIP the old rover","photo","72% 50%"]}, picAlt:"The crew heading out", cap:"One trip. One chance.", episode:true,
    cans:["I can say who my crew member is, between two commas.","I can add a detail between two commas.","I can use two appositives to introduce a character and a place."],
    books:["Reference Book","Draft Writing book","English book"],
    steps:[
@@ -1241,7 +1241,7 @@ function speakBtn(id,label){ return `<button class="speak" id="${id}" data-label
 
 /* ================= art ================= */
 const ART="art/";
-function pic(name,alt,cls="photo"){ return `<img class="${cls}" src="${ART}${name}.jpg" alt="${alt}" draggable="false">`; }
+function pic(name,alt,cls="photo",pos){ return `<img class="${cls}" src="${ART}${name}.jpg" alt="${alt}" draggable="false"${pos?` style="object-position:${pos}"`:""}>`; }
 // Dome light zones, in % of the menu photo (x, y, glow width, glow height). One switches on per logged lesson.
 const DOME_ZONES=[[41,61,9,11],[29,62,12,10],[54,62,12,10],[17,60,8,10],[63,60,8,10],[30,47,11,8],[55,47,11,8],[35,45,6,7],[34,41,10,6],[45,42,12,6],[42,33,7,8],[41,5,4,5]];
 const ZONE_NAMES=["the main airlock","the west sleeping pod","the east sleeping pod","the west storage pod","the east workshop pod","the west garden deck","the east garden deck","the kitchen","the science lab","the upper walkway","the control tower","the beacon on the roof"];
@@ -1493,7 +1493,7 @@ const RENDER = {
       <div class="books">Books today: ${L.books.map(b=>`<span class="chip">${b}</span>`).join("")}</div>
       ${pathNote}${needPick?`<div class="pick"><b>No vote is saved on this computer.</b> Which path did the class vote for in Lesson 5?<div class="pickrow"><button data-b="crater">The Crater</button><button data-b="rover">The Rover</button></div></div>`:""}
      </div>
-     <div class="side-art">${L.pic?pic(L.pic,L.picAlt||""):(L.art==="rocket"?rocketSVG():baseSVG({lit:store.get("done",[]).length, alarm:waterNow()!==null}))}${dustFX(14)}
+     <div class="side-art">${L.pic?(L.picBy?pic(...L.picBy[branch()||"crater"]):pic(L.pic,L.picAlt||"","photo",L.picPos)):(L.art==="rocket"?rocketSVG():baseSVG({lit:store.get("done",[]).length, alarm:waterNow()!==null}))}${dustFX(14)}
        <div class="cap">${L.cap}${waterNow()!==null&&view.lesson>2?` Water left: ${view.lesson>6?5:12-view.lesson} sols${view.lesson>6?' (a trickle is holding it)':''}.`:""}</div></div></div>`;
    el.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>{ store.set("vote", b.dataset.b); sfx("log"); renderLesson(); }));
  },
