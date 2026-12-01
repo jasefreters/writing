@@ -432,6 +432,39 @@ textarea.ideas::placeholder{color:#a59b8a}
 .tg-right .bh h3{font-size:26px;font-weight:900;display:flex;align-items:center;gap:12px}
 .prev{background:#fffaf2;border:3px solid var(--line);border-radius:16px;padding:12px 16px;font-size:21px;line-height:1.45;white-space:pre-wrap;max-height:180px;overflow:auto}
 .fields{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ways.four{grid-template-columns:repeat(4,1fr);gap:16px}
+.ways.four .way h3{font-size:26px}
+.para .pt.list{display:flex;flex-direction:column;gap:12px;font-size:27px;line-height:1.4}
+.para .pt.list .prow{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:baseline;padding:8px 12px;border-radius:12px;animation:rise .4s ease both}
+.para .pt.list .prow b{font-family:var(--display);font-size:24px;color:var(--rust);letter-spacing:.02em}
+.para .pt.list .prow.now{background:#fbe7a6}
+.fields.n4{grid-template-columns:repeat(2,1fr)}
+.cards{position:absolute;inset:0;display:grid;grid-template-columns:1fr 690px;gap:24px}
+.cards .cl{display:flex;flex-direction:column;gap:14px;padding:28px 34px;min-height:0;overflow:auto}
+.cards .cl h2{font-family:var(--display);font-size:50px;line-height:1}
+.cards .lead{margin:0;font-size:25px;line-height:1.45;font-weight:600}
+.cards .cquote{position:relative;background:#fff6e2;border:3px dashed #e0b96a;border-radius:18px;padding:16px 20px 18px;font-size:29px;line-height:1.4;font-weight:800;color:var(--ink)}
+.cards .cquote .lab{display:block;font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.cards .cquote .qh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.cards .cquote .qh .lab{margin:0}
+.cards .stop{margin-top:auto;padding:18px 22px;gap:8px}
+.cards .stop .ask{font-size:27px}
+.cards .stop p{font-size:20px}
+.citems{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto}
+.citem{flex:0 0 auto;display:flex;gap:16px;align-items:flex-start;padding:14px 18px;min-height:0}
+.citem .av{flex:none;width:72px;height:72px;border-radius:50%;background-size:cover;background-position:center;border:3px solid var(--teal)}
+.citem .num{flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:var(--yellow);font-family:var(--display);font-size:38px}
+.citem .cbody{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.citem .nm{font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+.citem .ct{margin:0;font-size:23px;line-height:1.35;font-weight:700}
+.citem .play{align-self:flex-start;font:inherit;font-weight:900;font-size:20px;padding:8px 18px;border-radius:999px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+.citem .flip{font:inherit;text-align:left;border:3px dashed var(--line);background:#fffaf2;border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--ink)}
+.citem .flip .tap{font-size:18px;font-weight:800;color:var(--ink-soft)}
+.citem .flip .back{display:none;font-size:23px;font-weight:800;line-height:1.35}
+.citem .flip.open{border-style:solid;border-color:var(--teal);background:#dff1ef}
+.citem .flip.open .tap{display:none}
+.citem .flip.open .back{display:block;animation:rise .35s ease both}
+body.portrait .cards{grid-template-columns:1fr!important;position:relative;inset:auto}
 .fields label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 .fields input{font:inherit;font-size:21px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--ink);border:3px dashed var(--line);border-radius:12px;padding:8px 10px;background:#fffaf2;width:100%}
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:19px;line-height:1.3}
@@ -712,9 +745,9 @@ const LESSON_LIST = [
   {n:4, t:"Fixing Leo's log", wk:1, ready:true},
   {n:5, t:"The vote", wk:2, vote:true, ready:true},
   {n:6, t:"Into the unknown", wk:2, ready:true},
-  {n:7, t:"Plan the twist", wk:2},
-  {n:8, t:"First lines", wk:2},
-  {n:9, t:"The surprise", wk:3},
+  {n:7, t:"Plan the twist", wk:2, ready:true},
+  {n:8, t:"The opening", wk:2, ready:true},
+  {n:9, t:"The surprise", wk:3, ready:true},
   {n:10, t:"The ending", wk:3},
   {n:11, t:"Edit and publish", wk:3},
   {n:12, t:"Launch Broadcast", wk:3}
@@ -734,9 +767,9 @@ const DUST_LINES = {
    : "MISSION LOG SAVED. THE VOTE IS NOT LOCKED IN YET. THE CREW IS STILL STANDING AT THE DOOR.",
  6:()=>branch()==="rover" ? "WATER RECYCLER: DRIPPING. WATER: HOLDING AT 5 SOLS. NOT FIXED. NOT BROKEN. DUST CALLS THIS 'FINE-ISH'.\nPIP IS STILL ON THE RIDGE, FOLLOWING THE SUN. DUST HAS SENT IT A HELLO. DUST IS WAITING FOR A REPLY.\nNEXT LESSON: YOU PLAN A TWIST OF YOUR OWN."
    : "WATER RECYCLER: DRIPPING. WATER: HOLDING AT 5 SOLS. ICE POOL: LOGGED. ALIENS FOUND: ZERO.\nTAMA SAYS \"YET.\" DUST HAS NOTED THIS.\nNEXT LESSON: YOU PLAN A TWIST OF YOUR OWN.",
- 7:"PLANS RECEIVED. DUST HAS NEVER SEEN SO MANY TWISTS. DUST IS NOW DIZZY.",
- 8:"OPENING LINES STORED. DUST READ THEM ALL TWICE. DUST DOES NOT SLEEP, BUT IF IT DID, IT WOULD NOT HAVE.",
- 9:"TWIST DETECTED. TWIST DETECTED. TWIST DETECTED.\nPLEASE STOP SURPRISING DUST.",
+ 7:"PLANS RECEIVED. DUST HAS NEVER SEEN SO MANY TWISTS. DUST IS NOW DIZZY.\nTAMA HAS ASKED FOR HIS STORY BACK. DUST HAS FILED IT UNDER: NOT SCARY.\nNEXT LESSON: OPENINGS. THE FIRST LINE IS THE HARDEST. DUST WOULD KNOW. DUST HAS NEVER WRITTEN ONE.",
+ 8:"OPENING LINES STORED. DUST READ THEM ALL TWICE. DUST DOES NOT SLEEP, BUT IF IT DID, IT WOULD NOT HAVE.\nNEXT LESSON: THE SURPRISE. DUST SUGGESTS YOU LEAVE A LIGHT ON.",
+ 9:"TWIST DETECTED. TWIST DETECTED. TWIST DETECTED.\nPLEASE STOP SURPRISING DUST.\nUPDATE: THE NOISE IN THE NIGHT WAS TAMA. IT IS ALWAYS TAMA.\nNEXT LESSON: ENDINGS. DUST HOPES THEY ARE HAPPY ONES.",
  10:"REVISIONS SAVED. VERBS UPGRADED. DUST ALSO UPGRADED ITSELF. DUST IS NOW DUST 2.0. SAME AS BEFORE, BUT SHINIER.",
  11:"STORIES PUBLISHED. THE WARATAH BASE LIBRARY HAS GONE FROM ZERO BOOKS TO A WHOLE SHELF. LEO HAS BORROWED NONE."
 };
@@ -1145,6 +1178,168 @@ const LESSONS_456 = {
  }
 };
 Object.assign(LESSONS, LESSONS_456);
+
+/* Watch it built: Lessons 7 to 9 (Remy's night shift, continued) */
+Object.assign(BUILT, {
+ remyPlan:{title:"Remy's plan", sub:"Planning the twist", list:true, moves:[
+   ["Expectation","Remy, who is afraid of the dark, works the night shift alone. The reader expects something scary in the greenhouse."],
+   ["Build-up","Rustling in the vines. Torn leaves on the floor. The heat lamps go out."],
+   ["Red herring","A small red eye blinks low in the dark. The reader thinks: a creature."],
+   ["Twist","It is really Sprout, the watering robot, tangled in the tomato vines."],
+   ["Resolution","Remy frees Sprout and spots the first strawberry flower. The dark doesn't seem so scary now."]]},
+ remyOpen:{title:"Remy's opening", sub:"When, where and who", moves:[
+   ["Start with a time","At midnight, the greenhouse at Waratah Base was dark except for the blue glow of the heat lamps."],
+   ["Introduce the character","Remy Vale, the greenhouse keeper, pulled on his night-shift jacket and switched on his torch."],
+   ["Add a sense","The air smelled of wet soil, and somewhere a sprinkler dripped."],
+   ["Show a feeling","Remy hated the dark. He hummed to the seedlings so he wouldn't have to listen to it."],
+   ["Set up the expectation","Then, at the far end of the row, something rustled."]]},
+ remyTwist:{title:"Remy's surprise", sub:"Build-up and twist", moves:[
+   ["A small clue","A leaf drifted to the floor. Then another."],
+   ["A sound word","Rustle. Snap. Something was tearing through the tomato vines."],
+   ["Short sentences","Remy froze. The heat lamps flickered. Then they went out."],
+   ["A red herring","In the dark, a small red eye blinked at him, low to the ground."],
+   ["The twist","He fumbled for his torch. Tangled in the vines, beeping sadly, was Sprout, the watering robot."]]}
+});
+
+/* Night sounds for Lesson 9 (made in the browser, no files) */
+const NIGHT_SOUNDS = {
+ drip(){ [0,.75,1.5,2.25].forEach(t=>tone(1500,520,.13,"sine",.28,t)); },
+ scrape(){ [0,1.1].forEach(t=>{ tone(240,150,.9,"sawtooth",.045,t); tone(250,170,.9,"square",.02,t+.05); }); },
+ snore(){ [0,1.6].forEach(t=>{ tone(75,105,1.0,"sawtooth",.07,t); tone(105,70,.5,"triangle",.09,t+1.0); }); }
+};
+
+const LESSONS_789 = {
+ 7:{title:"Plan the twist", tag:"Lesson 7", pic:"l7-story", picAlt:"The four crew members around a single lamp in the cramped base at night, Tama telling a story", cap:"Storytime at Waratah Base.",
+   cans:["I can draw three pictures to plan my story.","I can plan four paragraphs that each start with a linking phrase.","I can plan five paragraphs, including a clue that tricks readers."],
+   books:["Reference Book","Draft Writing book","English book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we plan a story with a twist, before we write it."},
+    {type:"cards", label:"Tama's story", notes:"<b>4 min. Story moment.</b> Read the scene, then Tama's story in your best dramatic voice. Tap each crew member to hear their reaction. Ask: <b>what did we expect? What did we get?</b> Nothing surprised us, so there was no twist."},
+    {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students think about their crew member's solo task from Lesson 6 and write their twist idea: what the reader will think, and what is really going on (Dome: one sentence in Book 2, page 7, then a drawing in box 2). Expect obvious ideas. They test them in Your turn."},
+    {type:"move", key:"m7", label:"Writer's move", notes:"<b>5 min. Writer's move: plan a twist in four parts.</b> Read the weak plan: <b>where is the surprise?</b> Read the strong one. Tap each card to light up that part. Then turn to Book 2, page 6: find the four parts in Episode 2 and the linking phrase that starts each one."},
+    {type:"built", key:"remyPlan", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's plan, one part at a time. Before each press, ask: <b>what should the reader think now?</b> Point out the red herring: it is the Orbit challenge."},
+    {type:"together", key:"t7", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Plan the twist for our class crew member's solo task from Lesson 6. Fill in the four boxes, then write the twist in one sentence: the reader thinks..., but really.... Students copy the plan into their English book."},
+    {type:"yourturn", key:"y7", label:"Your turn", notes:"<b>15 min. Your turn.</b> Students test their first lines: is it really a surprise? Then they plan. Orbit plans five parts in the Draft Writing book. Surface uses the four boxes in Book 2, page 7. Dome draws three pictures in Book 2, page 7. <b>Guided time today: the Surface group.</b> Plan the first two boxes with them, then check each box starts with a linking phrase."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+   ],
+   cards:{eyebrow:"Story moment · Crew storytime", title:"The Noise, by Tama",
+     lead:["Sol 7. The power was low, so the crew sat around the one working lamp. Tama cleared his throat. \"I've written a story,\" he said. \"It's terrifying.\""],
+     quote:{label:"Tama's story", text:"Leo heard a scary noise in the dark. He thought it was an alien. He went to look. It was an alien. It ate his sandwich. The end."},
+     q:"What did we expect? What did we get?", hint:"When the reader expects something and gets exactly that, nothing surprises them. Today we plan a twist.",
+     items:[{av:"Zara", h:"Zara", back:"\"So we thought it was an alien. And it was an alien.\""},
+            {av:"Leo", h:"Leo", back:"\"Also, I don't eat sandwiches in the dark.\""},
+            {av:"Priya", h:"Priya", back:"\"Where's the twist? Our real trip had one.\""}]},
+   move:{title:"Plan a twist in four parts", idea:"A twist works when you set up what the reader expects, then show what is really going on. Plan all four parts before you write.",
+     weak:"Remy heard a noise and it was a monster, so he ran away.",
+     strong:'<span data-k="exp">Remy, alone in the dark greenhouse, expects a monster.</span> <span data-k="bu">Leaves rustle and a red eye blinks.</span> <span data-k="tw">But it is really Sprout, the watering robot, stuck in the vines.</span> <span data-k="res">Remy frees Sprout and feels braver.</span>',
+     ways:[{k:"exp",h:"Expectation",how:"Set the scene. What will the reader think is going on?",ex:"That night, ___ · alone · in the dark"},
+           {k:"bu",h:"Build-up",how:"Hints and sounds. Make the reader nervous.",ex:"Halfway down, ___ · rustle · creak"},
+           {k:"tw",h:"Twist",how:"What is really going on? It must surprise.",ex:"It wasn't a ___. It was ___."},
+           {k:"res",h:"Resolution",how:"Fix the problem. Link back to the start.",ex:"By the time ___, ___"}],
+     waysLabel:"Four parts of a story with a twist"},
+   together:{title:"Plan our class twist", prev:"t6", prevLabel:"Our crew member's solo task (Lesson 6)",
+     task:"Plan the twist for our class crew member's solo task. Fill in the four parts, then write the twist in one sentence.",
+     example:"The reader thinks the rover is broken, but really it is hiding a stowaway.",
+     fields:["Expectation","Build-up","Twist","Resolution"],
+     banks:[{h:"Linking phrases",w:["That night","Then","Halfway down","By the time","Instead","Inside the dome"]}],
+     frame:"The reader thinks ___, but really ___.", ph:"Our twist in one sentence: the reader thinks..., but really..."},
+   yourturn:{
+     orbit:{task:"Plan your own story in five parts, in your Draft Writing book.",
+       steps:["Expectation: what will the reader think?","Build-up, then a red herring that points the wrong way.","Twist, then resolution.","Start each part with a linking phrase."],
+       starter:"The reader thinks ___, but really ___.", wagoll:"remyPlan", where:"Draft Writing book"},
+     dome:{task:"Draw three pictures: the start, the surprise and the end.", bank:["night","noise","light","robot","ice","friend"], frame:"It was not a ___. It was a ___!", draw:true, where:"Book 2, page 7"},
+     revisit:{orbit:"Read your twist idea. Would it really surprise a reader? Make it trickier, then plan.", dome:"Read your sentence. Draw it in box 2, then draw the start and the end."}},
+   first:{prompt:"Think about your crew member's solo task from Lesson 6. What will the reader expect to happen? What is really going on?",
+     orbit:"Write 2 sentences.", ostarter:"The reader will think ___. But really ___.",
+     dome:"Write 1 sentence.", dstarter:"It was not a ___. It was a ___!", ddraw:"Then draw it in box 2.", dwhere:"Book 2, page 7"},
+   quiz:{q:"Which plan has a twist?", opts:["Leo hears a noise. It is a monster. He runs away.","Leo hears scratching and expects a monster, but it is Sprout stuck in a pipe.","Leo fixes the pump, then goes to bed.","Leo hears a noise, so he goes back to sleep."], a:1}
+ },
+ 8:{title:"The opening", tag:"Lesson 8", pic:"l8-storm", picAlt:"Waratah Base at night in a dust storm, one window glowing", cap:"A dust storm on Sol 8.",
+   cans:["I can write who and where with a sentence starter.","I can write an opening that shows time, place and character.","I can write two openings and explain which is better."],
+   books:["Reference Book","Draft Writing book","English book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we write the opening of our stories, using our plans from Lesson 7."},
+    {type:"cards", label:"Three openings", notes:"<b>4 min. Story moment.</b> Read the three openings aloud. Before you reveal anything, take a vote: <b>which one makes you want to read on?</b> Then tap each to hear what DUST thought. Ask: what does Priya's opening tell us that Tama's doesn't?"},
+    {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the first two sentences of their story from their plan (Dome: one sentence in Book 2, page 8, then draw where their crew member is). Don't help yet: they improve it in Your turn."},
+    {type:"move", key:"m8", label:"Writer's move", notes:"<b>5 min. Writer's move: hook the reader.</b> Read the weak opening: <b>when? where? who?</b> We can't tell. Read the strong one. Tap each card to light up the time, the place and the character. Remind them: the character's appositive is the Lesson 6 move."},
+    {type:"built", key:"remyOpen", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's opening paragraph, from his plan. Before each press, ask: <b>what does the reader need next?</b> The last sentence sets up what the reader expects: that is the first part of the plan."},
+    {type:"together", key:"t8", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Write the opening paragraph of our class story from the class plan (shown on the right). Push for a time, a place with one sense, and an appositive. Students copy it into their English book."},
+    {type:"yourturn", key:"y8", label:"Your turn", notes:"<b>15 min. Your turn.</b> Students go back to their first lines, add a time, a place and an appositive, then finish the opening paragraph. Orbit works in the Draft Writing book; Dome works in Book 2, page 8. <b>Guided time today: the Dome group.</b> Say the frame together, then each student says theirs aloud before writing it."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+   ],
+   cards:{eyebrow:"Story moment · Storm night", title:"Three ways to start",
+     lead:["Last night a dust storm shook the dome until morning. DUST asked each crew member to write the first lines of a story about it.","Read all three. Which one makes you want to read on?"],
+     q:"Which opening makes you want to read on? Why?", hint:"A strong opening tells us when, where and who, or drops us straight into the action.",
+     items:[{av:"Tama", h:"Tama", t:"One day there was a storm. It was bad.", back:"DUST: WHEN? WHERE? WHO? DUST HAS QUESTIONS."},
+            {av:"Priya", h:"Priya", t:"At 0300, the dome began to shake. Commander Priya, who never slept through anything, was already out of her bunk.", back:"DUST: TIME. PLACE. CHARACTER. DUST IS HOOKED."},
+            {av:"Zara", h:"Zara", t:"\"Don't move,\" Leo whispered. \"Something is scratching at the glass.\"", back:"DUST: STARTS WITH TALKING. DUST IS ALREADY NERVOUS."}]},
+   move:{title:"Hook the reader", idea:"The opening tells the reader when, where and who, and gives them a reason to read on.",
+     weak:"One day Remy went to the greenhouse.",
+     strong:'<span data-k="when">At midnight,</span> <span data-k="where">the greenhouse was dark except for the blue glow of the heat lamps.</span> <span data-k="who">Remy Vale, the greenhouse keeper, was all alone.</span>',
+     ways:[{k:"when",h:"Start with a time",how:"Tell the reader when. Use a linking phrase and a comma.",ex:"At midnight, · On Sol 8, · Just before sunrise,"},
+           {k:"where",h:"Show the place",how:"Use a precise noun and one sense.",ex:"the dark greenhouse · the humming recycler room"},
+           {k:"who",h:"Introduce the character",how:"Use an appositive (Lesson 6).",ex:"Remy Vale, the greenhouse keeper, ..."}],
+     waysLabel:"Three things an opening tells the reader"},
+   together:{title:"Our opening", prev:"t7", prevLabel:"Our plan (Lesson 7)",
+     task:"Write the opening paragraph of our class story: when, where and who. End by setting up what the reader expects.",
+     example:"At 0300, the solar farm was silent.",
+     banks:[{h:"When",w:["At midnight","On Sol 8","Just before sunrise","At 0300","That night"]},{h:"Where",w:["solar farm","greenhouse","rover garage","airlock","ridge","dome"]}],
+     frame:"At ___, the ___ was ___. ___, the ___, ___.", ph:"Type the class's opening here..."},
+   yourturn:{
+     orbit:{task:"Write your opening paragraph from your plan.",
+       steps:["Start with a time, a place and an appositive.","End with something the reader will expect.","Write a second opening that starts with talking.","Star the better one and say why."],
+       starter:"At ___, the ___ ___.", wagoll:"remyOpen", where:"Draft Writing book"},
+     dome:{task:"Write when and where. Draw your crew member there.", bank:["morning","night","dome","greenhouse","solar panels","rover"], frame:"It is ___. ___ is in the ___.", draw:true, where:"Book 2, page 8"},
+     revisit:{orbit:"Read your first lines. Add a time, a place and an appositive, then finish the paragraph.", dome:"Read your sentence. Did you say when and where?"}},
+   first:{prompt:"Look at your plan from Lesson 7. Write the first lines of your story. Just start.",
+     orbit:"Write 2 sentences.", ostarter:"At ___, ___.",
+     dome:"Write 1 sentence.", dstarter:"It is ___. ___ is in the ___.", ddraw:"Then draw where your crew member is.", dwhere:"Book 2, page 8"},
+   quiz:{q:"Which opening tells us when, where and who?", opts:["One day there was a noise.","At midnight, Remy Vale, the greenhouse keeper, crept into the dark greenhouse.","The greenhouse was very big.","Remy liked plants a lot."], a:1}
+ },
+ 9:{title:"The surprise", tag:"Lesson 9", pic:"l9-greenhouse", picAlt:"The dark greenhouse at night, a small red light blinking low between the vines", cap:"Something is in the greenhouse.",
+   cans:["I can write what the surprise is.","I can write a build-up and surprise that make readers nervous.","I can add a false clue that tricks my reader."],
+   books:["Reference Book","Draft Writing book","English book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we write the scariest part of the story: the build-up and the twist."},
+    {type:"cards", label:"Night sounds", notes:"<b>4 min. Story moment.</b> Lights down if you can. Play each sound and ask: <b>what could it be?</b> Take three guesses before you tap to reveal. Then ask: before you knew, how did the sound make you feel? Sounds you can't see build tension."},
+    {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the moment their crew member hears or sees something strange, without saying what it really is (Dome: one sentence in Book 2, page 9). They slow it down in Your turn."},
+    {type:"move", key:"m9", label:"Writer's move", notes:"<b>5 min. Writer's move: make readers nervous.</b> Read the weak sentence: <b>does it make your heart beat faster?</b> Read the strong one slowly, pausing at each full stop. Tap each card: small clues, sound words, short sentences. These are in the Writer's toolkit, Book 2, page 2."},
+    {type:"built", key:"remyTwist", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's build-up and twist. Before each press, ask: <b>what do you think it is now?</b> The red eye is the red herring: it points the reader the wrong way."},
+    {type:"together", key:"t9", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Write the build-up and twist of our class story, following on from our opening (shown on the right). Bank words light up when used. Students copy it into their English book."},
+    {type:"yourturn", key:"y9", label:"Your turn", notes:"<b>15 min. Your turn.</b> Students slow down their first lines with a clue, a sound and a short sentence, then write the twist. Orbit works in the Draft Writing book; Dome works in Book 2, page 9. <b>Guided time today: the Orbit group.</b> Read their red herrings together: does each one really point the wrong way?"},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+   ],
+   cards:{eyebrow:"Story moment · Night recorder", title:"Sol 9, 3:00 am",
+     lead:["Zara couldn't sleep. She switched on DUST's night recorder and lay very still in the dark.","Three sounds. Play each one. What do you think it is?"],
+     q:"Before you knew what it was, how did each sound make you feel?", hint:"Sounds you can't see are scary. Writers use sound words and small clues, then reveal what it really was.",
+     items:[{h:"Sound 1", snd:"drip", t:"Play it. What could it be?", back:"The recycler, dripping water into the tank. Drip. Drip. Drip."},
+            {h:"Sound 2", snd:"scrape", t:"Play it. What could it be?", back:"Dust blowing against the outside of the dome."},
+            {h:"Sound 3", snd:"snore", t:"Play it. What could it be?", back:"Tama. Snoring."}]},
+   move:{title:"Make readers nervous", idea:"Before the twist, slow down. Give small clues, use sound words and short sentences, and don't say what it is yet.",
+     weak:"Remy heard a scary noise and he was scared.",
+     strong:'<span data-k="clue">A leaf drifted to the floor. Then another.</span> <span data-k="snd">Rustle. Snap.</span> <span data-k="short">Remy froze. The lamps flickered. Then they went out.</span>',
+     ways:[{k:"clue",h:"Small clues",how:"Show one small thing at a time.",ex:"a torn leaf · a wet footprint · a blinking light"},
+           {k:"snd",h:"Sound words",how:"Let the reader hear it.",ex:"rustle · creak · hiss · scrape · drip"},
+           {k:"short",h:"Short sentences",how:"Short sentences speed up the reader's heart.",ex:"Remy froze. Nothing moved. Then..."}],
+     waysLabel:"Three ways to build tension"},
+   together:{title:"Build-up and twist", prev:"t8", prevLabel:"Our opening (Lesson 8)",
+     task:"Write our build-up and twist: a clue, a sound word and two short sentences. Then reveal it.",
+     example:"Something scraped along the panel.",
+     banks:[{h:"Sound words",w:["rustle","creak","hiss","scrape","thud"]},{h:"Small clues",w:["shadow","footprint","flicker","torn","wet"]}],
+     frame:"Then ___. ___. It wasn't a ___. It was ___!", ph:"Type the class's build-up and twist here..."},
+   yourturn:{
+     orbit:{task:"Write your build-up and twist paragraphs.",
+       steps:["Start the build-up with a linking phrase.","Add a small clue, a sound word and two short sentences.","Add your red herring from your plan.","Reveal the twist."],
+       starter:"Then, ___.", wagoll:"remyTwist", where:"Draft Writing book"},
+     dome:{task:"Write what the surprise really is. Draw it.", bank:["light","noise","alien","robot","ice","friend"], frame:"I saw a ___. It was not a ___. It was a ___!", draw:true, where:"Book 2, page 9"},
+     revisit:{orbit:"Read your first lines. Slow them down with a clue, a sound and a short sentence, then keep going.", dome:"Read your sentence. Now write what it really was."}},
+   first:{prompt:"Your crew member hears or sees something strange. What is it? Don't tell the reader what it really is yet!",
+     orbit:"Write 2 sentences.", ostarter:"Then ___ heard ___.",
+     dome:"Write 1 sentence.", dstarter:"I saw a ___.", dwhere:"Book 2, page 9"},
+   quiz:{q:"Which one makes readers most nervous?", opts:["Remy heard a scary noise.","Creak. Remy froze. Something was moving.","Remy was scared of a noise.","There was a noise and it was scary."], a:1}
+ }
+};
+Object.assign(LESSONS, LESSONS_789);
 
 
 const BIGWORDS = [["hy","dro","pon","ic"],["au","to","mat","ic"],["as","tro","naut"]];
@@ -1619,7 +1814,7 @@ const RENDER = {
      <div class="head"><span class="eyebrow">Writer's move</span><h2>${M.title}</h2><p>${M.idea}</p></div>
      <div class="compare"><div class="cmp weak panel"><span class="lab">Weak</span><div class="txt">${M.weak}</div></div>
        <div class="cmp strong panel"><span class="lab">Strong</span><div class="txt">${M.strong}</div></div></div>
-     <div>${M.waysLabel?`<div class="eyebrow" style="margin-bottom:10px">${M.waysLabel}</div>`:""}<div class="ways">${M.ways.map((w,i)=>`<button class="way" data-k="${w.k}"><span class="n">Move ${i+1}</span><h3>${w.h}</h3><span class="how">${w.how}</span><span class="ex">${w.ex}</span><span class="tap">Tap for an example</span></button>`).join("")}</div></div></div>`;
+     <div>${M.waysLabel?`<div class="eyebrow" style="margin-bottom:10px">${M.waysLabel}</div>`:""}<div class="ways${M.ways.length===4?" four":""}">${M.ways.map((w,i)=>`<button class="way" data-k="${w.k}"><span class="n">Move ${i+1}</span><h3>${w.h}</h3><span class="how">${w.how}</span><span class="ex">${w.ex}</span><span class="tap">Tap for an example</span></button>`).join("")}</div></div></div>`;
    el.querySelectorAll(".way").forEach(b=>b.addEventListener("click",()=>{
      const on = !b.classList.contains("on");
      el.querySelectorAll(".way").forEach(x=>x.classList.remove("on"));
@@ -1658,13 +1853,14 @@ const RENDER = {
  built(el, L, step){
    const B = BUILT[step.key], k = view.sub; /* k = number of moves shown */
    const mv = B.moves.map((m,i)=>`<div class="mv ${i<k-1?"done":i===k-1?"now":""}"><span class="d">${i+1}</span><span>${m[0]}</span></div>`).join("");
-   const sentences = B.moves.map((m,i)=>{ if(m[1]==="(profile)") return ""; if(i>=k) return ""; return `<span class="${i===k-1?"now":""}">${m[1]}</span>`; }).join(" ");
+   const sentences = B.list ? B.moves.map((m,i)=> i>=k ? "" : `<div class="prow ${i===k-1?"now":""}"><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")
+     : B.moves.map((m,i)=>{ if(m[1]==="(profile)") return ""; if(i>=k) return ""; return `<span class="${i===k-1?"now":""}">${m[1]}</span>`; }).join(" ");
    const showCard = B.card && k>=1;
    el.innerHTML = `<div class="built">
      <div class="moves"><span class="eyebrow">Watch it built</span><h2>${B.title}</h2><span class="sub">${B.sub}</span>${mv}</div>
      <div class="para panel"><div class="ph"><div><span class="eyebrow">Model</span><h3>${B.title}</h3></div>${speakBtn("readModel","Read the model")}</div>
        ${showCard?`<div class="card">${B.card}</div>`:""}
-       <div class="pt">${k===0?`<span class="ghost">Press Next to watch it being built, one move at a time.</span>`:sentences}</div>
+       <div class="pt${B.list?" list":""}">${k===0?`<span class="ghost">Press Next to watch it being built, one move at a time.</span>`:sentences}</div>
        <div class="ask">${k<B.moves.length?`<span>▶ Before the next press, ask: what should come next?</span>`:`<span>✓ Built. Read it aloud together.</span>`}</div></div></div>`;
    const rb = el.querySelector("#readModel");
    rb.addEventListener("click",()=>speak(B.moves.filter(m=>m[1]!=="(profile)").slice(0,Math.max(k,0)).map(m=>m[1]).join(" ")||B.title, rb));
@@ -1690,7 +1886,7 @@ const RENDER = {
      <div class="tg-right panel">
        ${T.voteLine?`<div class="voteline">${bn?`The class voted for <b>${bn==="rover"?"the Rover":"the Crater"}</b>. Write the message for that choice.`:`No vote locked in yet. Go back to The vote step first.`}</div>`:""}
        ${T.prev?`<div class="bankh">${T.prevLabel}</div><div class="prev">${prevTxt?esc(prevTxt):`Nothing saved from Lesson ${T.prev.slice(1)} on this computer. Ask the class to recall it.`}</div>`:""}
-       ${T.fields?`<div class="fields">${T.fields.map(f=>`<label>${f}<input data-f="${f}" value="${esc(fieldsVal[f]||"").replace(/"/g,"&quot;")}"></label>`).join("")}</div>`:""}
+       ${T.fields?`<div class="fields${T.fields.length===4?" n4":""}">${T.fields.map(f=>`<label>${f}<input data-f="${f}" value="${esc(fieldsVal[f]||"").replace(/"/g,"&quot;")}"></label>`).join("")}</div>`:""}
        <div class="bh"><h3>Our class writing</h3><span class="small saveState">${saved?"Saved on this computer":"Type as the class suggests"}</span></div>
        <textarea class="ideas" placeholder="${T.ph}">${esc(saved)}</textarea>
        ${T.noName?`<div class="namenote">A red word has been named in our writing. Can we show it instead?</div>`:""}
@@ -1770,6 +1966,23 @@ const RENDER = {
    const rb = el.querySelector("#readEp");
    rb.addEventListener("click",()=>speak(CH[k].join(" "), rb, {rate:.92}));
    const st = el.querySelector("#story"); const nw = st.querySelector("p.new"); if(nw) st.scrollTop = nw.offsetTop - 20;
+ },
+
+ cards(el, L){
+   const C = L.cards;
+   el.innerHTML = `<div class="cards">
+     <div class="cl panel"><span class="eyebrow">${C.eyebrow}</span><h2>${C.title}</h2>
+       ${C.lead.map(p=>`<p class="lead">${p}</p>`).join("")}
+       ${C.quote?`<div class="cquote"><div class="qh"><span class="lab">${C.quote.label}</span>${speakBtn("readQuote","Read it")}</div>${C.quote.text}</div>`:""}
+       <div class="stop"><div class="ask">${C.q}</div><p>${C.hint}</p></div></div>
+     <div class="citems">${C.items.map((it,i)=>`<div class="citem panel" data-i="${i}">
+       ${it.av?`<span class="av" style="background-image:url(${ART}crew-${it.av.toLowerCase()}.jpg)" aria-hidden="true"></span>`:`<span class="num">${i+1}</span>`}
+       <div class="cbody"><b class="nm">${it.h}</b>${it.t?`<p class="ct">${it.t}</p>`:""}
+         ${it.snd?`<button class="play" data-s="${it.snd}" type="button">▶ Play the sound</button>`:""}
+         <button class="flip" type="button"><span class="tap">${it.back.startsWith("DUST")?"Tap: what did DUST think?":it.snd?"Tap to find out what it was":"Tap to hear what they said"}</span><span class="back">${it.back}</span></button></div></div>`).join("")}</div></div>`;
+   el.querySelectorAll(".citem .flip").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
+   el.querySelectorAll(".citem .play").forEach(b=>b.addEventListener("click",()=>{ ac(); try{ NIGHT_SOUNDS[b.dataset.s](); }catch(e){} }));
+   const rq = el.querySelector("#readQuote"); if(rq) rq.addEventListener("click",()=>speak(C.quote.text, rq, {rate:.9}));
  },
 
  check(el, L){
