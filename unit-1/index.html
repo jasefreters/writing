@@ -752,9 +752,9 @@ const LESSON_LIST = [
   {n:7, t:"Plan the twist", wk:2, ready:true},
   {n:8, t:"The opening", wk:2, ready:true},
   {n:9, t:"The surprise", wk:3, ready:true},
-  {n:10, t:"The ending", wk:3},
-  {n:11, t:"Edit and publish", wk:3},
-  {n:12, t:"Launch Broadcast", wk:3}
+  {n:10, t:"The ending", wk:3, ready:true},
+  {n:11, t:"Edit and publish", wk:3, ready:true},
+  {n:12, t:"Launch Broadcast", wk:3, ready:true}
 ];
 const WEEKS = {1:"Lift-off",2:"The Choice",3:"First Shift"};
 /* Sol clock: one lesson = one sol. Water at the start of lesson n = 12 - n. Episode 2 (Lesson 6) gets the recycler dripping: water holds at 5 sols (amber WATER LOW) until Text 7 in Lesson 12 solves it. */
@@ -774,8 +774,9 @@ const DUST_LINES = {
  7:"PLANS RECEIVED. DUST HAS NEVER SEEN SO MANY TWISTS. DUST IS NOW DIZZY.\nTAMA HAS ASKED FOR HIS STORY BACK. DUST HAS FILED IT UNDER: NOT SCARY.\nNEXT LESSON: OPENINGS. THE FIRST LINE IS THE HARDEST. DUST WOULD KNOW. DUST HAS NEVER WRITTEN ONE.",
  8:"OPENING LINES STORED. DUST READ THEM ALL TWICE. DUST DOES NOT SLEEP, BUT IF IT DID, IT WOULD NOT HAVE.\nNEXT LESSON: THE SURPRISE. DUST SUGGESTS YOU LEAVE A LIGHT ON.",
  9:"TWIST DETECTED. TWIST DETECTED. TWIST DETECTED.\nPLEASE STOP SURPRISING DUST.\nUPDATE: THE NOISE IN THE NIGHT WAS TAMA. IT IS ALWAYS TAMA.\nNEXT LESSON: ENDINGS. DUST HOPES THEY ARE HAPPY ONES.",
- 10:"REVISIONS SAVED. VERBS UPGRADED. DUST ALSO UPGRADED ITSELF. DUST IS NOW DUST 2.0. SAME AS BEFORE, BUT SHINIER.",
- 11:"STORIES PUBLISHED. THE WARATAH BASE LIBRARY HAS GONE FROM ZERO BOOKS TO A WHOLE SHELF. LEO HAS BORROWED NONE."
+ 10:"ENDINGS RECEIVED. DUST COUNTED THE HAPPY ONES. DUST IS NOW HAPPY TOO.\nREVISIONS SAVED. VERBS UPGRADED. DUST ALSO UPGRADED ITSELF. DUST IS NOW DUST 2.0. SAME AS BEFORE, BUT SHINIER.\nNEXT LESSON: EDITING. DUST HAS FOUND 4,000 MISSING CAPITAL LETTERS. MOST OF THEM ARE TAMA'S.",
+ 11:"STORIES PUBLISHED. THE WARATAH BASE LIBRARY HAS GONE FROM ZERO BOOKS TO A WHOLE SHELF. LEO HAS BORROWED NONE.\nNEXT LESSON: THE LAUNCH BROADCAST. EARTH WILL BE LISTENING. DUST HAS PRACTISED ITS INTRODUCTION 312 TIMES.",
+ 12:"WATER RECYCLER: ONLINE. ALL 12 DOME LIGHTS: ON. RULE STATUS: SAFE.\nYOUR STORIES ARE ON THEIR WAY TO EARTH. DUST LISTENED TO EVERY ONE. TWICE.\nUNIT 1 COMPLETE. FOUR NEWCOMERS LAND IN THREE WEEKS. DUST IS STILL WRITING THEIR MANUAL. PAGE 901."
 };
 
 /* ---------- Texts ---------- */
@@ -1345,6 +1346,184 @@ const LESSONS_789 = {
 };
 Object.assign(LESSONS, LESSONS_789);
 
+/* Watch it built: Lessons 10 to 12 (Remy's night shift, finished, edited and read aloud) */
+Object.assign(BUILT, {
+ remyEnd:{title:"Remy's ending", sub:"Fix it, change it, link back", moves:[
+   ["Start with a linking phrase","By the time the heat lamps flickered back on, Sprout was free."],
+   ["Solve the problem","Remy oiled his squeaky wheel and set him back on his watering track."],
+   ["Add a small surprise","Behind the tomato vines, he spotted something white: the first strawberry flower."],
+   ["Show how he changed","Remy switched off his torch and stood in the blue glow for a long time."],
+   ["Link back to the opening","The dark didn't seem so scary when you had company."]]},
+ remyEdit:{title:"Remy's edit", sub:"Fixing the draft", list:true, moves:[
+   ["Capital for a name","remy vale → Remy Vale"],
+   ["Capital for a place","the waratah base greenhouse → the Waratah Base greenhouse"],
+   ["Comma after an opening phrase","At midnight the lamps went out → At midnight, the lamps went out"],
+   ["Speech marks","Hello? he whispered → \"Hello?\" he whispered."],
+   ["Title and teaser","Night Shift · Something in the greenhouse is awake, and Remy is afraid of the dark."]]},
+ remyPub:{title:"Night Shift", sub:"Remy's published story (start)", moves:[
+   ["Teaser","Something in the greenhouse is awake, and Remy is afraid of the dark."],
+   ["Opening","At midnight, the greenhouse at Waratah Base was dark except for the blue glow of the heat lamps."],
+   ["Character","Remy Vale, the greenhouse keeper, pulled on his night-shift jacket and switched on his torch."],
+   ["Build-up","Then, at the far end of the row, something rustled."],
+   ["Speech","\"Hello?\" he whispered. Nothing answered."]]},
+ remyRead:{title:"Remy's surprise, read aloud", sub:"Marking it for the broadcast", list:true, moves:[
+   ["Pause at full stops ( / )","Remy froze. / The heat lamps flickered. / Then they went out."],
+   ["Stress a key word (CAPS)","Something was TEARING through the tomato vines."],
+   ["Slow down for tension","In the dark... a small... red... eye... blinked."],
+   ["Long pause before the twist ( // )","He fumbled for his torch. // Tangled in the vines was Sprout, the watering robot."],
+   ["Look up for the last line","The dark didn't seem so scary when you had company."]]}
+});
+
+/* Text 7: water restored, newcomers on the way (Lesson 12) */
+const TEXT7 = {
+  who:"Incoming: DUST, then Dr Okafor", where:"Waratah Base and Mission Control, Campbelltown", btn:"Play Text 7", all:true,
+  lines:[
+    {t:"ATTENTION, CREW. WATER RECYCLER: WORKING. WATER SUPPLY: UNLIMITED. SYSTEMS FIXED THIS UNIT: 1. RULE STATUS: SAFE.", dust:true},
+    {t:"NEW MESSAGE FROM MISSION CONTROL.", dust:true},
+    {t:"Crew, well done. Your stories reached Campbelltown this morning, and the whole warehouse stopped to listen. Now some news. In three weeks, four more juniors will land at Waratah Base. They have read the same brochure you did."},
+    {t:"They're going to need a better one. Okafor out.", cue:true},
+    {t:"DUST HAS WRITTEN A SURVIVAL MANUAL FOR THE NEWCOMERS. IT IS 900 PAGES LONG. CHAPTER 1 IS ABOUT DOORS.", dust:true}
+  ],
+  reveals:[
+    {cls:"k-goal", k:"The rule", q:"Did the crew keep the one rule? Tap to reveal.", a:"Yes. The water recycler is fixed before the end of the unit, so nothing else breaks. Rule status: safe."},
+    {cls:"k-threat", k:"What's next", q:"Who is coming to Waratah Base? Tap to reveal.", a:"Four new juniors, in three weeks. They have read the same brochure."},
+    {cls:"k-rule", k:"Unit 2", q:"What will the newcomers need? Tap to reveal.", a:"A better guide than the brochure. And shorter than DUST's 900 pages."}
+  ]
+};
+
+const LESSONS_1012 = {
+ 10:{title:"The ending", tag:"Lesson 10", pic:"l10-flower", picAlt:"The greenhouse at sunrise, the first strawberry flower and a small strawberry beside Sprout the watering robot", cap:"Sunrise on Sol 10.",
+   cans:["I can write how my story ends.","I can improve my story using the writing check.","I can make my ending link back to my opening."],
+   books:["Reference Book","Draft Writing book","English book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we finish our stories, then check them with the writing check."},
+    {type:"cards", label:"Three endings", notes:"<b>4 min. Story moment.</b> Read the three endings to Remy's story. Take a vote before you reveal anything: <b>which ending is best?</b> Then tap each to hear what DUST thought. Ask: what does Priya's ending remember from the start of the story?"},
+    {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the last lines of their story: how is the problem fixed, and how does their crew member feel now? (Dome: one sentence in Book 2, page 10.) They improve it in Your turn."},
+    {type:"move", key:"m10", label:"Writer's move", notes:"<b>5 min. Writer's move: end with a link back.</b> Read the weak ending: <b>is the problem fixed? Has Remy changed?</b> Read the strong one. Tap each card to light up that part. Then read the model ending in Book 2, page 10: what does it link back to?"},
+    {type:"built", key:"remyEnd", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's ending, one move at a time. Before each press, ask: <b>what does the reader still need to know?</b> The last line links back to the opening: Remy hated the dark."},
+    {type:"together", key:"t10", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Write the ending of our class story, following on from our twist (shown on the right). Fix the problem, show how our character changed, and link back to the opening. Then run the writing check on it together. Students copy it into their English book."},
+    {type:"yourturn", key:"y10", label:"Your turn", notes:"<b>15 min. Your turn.</b> Students go back to their first lines, finish the ending paragraph, then run the writing check in Book 2, page 10. Orbit works in the Draft Writing book; Dome works in Book 2, page 10. Last 3 minutes: partners read each other's story aloud and the writer listens for any part that doesn't make sense. <b>Guided time today: the Surface group.</b> Run the writing check with them on one paragraph each, and help them make three changes."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+   ],
+   cards:{eyebrow:"Story moment · Endings", title:"How should Remy's story end?",
+     lead:["DUST read Remy's story up to the twist, then asked three crew members to write the ending.","Read all three. Which ending works best?"],
+     q:"Which ending works best? Why?", hint:"A strong ending fixes the problem, shows how the character has changed and links back to the start.",
+     items:[{av:"Tama", h:"Tama", t:"Then Remy woke up. It was all a dream.", back:"DUST: THE WHOLE STORY DID NOT HAPPEN? DUST FEELS CHEATED."},
+            {av:"Leo", h:"Leo", t:"Remy fixed Sprout. Then he went to bed. The end.", back:"DUST: PROBLEM FIXED. BUT HOW DOES REMY FEEL? DUST WANTS TO KNOW."},
+            {av:"Priya", h:"Priya", t:"Remy switched off his torch. The dark didn't seem so scary when you had company.", back:"DUST: REMY WAS AFRAID OF THE DARK AT THE START. NOT ANY MORE. DUST IS MOVED."}]},
+   move:{title:"End with a link back", idea:"A strong ending fixes the problem, shows how the character has changed and links back to the opening.",
+     weak:"Remy fixed Sprout and went to bed. The end.",
+     strong:'<span data-k="fix">Remy untangled Sprout and set him back on his track.</span> <span data-k="chg">For the first time, he switched off his torch.</span> <span data-k="link">The dark greenhouse didn\'t seem scary at all.</span>',
+     ways:[{k:"fix",h:"Fix the problem",how:"Show how the problem is solved.",ex:"By the time ___, ___ was fixed."},
+           {k:"chg",h:"Show the change",how:"Show how the character is different now.",ex:"For the first time, ___ · switched off his torch"},
+           {k:"link",h:"Link back",how:"Echo something from the opening.",ex:"dark at the start → not scary at the end"}],
+     waysLabel:"Three things a strong ending does"},
+   together:{title:"Our ending", prev:"t9", prevLabel:"Our build-up and twist (Lesson 9)",
+     task:"Write the ending of our class story: fix the problem, show how our character changed, and link back to the opening. Then run the writing check.",
+     example:"By the time the sun rose, the solar panels were humming again.",
+     banks:[{h:"Linking phrases",w:["By the time","In the end","The next morning","That night","Finally"]},{h:"Feelings",w:["proud","relieved","braver","calm","grinning"]}],
+     frame:"By the time ___, ___. For the first time, ___.", ph:"Type the class's ending here..."},
+   yourturn:{
+     orbit:{task:"Write your ending, then check your whole story.",
+       steps:["Fix the problem, starting with a linking phrase.","Show how your crew member has changed.","Write a second ending that links back to your opening. Star the better one.","Run the writing check and make three changes."],
+       starter:"By the time ___, ___.", wagoll:"remyEnd", timer:8, where:"Draft Writing book"},
+     dome:{task:"Write how your story ends. Then tick the writing check with a helper.", bank:["happy","proud","safe","brave","fixed","friend"], frame:"In the end, ___ was ___.", draw:false, where:"Book 2, page 10"},
+     revisit:{orbit:"Read your first lines. Do they link back to your opening? Make them, then finish the ending.", dome:"Read your sentence. Add how your crew member feels."}},
+   first:{prompt:"How does your story end? How is the problem fixed, and how does your crew member feel now?",
+     orbit:"Write 2 sentences.", ostarter:"By the time ___, ___.",
+     dome:"Write 1 sentence.", dstarter:"In the end, ___.", dwhere:"Book 2, page 10"},
+   quiz:{q:"Which ending links back to the opening? (Remy was afraid of the dark.)", opts:["Remy went to bed.","It was all a dream.","Remy switched off his torch. The dark didn't seem scary any more.","Sprout was a robot."], a:2}
+ },
+ 11:{title:"Edit and publish", tag:"Lesson 11", pic:"l11-publish", picAlt:"The four crew members around a table in the base, making and stapling their own story booklets with a helper robot", cap:"Publishing day at Waratah Base.",
+   cans:["I can check capital letters and full stops with help.","I can check capitals and commas, then publish my story.","I can publish my story with a title and a teaser."],
+   books:["Reference Book","Draft Writing book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we edit like authors, then publish a good copy. These are the stories you will read at the Launch Broadcast."},
+    {type:"cards", label:"Tama's message", notes:"<b>4 min. Story moment.</b> Read Tama's message aloud exactly as written, with no pauses (it should feel breathless). Ask: <b>what would Dr Okafor think?</b> Then tap each crew member to hear what they would fix."},
+    {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students start their good copy: a title, then their first sentence with every capital and comma right (Dome: title and one sentence in Book 2, page 11). They keep going in Your turn."},
+    {type:"move", key:"m11", label:"Writer's move", notes:"<b>5 min. Writer's move: edit like an author.</b> Read the weak sentence aloud with no pauses. <b>Where does it go wrong?</b> Read the strong one. Tap each card to light up the fix. The checklist is in Book 2, page 11."},
+    {type:"built", key:"remyEdit", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's draft gets edited, one fix at a time. Before each press, ask: <b>what else needs fixing?</b> The last move is the title and teaser: the Orbit extra."},
+    {type:"together", key:"t11", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Edit our class opening (shown on the right) with the checklist: capitals, a comma after the opening phrase, speech marks. Then agree on a title for our class story. Students copy the edited version into their English book."},
+    {type:"yourturn", key:"y11", label:"Your turn", notes:"<b>15 min. Your turn.</b> Students edit with the checklist, then publish a good copy in the Draft Writing book (or type it, if you allow devices). Beginning EAL/D students can publish a shorter illustrated version. Dome works with a helper in Book 2, page 11. <b>Guided time today: the Dome group.</b> Edit one sentence together, then each student checks their own capitals and full stops. <b>After the lesson:</b> collect the published stories for assessment."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+   ],
+   cards:{eyebrow:"Story moment · Message to Earth", title:"Tama hit Send",
+     lead:["Last night, Tama sent a message to Mission Control. He didn't check it first.","Read it aloud exactly as it is written. No pauses allowed."],
+     quote:{label:"Tama's message to Mission Control", text:"dear dr okafor we went to the teacup today zara climbed down first leo said it was boring it was not boring tama"},
+     q:"What would Dr Okafor think? What needs fixing?", hint:"Readers need capitals, full stops, commas and speech marks to understand us. Today we edit like authors.",
+     items:[{av:"Priya", h:"Priya", back:"\"Names need capitals. Dr Okafor. Zara. Leo. The Teacup.\""},
+            {av:"Zara", h:"Zara", back:"\"Where does one sentence stop? I ran out of breath.\""},
+            {av:"Leo", h:"Leo", back:"\"And I did say it was boring. Put it in speech marks if you're going to quote me.\""}]},
+   move:{title:"Edit like an author", idea:"Before you publish, check every capital, every comma after an opening phrase, and the speech marks.",
+     weak:"at midnight remy vale crept into the waratah base greenhouse hello he whispered",
+     strong:'<span data-k="com">At midnight,</span> <span data-k="cap">Remy Vale crept into the Waratah Base greenhouse.</span> <span data-k="sp">"Hello?" he whispered.</span>',
+     ways:[{k:"cap",h:"Capitals",how:"Sentence starts, names, places, DUST and titles.",ex:"Remy Vale · Waratah Base · DUST · Mars"},
+           {k:"com",h:"Comma after an opening phrase",how:"Put a comma after a time or place phrase at the start.",ex:"At midnight, · Halfway down, · That night,"},
+           {k:"sp",h:"Speech marks",how:"Put speech marks around the words someone says.",ex:"\"Hello?\" he whispered."}],
+     waysLabel:"Three things an editor checks"},
+   together:{title:"Edit our opening", prev:"t8", prevLabel:"Our opening (Lesson 8)",
+     task:"Edit our class opening with the checklist: capitals, a comma after the opening phrase and speech marks. Then give our story a title.",
+     example:"At 0300, the solar farm at Waratah Base was silent.",
+     banks:[{h:"Capitals",w:["Waratah Base","Mars","DUST","Dr Okafor","Sol"]},{h:"Opening phrases",w:["At midnight,","At 0300,","That night,","Halfway down,"]}],
+     frame:"Title: ___. At ___, the ___ ___.", ph:"Type our edited opening and title here..."},
+   yourturn:{
+     orbit:{task:"Publish your story: a good copy, a title and a teaser.",
+       steps:["Edit with the checklist in Book 2, page 11.","Copy your whole story out neatly.","Write a title and a one-line teaser that hooks the reader.","Whisper-read it: pause at full stops, slow down before the twist."],
+       starter:"Title: ___. Teaser: ___.", wagoll:"remyPub", timer:8, where:"Draft Writing book"},
+     dome:{task:"Check with a helper. Copy your story neatly. Draw your cover.", bank:["capital","full stop","name","title","cover"], frame:"My story is called ___.", draw:true, where:"Book 2, page 11"},
+     revisit:{orbit:"Read your title and first sentence. Is every capital and comma right? Then keep copying.", dome:"Read your title. Does it start with a capital letter?"}},
+   first:{prompt:"Start your good copy. Write your title, then your first sentence with every capital and comma right.",
+     orbit:"Write a title and 2 sentences.", ostarter:"At ___, ___",
+     dome:"Write a title and 1 sentence.", dstarter:"My story is called ___.", dwhere:"Book 2, page 11"},
+   quiz:{q:"Which sentence is edited correctly?", opts:["at midnight remy crept into the greenhouse.","At midnight Remy crept into the greenhouse","At midnight, Remy crept into the greenhouse.","at midnight, remy crept into the Greenhouse."], a:2}
+ },
+ 12:{title:"Launch Broadcast", tag:"Lesson 12", pic:"l12-broadcast", picAlt:"A crew member reading her story at a microphone under an ON AIR light, the crew listening, the water tank full", cap:"On air from Waratah Base.",
+   cans:["I can share my story and say one thing I liked.","I can read my story aloud and give helpful feedback.","I can read with expression and give feedback using the criteria."],
+   books:["Reference Book","English book"],
+   steps:[
+    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today is the Launch Broadcast: every story is read aloud, and Earth is listening."},
+    {type:"cards", label:"Sound check", notes:"<b>3 min. Story moment.</b> Read Remy's twist aloud. Then tap each crew member to hear how their sound check went. Ask: <b>what makes a story easy to listen to?</b>"},
+    {type:"first", label:"First lines", notes:"<b>2 min. First lines.</b> Students write how they will introduce their story to the audience (Dome: one sentence in Book 2, page 12). This is what they say before they start reading."},
+    {type:"move", key:"m12", label:"Speaker's move", notes:"<b>4 min. Speaker's move: read it like a broadcaster.</b> Read the weak version aloud in one breath. Then read the strong one with the pauses. Tap each card. <b>Where did you slow down? Where did you look up?</b>"},
+    {type:"built", key:"remyRead", label:"Watch it read", notes:"<b>3 min. Watch it read.</b> Remy's surprise, marked up for reading aloud. Read each line as it appears, doing what the mark says. Students mark their own twist the same way in Your turn."},
+    {type:"together", key:"t12", label:"Together", notes:"<b>6 min. Together (practice broadcast).</b> The class reads our class story aloud together (shown on the right), with the marks. Then a volunteer reads one paragraph and the class gives two stars and a wish. Type them in as the class suggests."},
+    {type:"yourturn", key:"y12", label:"Your turn", notes:"<b>18 min. Your turn: the broadcast.</b> Crews take turns reading to each other, so everyone presents. Listeners fill in a feedback slip in Book 2, page 12 for each speaker (Dome fills in \"I liked\"). Each writer replies to one comment. Finish with three or four volunteers reading to the whole class. <b>Guided time today: the Orbit group.</b> They host: read their teaser, introduce each volunteer, and ask each one a question about their twist."},
+    {type:"radio", key:"text7", label:"Text 7", notes:"<b>3 min. Text 7.</b> Play the message. Tap each card. Ask: <b>did we keep the one rule?</b> Then: why will the newcomers need a better guide than the brochure? That is Unit 2."},
+    {type:"check", label:"Reflect", notes:"<b>3 min.</b> Students answer in their English book: <b>What did I subvert in my story? What will I try next time?</b> Then log the lesson: the water recycler comes back online and the last dome light switches on. <b>After the lesson:</b> mark the published stories against the success criteria, then set the Unit 1 points to Taught or Assessed in the scope and sequence."}
+   ],
+   cards:{eyebrow:"Story moment · Sound check", title:"Testing, testing",
+     lead:["One hour until the Launch Broadcast. DUST ran a sound check. Each crew member read the same lines into the microphone."],
+     quote:{label:"The lines they read", text:"Remy froze. The heat lamps flickered. Then they went out. In the dark, a small red eye blinked at him."},
+     q:"What makes a story easy to listen to?", hint:"Good broadcasters look up, use a clear voice and pause before the twist.",
+     items:[{av:"Tama", h:"Tama", t:"Read it as fast as he could.", back:"DUST: TOO FAST. DUST MISSED THE TWIST. DUST ALSO MISSED THE START."},
+            {av:"Leo", h:"Leo", t:"Read it to his shoes.", back:"DUST: DUST CANNOT HEAR SHOES. PLEASE FACE THE MICROPHONE."},
+            {av:"Zara", h:"Zara", t:"Looked up, slowed down and paused before the red eye.", back:"DUST: DUST'S FANS STOPPED SPINNING. THAT MEANS SUSPENSE."}]},
+   move:{eyebrow:"Speaker's move", title:"Read it like a broadcaster", idea:"Listeners can't see your full stops. Show them with your voice: pause, stress the key words, and slow down before the twist.",
+     weak:"Remy froze the lamps flickered then they went out it was Sprout",
+     strong:'<span data-k="pause">Remy froze. / The lamps flickered. / Then they went out.</span> <span data-k="stress">Something was TEARING through the vines.</span> <span data-k="twist">He fumbled for his torch. // It was Sprout.</span>',
+     ways:[{k:"pause",h:"Pause at full stops",how:"Take a breath at every full stop ( / ).",ex:"Remy froze. / The lamps flickered."},
+           {k:"stress",h:"Stress key words",how:"Make the important word louder or stronger.",ex:"TEARING · CREAK · alone"},
+           {k:"twist",h:"Pause before the twist",how:"Stop, look up, then reveal it ( // ).",ex:"He fumbled for his torch. // It was..."}],
+     waysLabel:"Three things a broadcaster does"},
+   together:{title:"Practice broadcast", prev:"t11", prevLabel:"Our edited class story",
+     task:"Read our class story aloud together with the marks. Then listen to a volunteer and give two stars and a wish.",
+     example:"I liked how you paused before the twist. Next time, try looking up at the end.",
+     banks:[{h:"Stars",w:["paused before the twist","looked up","clear voice","stressed the sound words","strong ending"]},{h:"Wishes",w:["slow down","look up more","read louder","pause at full stops"]}],
+     frame:"I liked how you ___. I liked ___. Next time, try ___.", ph:"Type our two stars and a wish here..."},
+   yourturn:{
+     orbit:{task:"Read your story to your crew. Give feedback to every speaker.",
+       steps:["Read your title and teaser, then your story.","Look up, use a clear voice and pause before the twist.","Fill in a feedback slip for each speaker: two stars and a wish.","Reply to one comment about your story."],
+       starter:"I liked how you ___. Next time, try ___.", wagoll:"remyRead", where:"Book 2, page 12"},
+     dome:{task:"Read your story to your crew. Fill in \"I liked\" for each speaker.", bank:["twist","voice","pause","ending","picture"], frame:"I liked ___.", draw:false, where:"Book 2, page 12"},
+     revisit:{orbit:"Read your introduction from First lines. Then mark your twist with / and // before you read.", dome:"Read your introduction. Then point to your twist before you read."}},
+   first:{prompt:"How will you introduce your story to the audience? Tell them the title and give them a reason to listen.",
+     orbit:"Write 2 sentences.", ostarter:"My story is called ___. Listen for ___.",
+     dome:"Write 1 sentence.", dstarter:"My story is called ___.", dwhere:"Book 2, page 12"},
+   quiz:{q:"Where should a reader pause the longest?", opts:["After the title.","In the middle of a word.","Just before the twist.","After every word."], a:2}
+ }
+};
+Object.assign(LESSONS, LESSONS_1012);
+
 
 const BIGWORDS = [["hy","dro","pon","ic"],["au","to","mat","ic"],["as","tro","naut"]];
 
@@ -1699,6 +1878,7 @@ const RENDER = {
 
  radio(el, L, step){
    if(step && step.key==="vote") return RENDER.radioVote(el);
+   if(step && step.key==="text7") return RENDER.radioVote(el, TEXT7);
    el.innerHTML = `<div class="radio">
      <div class="msg">
        <div class="from"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#2FA4A0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 13v8M8 21h8"/><circle cx="12" cy="11" r="2"/><path d="M8.5 7.5a5 5 0 0 0 0 7M15.5 7.5a5 5 0 0 1 0 7M5.5 4.5a9 9 0 0 0 0 13M18.5 4.5a9 9 0 0 1 0 13"/></svg>
@@ -1717,8 +1897,7 @@ const RENDER = {
    pb.addEventListener("click",()=>speak(BRIEFING.map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9}));
  },
 
- radioVote(el){
-   const V = VOTE_BRIEF;
+ radioVote(el, V = VOTE_BRIEF){
    el.innerHTML = `<div class="radio long">
      <div class="msg">
        <div class="from"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#2FA4A0" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 13v8M8 21h8"/><circle cx="12" cy="11" r="2"/><path d="M8.5 7.5a5 5 0 0 0 0 7M15.5 7.5a5 5 0 0 1 0 7M5.5 4.5a9 9 0 0 0 0 13M18.5 4.5a9 9 0 0 1 0 13"/></svg>
@@ -1730,7 +1909,7 @@ const RENDER = {
      <div class="tgr">${V.reveals.map(r=>`<button class="reveal ${r.cls}"><span class="k">${r.k}</span><span class="q">${r.q}</span><span class="a">${r.a}</span></button>`).join("")}</div></div>`;
    el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
    const pb = el.querySelector("#playBrief");
-   pb.addEventListener("click",()=>speak(V.lines.filter(p=>!p.dust).map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9}));
+   pb.addEventListener("click",()=>speak(V.lines.filter(p=>V.all||!p.dust).map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9}));
  },
 
  log(el){
@@ -1815,7 +1994,7 @@ const RENDER = {
  move(el, L){
    const M = Object.assign({}, L.move, L.moveBy ? L.moveBy[branch()||"crater"] : {});
    el.innerHTML = `<div class="move ${M.strong.replace(/<[^>]+>/g,"").length>170?"long":""}">
-     <div class="head"><span class="eyebrow">Writer's move</span><h2>${M.title}</h2><p>${M.idea}</p></div>
+     <div class="head"><span class="eyebrow">${M.eyebrow||"Writer's move"}</span><h2>${M.title}</h2><p>${M.idea}</p></div>
      <div class="compare"><div class="cmp weak panel"><span class="lab">Weak</span><div class="txt">${M.weak}</div></div>
        <div class="cmp strong panel"><span class="lab">Strong</span><div class="txt">${M.strong}</div></div></div>
      <div>${M.waysLabel?`<div class="eyebrow" style="margin-bottom:10px">${M.waysLabel}</div>`:""}<div class="ways${M.ways.length===4?" four":""}">${M.ways.map((w,i)=>`<button class="way" data-k="${w.k}"><span class="n">Move ${i+1}</span><h3>${w.h}</h3><span class="how">${w.how}</span><span class="ex">${w.ex}</span><span class="tap">Tap for an example</span></button>`).join("")}</div></div></div>`;
