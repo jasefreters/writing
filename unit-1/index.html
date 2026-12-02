@@ -66,6 +66,7 @@ button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:4px
 .warm .book li{font-size:28px;font-weight:900;color:var(--ink);line-height:1.25;border-bottom:2px solid #d8cdb9;padding-bottom:10px}
 .warm .book li small{display:block;font-size:19px;font-weight:700;color:var(--ink-soft)}
 
+.logside .lrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 /* ---------- stage ---------- */
 #viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
 #stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none;
@@ -1011,7 +1012,7 @@ const LEO_LOG = {
 
 /* Text 5: the vote */
 const VOTE_BRIEF = {
-  who:"Incoming: Dr Okafor", where:"Mission Control, Campbelltown", btn:"Play the vote briefing",
+  who:"Incoming: Dr Okafor", where:"Mission Control, Campbelltown", btn:"Play the vote briefing", clips:["crackle","u1-okafor-vote1","u1-okafor-vote2","u1-dust-vote"],
   lines:[
     {t:"Crew, this is Dr Okafor. We've studied Leo's log. Much better on day two, Leo. The recycler needs a new filter cartridge and a working pump, and we know of two places where you might find them."},
     {t:"Option one: the crater one kilometre north of the base. The engineers who built Waratah Base nicknamed it the Teacup. Last night our satellite photographed a strange glow at the bottom. It could be sunlight on rock, or it could be something else entirely."},
@@ -1414,7 +1415,7 @@ Object.assign(BUILT, {
 
 /* Text 7: water restored, newcomers on the way (Lesson 12) */
 const TEXT7 = {
-  who:"Incoming: DUST, then Dr Okafor", where:"Waratah Base and Mission Control, Campbelltown", btn:"Play Text 7", all:true,
+  who:"Incoming: DUST, then Dr Okafor", where:"Waratah Base and Mission Control, Campbelltown", btn:"Play Text 7", all:true, clips:["u1-dust-text7-start","crackle","u1-okafor-text7","u1-dust-text7-end"],
   lines:[
     {t:"ATTENTION, CREW. WATER RECYCLER: WORKING. WATER SUPPLY: UNLIMITED. SYSTEMS FIXED THIS UNIT: 1. RULE STATUS: SAFE.", dust:true},
     {t:"NEW MESSAGE FROM MISSION CONTROL.", dust:true},
@@ -1648,7 +1649,35 @@ function speak(text, btn, opts={}){
   speaking = btn; setSpeakBtns();
   if(opts.radio && !muted()){ sfx("radio"); setTimeout(()=>{ if(speaking===btn) synth.speak(u); }, 900); } else synth.speak(u);
 }
-function stopSpeech(){ try{window.speechSynthesis.cancel();}catch(e){} speaking=null; }
+function stopSpeech(){ try{window.speechSynthesis.cancel();}catch(e){} stopVO(); speaking=null; }
+/* ---- recorded voice-overs (audio/*.mp3); falls back to the browser voice if a file is missing ---- */
+const AUDIO_BASE = "audio/";
+let voAudio = null;
+function stopVO(){ if(voAudio){ voAudio.onended = voAudio.onerror = null; try{ voAudio.pause(); }catch(e){} voAudio = null; } }
+function playVO(parts, btn, fallback){
+  if(speaking === btn){ stopVO(); try{window.speechSynthesis.cancel();}catch(e){} speaking=null; setSpeakBtns(); return; }
+  stopVO(); try{window.speechSynthesis.cancel();}catch(e){}
+  speaking = btn; setSpeakBtns();
+  let i = 0, played = 0;
+  const done = ()=>{ if(speaking===btn){ speaking=null; voAudio=null; setSpeakBtns(); } };
+  const next = ()=>{
+    if(speaking !== btn) return;
+    if(i >= parts.length) return done();
+    const part = parts[i++];
+    if(part === "crackle"){ if(!muted()) sfx("radio"); setTimeout(next, 900); return; }
+    const a = new Audio(AUDIO_BASE + part + ".mp3"); voAudio = a; let failed = false;
+    const fail = ()=>{ if(failed || voAudio!==a) return; failed = true; voAudio = null;
+      if(played === 0){ speaking = null; setSpeakBtns(); if(fallback) fallback(); } else next(); };
+    a.onended = ()=>{ if(voAudio!==a) return; played++; next(); };
+    a.onerror = fail;
+    const pr = a.play(); if(pr && pr.catch) pr.catch(fail);
+  };
+  next();
+}
+function dustClip(n){
+  if(n===5 && !branch()) return null;
+  return "u1-dust-log-" + String(n).padStart(2,"0") + ((n===5||n===6) ? "-" + (branch()||"crater") : "");
+}
 function setSpeakBtns(){
   document.querySelectorAll(".speak").forEach(b=>{ const on = b===speaking; b.classList.toggle("on", on); const sl=b.querySelector(".sl"); if(sl) sl.textContent = on ? "Stop" : (b.dataset.label||"Read aloud"); });
   const w = document.querySelector(".wave"); if(w) w.classList.toggle("on", !!speaking);
@@ -1889,10 +1918,11 @@ function showDust(n){
   box.hidden=false;
   const out=$("#dustLine"); let i=0; clearInterval(typer);
   typer=setInterval(()=>{ out.textContent=line.slice(0,++i); if(i%3===0) sfx("type"); if(i>=line.length) clearInterval(typer); },28);
-  const say=()=>{ if(!muted()) speak(line.toLowerCase(), $("#dustAgain"), {rate:.9, pitch:.45}); };
+  const clip=dustClip(n), sayIt=()=>{ const b=$("#dustAgain"), tts=()=>speak(line.toLowerCase(), b, {rate:.9, pitch:.45}); if(clip) playVO([clip], b, tts); else tts(); };
+  const say=()=>{ if(!muted()) sayIt(); };
   setTimeout(say, 400);
   $("#dustOk").addEventListener("click",()=>{ closeDust(); goBase(); });
-  $("#dustAgain").addEventListener("click",()=>speak(line.toLowerCase(), $("#dustAgain"), {rate:.9, pitch:.45}));
+  $("#dustAgain").addEventListener("click",sayIt);
   $("#dustAgain").dataset.label="Hear DUST again";
 }
 function closeDust(){ clearInterval(typer); stopSpeech(); $("#dustbox").hidden=true; }
@@ -1952,7 +1982,7 @@ const RENDER = {
      </div></div>`;
    el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
    const pb = el.querySelector("#playBrief");
-   pb.addEventListener("click",()=>speak(BRIEFING.map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9, radio:true}));
+   pb.addEventListener("click",()=>playVO(["crackle","u1-okafor-briefing1","u1-okafor-briefing2"], pb, ()=>speak(BRIEFING.map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9})));
  },
 
  radioVote(el, V = VOTE_BRIEF){
@@ -1967,7 +1997,7 @@ const RENDER = {
      <div class="tgr">${V.reveals.map(r=>`<button class="reveal ${r.cls}"><span class="k">${r.k}</span><span class="q">${r.q}</span><span class="a">${r.a}</span></button>`).join("")}</div></div>`;
    el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
    const pb = el.querySelector("#playBrief");
-   pb.addEventListener("click",()=>speak(V.lines.filter(p=>V.all||!p.dust).map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9, radio:true}));
+   pb.addEventListener("click",()=>playVO(V.clips, pb, ()=>speak(V.lines.filter(p=>V.all||!p.dust).map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9})));
  },
 
  log(el){
@@ -1976,11 +2006,15 @@ const RENDER = {
        ${LEO_LOG.entries.map(e=>`<div class="le"><span class="tm">${e[0]}</span><span>${e[1]}</span></div>`).join("")}</div>
      <div class="logside">
        <div class="panel ask"><span class="eyebrow">Text 4 · Leo's crash log</span><h3>Could Mission Control see what Leo did?</h3>
-         <button class="findlz" id="findLz">Find the lazy verbs</button><span class="small lzcount" id="lzCount"></span></div>
+         <div class="lrow">${speakBtn("playLog","Hear Leo's log")}<button class="findlz" id="findLz">Find the lazy verbs</button></div><span class="small lzcount" id="lzCount"></span></div>
        <button class="reveal k-goal okreply" id="okReply"><span class="k">Reply from Earth</span><span class="q">Dr Okafor's reply took 14 minutes to arrive. Tap to open.</span><span class="a">"${esc(LEO_LOG.reply).replace(/ Dr Okafor$/,"")}"<br><i>Dr Okafor</i></span></button>
      </div></div>`;
    el.querySelector("#findLz").addEventListener("click",e=>{ const on=el.querySelector(".logbook").classList.toggle("lzon"); e.currentTarget.textContent = on?"Hide the lazy verbs":"Find the lazy verbs"; el.querySelector("#lzCount").textContent = on?`${el.querySelectorAll(".lz").length} lazy verbs. Which ones tell us almost nothing?`:""; sfx("reveal"); });
-   el.querySelector("#okReply").addEventListener("click",e=>{ e.currentTarget.classList.toggle("open"); sfx("open"); });
+   const lb = el.querySelector("#playLog");
+   lb.addEventListener("click",()=>playVO(["u1-leo-log1","u1-leo-log2"], lb, ()=>speak("Crew log, Waratah Base. "+LEO_LOG.entries.map(e=>e[0]+". "+e[1]).join(" "), lb, {rate:.92})));
+   el.querySelector("#okReply").addEventListener("click",e=>{ const b=e.currentTarget, on=b.classList.toggle("open"); sfx("open");
+     if(on){ if(speaking!==b) playVO(["crackle","u1-okafor-leo-reply"], b, ()=>speak(LEO_LOG.reply, b, {rate:.92, pitch:.9})); }
+     else if(speaking===b){ stopSpeech(); setSpeakBtns(); } });
  },
 
  chat(el){
