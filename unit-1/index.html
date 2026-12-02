@@ -1621,7 +1621,8 @@ const SFX = {
   log(){ [523,659,784,1047].forEach((f,i)=>tone(f,f,.5,"triangle",.09,i*.12)); },
   alarm(){ for(let i=0;i<3;i++){ tone(880,880,.18,"square",.05,i*.42); tone(660,660,.18,"square",.05,i*.42+.2); } },
   rumble(){ noise(4.5,90,.5,.5,0,40); noise(3.5,400,.6,.12,.3,120); },
-  type(){ tone(1800,1600,.02,"square",.02); }
+  type(){ tone(1800,1600,.02,"square",.02); },
+  radio(){ noise(.25,1800,.7,.2,0,900); noise(.12,3200,1.2,.12,.28); noise(.3,1400,.6,.16,.42,2600); tone(1000,1000,.08,"square",.03,.75); }
 };
 function sfx(name){ if(muted()) return; try{ SFX[name](); }catch(e){} }
 function setMuteBtn(){
@@ -1645,7 +1646,7 @@ function speak(text, btn, opts={}){
   u.rate = opts.rate || 0.95; u.pitch = opts.pitch || 1;
   u.onend = u.onerror = ()=>{ if(speaking===btn){speaking=null; setSpeakBtns(); opts.onend && opts.onend();} };
   speaking = btn; setSpeakBtns();
-  synth.speak(u);
+  if(opts.radio && !muted()){ sfx("radio"); setTimeout(()=>{ if(speaking===btn) synth.speak(u); }, 900); } else synth.speak(u);
 }
 function stopSpeech(){ try{window.speechSynthesis.cancel();}catch(e){} speaking=null; }
 function setSpeakBtns(){
@@ -1951,7 +1952,7 @@ const RENDER = {
      </div></div>`;
    el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
    const pb = el.querySelector("#playBrief");
-   pb.addEventListener("click",()=>speak(BRIEFING.map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9}));
+   pb.addEventListener("click",()=>speak(BRIEFING.map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9, radio:true}));
  },
 
  radioVote(el, V = VOTE_BRIEF){
@@ -1966,7 +1967,7 @@ const RENDER = {
      <div class="tgr">${V.reveals.map(r=>`<button class="reveal ${r.cls}"><span class="k">${r.k}</span><span class="q">${r.q}</span><span class="a">${r.a}</span></button>`).join("")}</div></div>`;
    el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
    const pb = el.querySelector("#playBrief");
-   pb.addEventListener("click",()=>speak(V.lines.filter(p=>V.all||!p.dust).map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9}));
+   pb.addEventListener("click",()=>speak(V.lines.filter(p=>V.all||!p.dust).map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9, radio:true}));
  },
 
  log(el){
