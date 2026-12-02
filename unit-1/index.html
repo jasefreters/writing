@@ -793,7 +793,7 @@ const DUST_LINES = {
  1:"MISSION LOG SAVED.\nDUST PREDICTS YOUR STAY WILL BE PERFECT. DUST IS PROGRAMMED TO PREDICT THAT.\nLAUNCH IS NEXT LESSON. PLEASE KEEP YOUR ARMS INSIDE THE ROCKET.",
  2:"WATER RECYCLER: OFFLINE.\nSTRAWBERRIES: ALSO OFFLINE.\nDO NOT PANIC. DUST IS PANICKING ENOUGH FOR EVERYONE.\nNEXT LESSON: MEET THE CREW. ONE OF THEM IS HIDING SOMETHING.",
  3:"CREW FILES UPDATED. FOUR JUNIORS. FOUR PERSONALITIES. ONE BATHROOM.\nDUST PREDICTS PROBLEMS.\nNEXT LESSON: LEO'S LOG. LEO SAYS IT IS NOT A CRASH LOG. DUST HAS CHECKED. IT IS A CRASH LOG.",
- 4:"LEO USED THE WORD 'DID' ELEVEN TIMES. DUST REPLACED THEM WITH BETTER VERBS. LEO IS NOW FURIOUS. FUMING. SEETHING.\nNEXT LESSON, THE CREW MUST CHOOSE. DUST IS NOT ALLOWED TO VOTE. DUST IS FINE ABOUT THIS.",
+ 4:"LEO USED WENT, GOT AND DID EIGHT TIMES. DUST REPLACED THEM WITH BETTER VERBS. LEO IS NOW FURIOUS. FUMING. SEETHING.\nNEXT LESSON, THE CREW MUST CHOOSE. DUST IS NOT ALLOWED TO VOTE. DUST IS FINE ABOUT THIS.",
  5:()=>branch()==="rover" ? "VOTE LOCKED IN: THE ROVER. MESSAGE SENT TO MISSION CONTROL.\nPIP HAS NOT ANSWERED A SIGNAL IN ELEVEN YEARS. DUST IS SURE THAT IS FINE.\nPACK A TORCH."
    : branch()==="crater" ? "VOTE LOCKED IN: THE CRATER. MESSAGE SENT TO MISSION CONTROL.\nTAMA HAS ASKED DUST TO PACK AN ALIEN NET. DUST DOES NOT HAVE AN ALIEN NET.\nPACK A TORCH."
    : "MISSION LOG SAVED. THE VOTE IS NOT LOCKED IN YET. THE CREW IS STILL STANDING AT THE DOOR.",
@@ -811,9 +811,9 @@ const DUST_LINES = {
 const BRIEFING = [
   {t:"[crackle] Good morning, crew. This is Dr Okafor at Mission Control, Campbelltown. Congratulations. Out of four thousand applications, your school was chosen to run Waratah Base, the first base on Mars run entirely by young people.", cue:true},
   {t:"Here is your mission. Keep the base running for nine weeks, until the supply ship arrives. Here is your one rule: when a system breaks, you fix it before the end of the unit. If you don't, the next system fails too. Mars is like that. One problem invites its friends."},
-  {t:"Don't worry. Everything has been tested. Nothing will go wrong."},
+  {t:"Don't worry. Every system on Waratah Base has been tested a thousand times by our engineers. The water recycler is brand new, the air filters are spotless, and DUST, your base computer, has never made a single mistake. Although Mars can be unpredictable, you will be perfectly safe. Nothing will go wrong."},
   {t:"[pause] Probably.", cue:true},
-  {t:"Your brochure is attached. Read it carefully. Launch is next lesson. Okafor out."}
+  {t:"Your brochure is attached. Read it carefully, because you'll want to know exactly what to expect. Launch is next lesson. Okafor out."}
 ];
 const BROCHURE = [
   ["Living","Wake up in your own private sleeping pod, where a round window frames Olympus Mons, the tallest volcano in the solar system, glowing pink at sunrise."],
@@ -930,7 +930,7 @@ const LESSONS = {
     {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. Logging Lesson 2 sets off the water alarm on the base screen and starts the sol clock: 9 sols of water left by next lesson."}
    ],
    subvert:{weak:"The pod was not very good.", strong:"The brochure promised a window facing Olympus Mons. <b>Instead</b>, there was only a grey wall.", egs:[
-     {src:"Dr Okafor's briefing", exp:"“Everything has been tested. Nothing will go wrong.”", tw:"“Probably.”"},
+     {src:"Dr Okafor's briefing", exp:"“Every system has been tested a thousand times. Nothing will go wrong.”", tw:"“Probably.”"},
      {src:"Episode 1", exp:"“The parachute opened.”", tw:"“Then it twisted.”"},
      {src:"The brochure and Episode 1", exp:"A private pod with a window facing Olympus Mons.", tw:"One cramped room, four narrow bunks and no window at all."}]},
    together:{title:"The real greenhouse", prev:"t1", prevLabel:"Our perfect greenhouse (Lesson 1)",
@@ -998,25 +998,25 @@ const PARTS = [["hydro","water","hydroponic, hydrant"],["astro","star","astronau
 const LEO_LOG = {
   head:"CREW LOG · WARATAH BASE · Written by: Leo (engineer) · Sol 1",
   entries:[
-    ["14:02","Landed. Parachute <i class=\"lz\">went</i> wrong. We <i class=\"lz\">went</i> sideways and hit some rocks."],
-    ["14:10","Everyone OK. Tama <i class=\"lz\">made</i> a joke. Not funny."],
-    ["14:35","<i class=\"lz\">Got</i> out. <i class=\"lz\">Walked</i> to base. 2 km. Dust everywhere."],
+    ["14:02","Landed. Parachute <i class=\"lz\">went</i> wrong. Capsule <i class=\"lz\">went</i> sideways and hit some rocks."],
+    ["14:10","Everyone OK. Tama made a joke. Not funny."],
+    ["14:35","<i class=\"lz\">Got</i> out. <i class=\"lz\">Went</i> to base. 2 km. Dust everywhere."],
     ["15:20","<i class=\"lz\">Got</i> inside. Base is bad. Greenhouse empty. No windows."],
-    ["15:24","DUST <i class=\"lz\">said</i> water recycler is not working. 10 sols of water."],
-    ["15:30","<i class=\"lz\">Looked</i> at recycler. Filter is broken. <i class=\"lz\">Did</i> some things to it. Didn't work."],
-    ["16:00","Priya says I have to write this log every day. I don't want to."]
+    ["15:24","DUST says water recycler is not working. 10 sols of water."],
+    ["15:30","<i class=\"lz\">Got</i> the cover off the recycler. Filter is broken. <i class=\"lz\">Did</i> some things to it. Didn't work."],
+    ["16:00","<i class=\"lz\">Did</i> this log. Priya says I have to write one every day. I don't want to."]
   ],
-  reply:"Leo, thank you. But \"did some things\" doesn't help us help you. What exactly did you do? Use words that let us see it. Dr Okafor"
+  reply:"Leo, thank you for your first log. But \"did some things\" doesn't help us help you. We are millions of kilometres away, and your words are our only eyes on that recycler. What exactly did you do? Did you unscrew the cover, scrub the filter or tighten a valve? If you choose precise verbs, we can see what you saw, and we might be able to fix it together. Dr Okafor"
 };
 
 /* Text 5: the vote */
 const VOTE_BRIEF = {
   who:"Incoming: Dr Okafor", where:"Mission Control, Campbelltown", btn:"Play the vote briefing",
   lines:[
-    {t:"Crew, this is Dr Okafor. We've studied Leo's log. Much better on day two, Leo. The recycler needs a new filter cartridge and a working pump, and we know of two places you might find them."},
-    {t:"Option one: the crater one kilometre north of the base. The crew in the last training group nicknamed it the Teacup. Last night our satellite photographed a strange glow at the bottom. We don't know what it is."},
-    {t:"Option two: PIP, a rover left behind by a robot mission eleven years ago. It is parked on the ridge to the east. It stopped answering our signals years ago, but its parts may still work."},
-    {t:"You only have enough air and daylight for one trip. Talk as a crew, vote, and send us your decision. Okafor out.", cue:true},
+    {t:"Crew, this is Dr Okafor. We've studied Leo's log. Much better on day two, Leo. The recycler needs a new filter cartridge and a working pump, and we know of two places where you might find them."},
+    {t:"Option one: the crater one kilometre north of the base. The engineers who built Waratah Base nicknamed it the Teacup. Last night our satellite photographed a strange glow at the bottom. It could be sunlight on rock, or it could be something else entirely."},
+    {t:"Option two: PIP, a rover left behind by a robot mission eleven years ago. It is parked on the ridge to the east. Although it stopped answering our signals years ago, its parts may still work."},
+    {t:"You only have enough air and daylight for one trip, so we cannot send you to both. We are not choosing for you, because you are the ones standing on Mars. Talk as a crew, take a vote, and send us your decision by 1500, so that we can plan your route. Okafor out.", cue:true},
     {t:"ATTENTION, CREW. DAYLIGHT REMAINING: 4 HOURS 12 MINUTES. WATER REMAINING: 7 SOLS. EVA SUITS: CHARGED. JOKES TOLD TODAY BY TAMA: 11. JOKES THAT WERE FUNNY: 2. DUST RECOMMENDS: MAKING A DECISION.", dust:true}
   ],
   reveals:[
@@ -1128,7 +1128,7 @@ const LESSONS_456 = {
            {k:"did",h:"Swap did",how:"What exactly do they do?",ex:"did → unscrewed · tightened · scrubbed · tapped"},
            {k:"got",h:"Swap got",how:"How do they take it?",ex:"got → grabbed · yanked · hauled · snatched"}],
      waysLabel:"Three lazy verbs to swap"},
-   together:{title:"Leo's 15:30 entry", quote:{label:"Leo's log, 15:30", text:"Looked at recycler. Filter is broken. Did some things to it. Didn't work."},
+   together:{title:"Leo's 15:30 entry", quote:{label:"Leo's log, 15:30", text:"Got the cover off the recycler. Filter is broken. Did some things to it. Didn't work."},
      task:"Rewrite Leo's 15:30 entry as 3 or 4 story sentences. Swap every lazy verb for a precise one.",
      example:"Leo knelt beside the recycler and peered at the filter.",
      banks:[{h:"Instead of went",w:["crept","squeezed","knelt","scrambled","hurried"]},{h:"Instead of got or did",w:["grabbed","yanked","unscrewed","tightened","scrubbed","tapped","rattled"]}],
