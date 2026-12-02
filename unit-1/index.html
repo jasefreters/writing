@@ -40,7 +40,7 @@ button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:4px
 
 
 /* ---------- warm-up: brainstorm + book headings (trial L1, L2) ---------- */
-.warm{position:absolute;inset:0;display:grid;grid-template-columns:1fr 470px;gap:26px}
+.warm{position:absolute;inset:0;display:grid;grid-template-columns:1fr 540px;gap:26px}
 .warm .bs{display:flex;flex-direction:column;gap:20px;min-width:0}
 .warm .bs h2{font-family:var(--display);font-size:46px;color:var(--paper);line-height:1.02;margin:6px 0 0}
 .warm .bs h2 b{color:var(--yellow);font-weight:400}
@@ -56,8 +56,12 @@ button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:4px
 }
 .warm .book::before{content:"";position:absolute;left:64px;top:0;bottom:0;width:3px;background:#e6a08a}
 .warm .book .bh{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);padding-left:46px}
-.warm .book .date{padding-left:46px;font-size:24px;font-weight:800;color:var(--ink-soft)}
-.warm .book .h1{padding-left:46px;font-family:var(--display);font-size:36px;line-height:1.1;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rust);text-decoration-thickness:4px;text-underline-offset:8px}
+.warm .book .hrow{padding-left:46px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:6px}
+.warm .book .date{font-size:20px;font-weight:800;color:var(--ink-soft);white-space:nowrap;flex:none}
+.warm .book .wl{list-style:none;margin:4px 0 0;padding:0 0 0 46px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.warm .book .wl li{border:0;padding:0;font-size:24px;font-weight:800;color:var(--ink-soft);display:flex;gap:10px;align-items:flex-end;height:46px}
+.warm .book .wl li::after{content:"";flex:1;border-bottom:2px solid #c9bda7;margin-bottom:6px}
+.warm .book .h1{font-family:var(--display);font-size:29px;line-height:1.1;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rust);text-decoration-thickness:4px;text-underline-offset:8px}
 .warm .book ol{list-style:none;margin:6px 0 0;padding:0 0 0 46px;display:flex;flex-direction:column;gap:10px}
 .warm .book li{font-size:28px;font-weight:900;color:var(--ink);line-height:1.25;border-bottom:2px solid #d8cdb9;padding-bottom:10px}
 .warm .book li small{display:block;font-size:19px;font-weight:700;color:var(--ink-soft)}
@@ -873,7 +877,7 @@ const LESSONS = {
    cans:["I can draw the base and write one sentence about it.","I can use precise nouns and senses to describe a place.","I can describe a perfect place that hints something is wrong."],
    books:["English book","Draft Writing book","Reference Book"],
    steps:[
-    {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the date, the heading and the subheadings in their English book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer. Use the time to hand out Book 1 and get the briefing ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Push for words that make you <b>want</b> to go there."},
+    {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer. Use the time to hand out Book 1 and get the briefing ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Push for words that make you <b>want</b> to go there."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention and point to the three \"I can\" lines. Hand out Book 1. Students already know their route group, so there is no choosing today."},
     {type:"radio", label:"Briefing", notes:"<b>4 min. Story moment.</b> Play the briefing (browser voice for now; Dr Okafor's recorded voice later). Ask: <b>What is the threat? The goal? The one rule?</b> Tap each card after students answer. Then: \"Nothing will go wrong. Probably.\" What is Dr Okafor really saying?"},
     {type:"brochure", label:"Brochure", notes:"<b>3 min.</b> Read the brochure aloud (button or you). Quick show of hands: which promise sounds the best? Which sounds too good to be true? Today we <b>write</b> like the brochure."},
@@ -914,7 +918,7 @@ const LESSONS = {
    cans:["I can say what the brochure said and what was real.","I can set up a promise, then show it was not true.","I can rewrite my perfect place as a surprising reality."],
    books:["English book","Draft Writing book","Reference Book"],
    steps:[
-    {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the date, heading and subheadings in their English book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer while you get the launch ready. Tap <b>Show ideas</b> at the end. These words feed straight into today's reality writing."},
+    {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer while you get the launch ready. Tap <b>Show ideas</b> at the end. These words feed straight into today's reality writing."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today is launch day."},
     {type:"countdown", label:"Launch", notes:"<b>2 min. Story moment.</b> Press Launch and let the class count down with you. (Sound on for the rumble.)"},
     {type:"read", label:"Episode 1", notes:"<b>7 min.</b> Read Episode 1 aloud yourself (or use the button). Next reveals the next part. At each pause, ask the question: they are about <b>what we expected and what happened instead</b>, which is today's writer's move. Keep pauses short."},
@@ -1901,13 +1905,13 @@ const RENDER = {
        <div class="fhead"><div><span class="eyebrow">Warm-up · as you come in</span><h2>Brainstorm <b>8 words</b> ${W.that}</h2></div>
          <button class="ftimer" type="button" aria-label="Start the 2 minute timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">2:00</span><span class="fl">Start</span></button></div>
        <div class="slots">${W.ideas.slice(0,8).map((w,i)=>`<div class="slot"><span class="no">${i+1}</span><span class="w">${w}</span></div>`).join("")}</div>
-       <div class="brow"><button type="button" class="wreveal">Show ideas</button><span>Write your 8 words under <b style="color:var(--paper)">Brainstorm</b> in your English book.</span></div>
+       <div class="brow"><button type="button" class="wreveal">Show ideas</button><span>Write your 8 words under <b style="color:var(--paper)">Brainstorm</b> in your Draft Writing Book.</span></div>
      </div>
      <div class="book panel">
-       <div class="bh">${BOOK_ICON}English book</div>
-       <div class="date">Date: ____________</div>
-       <div class="h1">${W.heading}</div>
-       <ol>${W.subs.map(x=>`<li>${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</li>`).join("")}</ol>
+       <div class="bh">${BOOK_ICON}Draft Writing Book</div>
+       <div class="hrow"><div class="h1">${W.heading}</div><div class="date">Date: ______</div></div>
+       <ol>${W.subs.slice(0,1).map(x=>`<li>${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</li>`).join("")}</ol>
+       <ol class="wl">${[1,2,3,4,5,6,7,8].map(n=>`<li>${n}.</li>`).join("")}</ol>
      </div></div>`;
    firstTimer(el.querySelector(".ftimer"), 120);
    const box = el.querySelector(".warm"), rb = el.querySelector(".wreveal");
