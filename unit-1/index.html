@@ -821,7 +821,7 @@ const BROCHURE = [
   ["Food","Our hydroponic greenhouse, a glass garden that never needs soil, grows sweet strawberries, crisp lettuce and sun-ripened tomatoes all year round."],
   ["Help","DUST, your friendly base computer, can answer any question you could possibly ask, and it cooks a delicious hot breakfast every single morning."],
   ["Safety","Waratah Base is fully automatic. Water is recycled, air is cleaned and power is stored by systems so reliable that they will never need repair."],
-  ["Fun","In the low gravity of Mars, you could jump three times higher than you can on Earth!"]
+  ["Fun","In the gentle gravity of Mars, you can bound across the rust-red plains in giant, floating leaps, almost three times higher than on Earth."]
 ];
 const SLOGAN = "“The adventure of a lifetime, with all the comforts of home.”";
 
@@ -969,7 +969,7 @@ const LESSONS = {
     {type:"check", label:"Check", notes:"<b>3 min.</b> Quick check, then log the lesson."}
    ],
    files:[
-     {n:"Priya", c:"#E8A36C", tell:"ROLE: COMMANDER.\nTRAIT: IN CHARGE.", show:"She \"gripped her checklist so tightly that the paper crumpled\" and counted down \"loud enough for the whole capsule to hear\"."},
+     {n:"Priya", c:"#E8A36C", tell:"ROLE: COMMANDER.\nTRAIT: ORGANISED.", show:"She \"gripped her checklist so tightly that the paper crumpled\" and counted down \"loud enough for the whole capsule to hear\"."},
      {n:"Tama", c:"#F2C230", tell:"ROLE: CREW.\nTRAIT: FUNNY.", show:"After the crash landing he joked, \"Ten out of ten. Would crash again.\" Zara snorted. He grinned, but his hands were shaking."},
      {n:"Leo", c:"#2FA4A0", tell:"ROLE: ENGINEER.\nTRAIT: CAREFUL.", show:"He \"checked the oxygen gauges twice, tapping each dial until the needle stopped wobbling\". His logbook was \"still blank on page one\"."},
      {n:"Zara", c:"#B5452A", tell:"ROLE: CREW.\nTRAIT: NOTICES THINGS.", show:"She \"pointed at a dull grey lump on the horizon\" before anyone else. \"That's it,\" she whispered."}
@@ -1049,7 +1049,7 @@ const STEMS = ["I agree with ___ because...","Building on what ___ said...","Can
 const EP2 = {
  crater:{title:"The Crater", eyebrow:"Episode 2 · The Crater",
   chunks:[
-   ["The Teacup was even bigger up close. When the crew reached its rim, a soft blue glow pulsed from somewhere deep below, steady as a heartbeat.",
+   ["The Teacup, a crater as deep as a ten-storey building, was even bigger up close. When the crew reached its rim, a soft blue glow pulsed from somewhere deep below, steady as a heartbeat.",
     "\"That,\" said Tama, \"is definitely an alien.\"",
     "Priya clipped the safety rope to her belt and checked it twice. Zara, the lightest of the four, would climb down first. Leo would hold the rope. Tama would stand at the top and, in his words, \"scream helpfully if anything has tentacles.\""],
    ["Halfway down, Zara stopped. The glow was brighter now, and something below her was crackling. She thought of every movie she had ever watched where the brave explorer climbs into the dark and never climbs out again. Her boots scraped on loose stones. Above her, the rope creaked."],
@@ -1093,11 +1093,11 @@ function epFor(L){ return L.episode ? EP2[branch()||"crater"] : null; }
 
 /* Watch it built: Lessons 4 to 6 */
 Object.assign(BUILT, {
- leoFix:{title:"Leo's log, fixed", sub:"Sol 2, 6:15 am", moves:[
-   ["Swap went: how does he move?","At 6:15, Leo crept past the sleeping crew to the recycler room."],
-   ["Swap did: what exactly does he do?","He unscrewed the front panel and peered inside."],
-   ["Swap got: how does he take it?","He yanked out the main filter. It was clogged with red dust, as thick as flour."],
-   ["Add a verb that shows a feeling","Leo groaned, rinsed the filter with drinking water and jammed it back in."],
+ leoFix:{title:"Leo's log, fixed", sub:"Sol 1, 15:30", moves:[
+   ["Swap went: how does he move?","At 15:30, Leo squeezed past the bunks to the recycler room."],
+   ["Swap did: what exactly does he do?","He unscrewed the cover and peered inside."],
+   ["Swap got: how does he take it?","He yanked out the filter. It was split down the middle and clogged with red dust, as thick as flour."],
+   ["Add a verb that shows a feeling","Leo groaned, scrubbed it with a brush and jammed it back in."],
    ["End with what happened","He flicked the switch. The pump rattled, coughed and died."]]},
  nursery:{title:"The spare room", sub:"A message to Mission Control", moves:[
    ["Who it is for, and the decision","Dr Okafor, the crew has voted to turn the spare room into a seedling nursery."],
@@ -1134,7 +1134,7 @@ const LESSONS_456 = {
    ],
    move:{title:"Choose precise verbs", idea:"Lazy verbs like went, got and did tell us almost nothing. A precise verb lets the reader see exactly what happened.",
      weak:"Leo went to the recycler and did some things to it.",
-     strong:'<span data-k="went">Leo squeezed past the bunks</span>, <span data-k="did">unscrewed the recycler\'s front panel</span> and <span data-k="got">yanked out the clogged filter</span>.',
+     strong:'<span data-k="went">Leo squeezed past the bunks</span>, <span data-k="did">unscrewed the recycler\'s cover</span> and <span data-k="got">yanked out the clogged filter</span>.',
      ways:[{k:"went",h:"Swap went",how:"How do they move?",ex:"went → crept · squeezed · scrambled · trudged"},
            {k:"did",h:"Swap did",how:"What exactly do they do?",ex:"did → unscrewed · tightened · scrubbed · tapped"},
            {k:"got",h:"Swap got",how:"How do they take it?",ex:"got → grabbed · yanked · hauled · snatched"}],
@@ -1246,11 +1246,11 @@ Object.assign(LESSONS, LESSONS_456);
 /* Watch it built: Lessons 7 to 9 (Remy's night shift, continued) */
 Object.assign(BUILT, {
  remyPlan:{title:"Remy's plan", sub:"Planning the twist", list:true, moves:[
-   ["Expectation","Remy, who is afraid of the dark, works the night shift alone. The reader expects something scary in the greenhouse."],
-   ["Build-up","Rustling in the vines. Torn leaves on the floor. The heat lamps go out."],
-   ["Red herring","A small red eye blinks low in the dark. The reader thinks: a creature."],
-   ["Twist","It is really Sprout, the watering robot, tangled in the tomato vines."],
-   ["Resolution","Remy frees Sprout and spots the first strawberry flower. The dark doesn't seem so scary now."]]},
+   ["Expectation","At midnight, Remy, who is afraid of the dark, works the night shift alone. The reader expects something scary in the greenhouse."],
+   ["Build-up","Soon, rustling fills the vines. Torn leaves on the floor. The heat lamps go out."],
+   ["Red herring","Suddenly, a small red eye blinks low in the dark. The reader thinks: a creature."],
+   ["Twist","But it is really Sprout, the watering robot, tangled in the tomato vines."],
+   ["Resolution","In the end, Remy frees Sprout and spots the first strawberry flower. The dark doesn't seem so scary now."]]},
  remyOpen:{title:"Remy's opening", sub:"When, where and who", moves:[
    ["Start with a time","At midnight, the greenhouse at Waratah Base was dark except for the blue glow of the heat lamps."],
    ["Introduce the character","Remy Vale, the greenhouse keeper, pulled on his night-shift jacket and switched on his torch."],
@@ -1300,7 +1300,7 @@ const LESSONS_789 = {
             {av:"Priya", h:"Priya", back:"\"Where's the twist? Our real trip had one.\""}]},
    move:{title:"Plan a twist in four parts", idea:"A twist works when you set up what the reader expects, then show what is really going on. Plan all four parts before you write.",
      weak:"Remy heard a noise and it was a monster, so he ran away.",
-     strong:'<span data-k="exp">Remy, alone in the dark greenhouse, expects a monster.</span> <span data-k="bu">Leaves rustle and a red eye blinks.</span> <span data-k="tw">But it is really Sprout, the watering robot, stuck in the vines.</span> <span data-k="res">Remy frees Sprout and feels braver.</span>',
+     strong:'<span data-k="exp">At midnight, Remy expects a monster in the dark greenhouse.</span> <span data-k="bu">Suddenly, leaves rustle and a red eye blinks.</span> <span data-k="tw">But it is really Sprout, the watering robot, stuck in the vines.</span> <span data-k="res">In the end, Remy frees Sprout and feels braver.</span>',
      ways:[{k:"exp",h:"Expectation",how:"Set the scene. What will the reader think is going on?",ex:"That night, ___ · alone · in the dark"},
            {k:"bu",h:"Build-up",how:"Hints and sounds. Make the reader nervous.",ex:"Halfway down, ___ · rustle · creak"},
            {k:"tw",h:"Twist",how:"What is really going on? It must surprise.",ex:"It wasn't a ___. It was ___."},
