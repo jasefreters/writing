@@ -732,6 +732,103 @@ body.portrait .keyhint{display:none}
 body.portrait #notes{position:fixed;left:16px;right:16px;bottom:110px;max-height:60vh;overflow:auto}
 body.portrait #timer{position:fixed;top:110px;right:16px}
 body.portrait #dustbox{position:fixed}
+
+/* ---------- V25 (AERO audit) ---------- */
+.fc .dbank{display:flex;flex-wrap:wrap;gap:8px}
+.fc .dbank .chip{font-size:19px}
+.fc .dex{font-size:20px;font-weight:700;line-height:1.35;color:var(--ink)}
+.fc .dex b{color:var(--teal)}
+.fc{gap:12px}
+.first .later .bs{color:var(--paper)}
+.yt.v3 .head .allwrite{font-size:22px;font-weight:800;color:var(--apricot)}
+.yt.v3 .cols{grid-template-columns:0.95fr 1.25fr 0.72fr;gap:16px}
+.yt.v3 .col .ch{padding:12px 18px}
+.yt.v3 .col .ch h3{font-size:32px}
+.yt.v3 .col .ch .route-mark{width:28px;height:28px}
+.yt.v3 .col .cb{padding:14px 18px;gap:10px}
+.yt.v3 .col .can{font-size:19px;display:flex;flex-direction:column;gap:4px}
+.yt.v3 .col .can > div{display:flex;gap:8px;align-items:flex-start}
+.yt.v3 .col .can .route-mark{flex:none;width:18px;height:18px;margin-top:3px;border-width:0}
+.yt.v3 .revisit{font-size:17px;padding:6px 10px}
+.yt.v3 .col .task{font-size:21px;line-height:1.35}
+.yt.v3 .col .bank .chip{font-size:18px}
+.yt.v3 .col .starter{font-size:21px;padding:9px 14px}
+.yt.v3 .steps{font-size:19px;gap:2px;line-height:1.35}
+.yt.v3 .steps li.oo::marker{color:var(--night)}
+.yt.v3 .steps li.oo .route-mark{display:inline-block;width:14px;height:14px;border-width:0;margin-right:4px;vertical-align:-1px}
+.yt.v3 .steps li.oo b{color:var(--night)}
+.yt.v3 .draw{height:80px}
+.yt.v3 .wagoll{font-size:17px;padding:9px 14px}
+.yt.v3 .wagoll .lab{font-size:13px}
+.yt.v3 .col .where{font-size:16px;flex-wrap:wrap}
+.yt.v3 .col .where .wm{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
+.yt.v3 .col .where .route-mark{width:14px;height:14px;border-width:0}
+.remember{background:#e3f3f2;border-left:6px solid var(--teal);border-radius:10px;padding:6px 12px;font-size:17px;font-weight:700;line-height:1.35}
+.remember b{color:var(--teal)}
+.tapstart{border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.tapstart .ts{display:none}
+.tapstart .tl{font-size:17px;font-weight:900;letter-spacing:.04em;color:var(--night)}
+.tapstart.open .ts{display:block}
+.tapstart.open .tl{display:none}
+.col.side{padding:16px 18px;gap:6px;overflow:auto}
+.col.side .sh{font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-top:6px}
+.col.side .sli{font-size:17px;font-weight:800;line-height:1.3;padding-bottom:10px;border-bottom:2px dotted var(--line)}
+.col.side .smove{font-family:var(--display);font-size:26px;line-height:1.1;margin:2px 0 4px}
+.col.side .fb{font-size:17px;font-weight:700;line-height:1.35;background:#fbe7a6;border-radius:10px;padding:6px 10px;margin-top:6px}
+.col.side .fb b{color:var(--rust);margin-right:4px}
+.col.side .fb span{font-size:14px;color:var(--ink-soft)}
+.ck{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:8px 10px;border-radius:12px;font-size:17px;line-height:1.3;font-weight:600;opacity:.75}
+.ck.on{background:#fbe7a6;font-weight:800;opacity:1}
+.ck .box{flex:none;width:24px;height:24px;border:3px solid var(--ink);border-radius:6px;margin-top:1px}
+.ck .tick{flex:none;width:24px;height:24px;border-radius:6px;background:var(--teal);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:15px}
+.ck .today{color:var(--rust);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ck.sm{font-size:15px;padding:5px 8px;margin-top:4px}
+.ck.sm .box,.ck.sm .tick{width:20px;height:20px}
+/* genre card */
+.genre{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+.genre .gl{padding:28px 32px;display:flex;flex-direction:column;gap:16px}
+.genre h2{font-family:var(--display);font-size:46px;line-height:1.05;margin:0}
+.genre .grow{font-size:25px;font-weight:700;line-height:1.35}
+.genre .grow.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.genre .lab{display:block;font-size:15px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.genre .gask{margin-top:auto;background:#fbe7a6;border-radius:14px;padding:14px 18px;font-size:25px;font-weight:900}
+.genre .gr{display:flex;flex-direction:column;gap:14px;min-height:0}
+.gclue{border:0;text-align:left;font:inherit;color:var(--ink);padding:16px 22px;display:flex;flex-direction:column;gap:4px;cursor:pointer;flex:1}
+.gclue .q{font-size:24px;font-weight:900}
+.gclue .a{font-size:23px;font-weight:700;color:var(--teal)}
+.gclue .tap{font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#a59b8a;display:none}
+.gclue.hid .a{display:none}
+.gclue.hid .tap{display:block}
+/* task card */
+.taskcard{position:absolute;inset:0;display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.taskcard .tl,.taskcard .tr{padding:26px 30px;display:flex;flex-direction:column;gap:14px}
+.taskcard h2{font-family:var(--display);font-size:46px;line-height:1.05;margin:0}
+.taskcard h3{font-family:var(--display);font-size:32px;margin:0}
+.taskcard .what{font-size:24px;font-weight:700;line-height:1.4;margin:0}
+.taskcard .when{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.taskcard .when div{background:var(--paper-2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:18px;font-weight:700}
+.taskcard .when b{color:var(--rust);font-size:16px}
+.taskcard .len .lab{font-size:15px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:6px}
+.taskcard .lrow{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700;padding:6px 0}
+.taskcard .lrow b{width:110px;flex:none}
+.taskcard .lrow .route-mark{flex:none;width:22px;height:22px;border-width:0}
+.taskcard .ck{font-size:22px;opacity:1;font-weight:800;background:var(--paper-2)}
+.taskcard .note{margin-top:auto;font-size:17px;font-weight:700;color:var(--ink-soft)}
+body.portrait .genre,body.portrait .taskcard{position:static;grid-template-columns:1fr}
+.first{gap:16px}
+.first .prompt{padding:20px 28px;font-size:32px}
+.fc{padding:18px 26px;gap:10px}
+.fc .do{font-size:27px}
+.fc .starter{font-size:25px;padding:10px 16px}
+.fc .ch{font-size:28px}
+.fc .ddraw{font-size:22px}
+.tg-left{overflow:auto}
+.yt.v3 .wagoll .lab{gap:14px}
+.yt.v3 .wagoll .lab .tg{flex:none}
+.genre .grow{font-size:29px}
+.genre .gl{gap:22px}
+.genre h2{font-size:54px}
+.gclue .q{font-size:27px}.gclue .a{font-size:26px}
 </style>
 
 <div id="viewport">
@@ -886,9 +983,9 @@ const LESSONS = {
     {type:"words", label:"Word parts", notes:"<b>2 min. Vocabulary.</b> Tap two or three big words to break them up. The rest are in Book 1, page 2 for students to use later."},
     {type:"move", key:"m1", label:"Writer's move", notes:"<b>4 min. Writer's move: make a place sound perfect.</b> Read the weak sentence first and ask: <b>why is it weak?</b> (It could be anywhere. There is nothing to see.) Then the strong one. Tap each move to light it up. Ask: which words make you want to go there?"},
     {type:"built", key:"pod", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Press Next to add each sentence. Before each press, ask: <b>what should come next?</b> Think aloud: \"Pod, not room. Capsule tells you exactly what it looks like.\" The last move plants a hint: our unit is about surprising the reader."},
-    {type:"together", key:"t1", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Shared writing: the class describes the greenhouse. Type their sentences into the box; push for one precise noun and two senses. It saves on this computer and comes back in Lesson 2. Students write the class paragraph in their English book."},
-    {type:"yourturn", key:"y1", label:"Your turn", notes:"<b>14 min. Your turn.</b> Students go back to their first lines, fix one sentence with today's move, then keep writing. Orbit works in the Draft Writing book; the Dome group works in Book 1, page 4. <b>Guided time today:</b> sit with the Dome group for the first 6 minutes, then roam. Press the WAGOLL to show the model again."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Thumbs on each \"I can\". Quick check: hands up before you reveal. Then Log this lesson: DUST has something to say."}
+    {type:"together", key:"t1", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Shared writing: the class describes the greenhouse. Type their sentences into the box; push for one precise noun and two senses. It saves on this computer and comes back in Lesson 2."},
+    {type:"yourturn", key:"y1", label:"Your turn", notes:"<b>16 min. Your turn.</b> Students go back to their first lines, fix one sentence with today's move, then keep writing. Surface and Orbit work in the Draft Writing book; Dome works in Book 1, page 4. <b>Guided time today:</b> sit with the Dome group for the first 6 minutes, then roam. Press the WAGOLL to show the model again."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Thumbs on each \"I can\". Quick check: hands up before you reveal. Then Log this lesson: DUST has something to say. <b>Next steps:</b> If the check shows a student chose A, B or D, they need the precise noun again: add a noun-and-picture bank to their First lines next lesson. Anyone who wrote the hint on their own could try Orbit in Lesson 2."}
    ],
    move:{title:"Make a place sound perfect", idea:"Brochure writers choose every word to make you want to go there.",
      weak:"There is a room with a window.",
@@ -923,12 +1020,13 @@ const LESSONS = {
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today is launch day."},
     {type:"countdown", label:"Launch", notes:"<b>2 min. Story moment.</b> Press Launch and let the class count down with you. (Sound on for the rumble.)"},
     {type:"read", label:"Episode 1", notes:"<b>7 min.</b> Read Episode 1 aloud yourself (or use the button). Next reveals the next part. At each pause, ask the question: they are about <b>what we expected and what happened instead</b>, which is today's writer's move. Keep pauses short."},
+    {type:"genre", label:"Genre", notes:"<b>2 min. Name the genre.</b> Read what science fiction is. Then ask each question and take answers before you tap: how do we know Episode 1 is science fiction? Finish on purpose and audience: we write to entertain readers our age and make them ask \"what if?\""},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students look at their perfect place from Lesson 1 and write 2 sentences about what it is <b>really</b> like (Dome: one sentence in Book 1, page 5). No teaching yet. They come back to these in Your turn."},
     {type:"subvert", label:"Writer's move", notes:"<b>5 min. Writer's move: set it up, then knock it down.</b> Read each set-up, ask what students expect, then tap to reveal the twist. Read the weak and strong sentences at the bottom: <b>why is the weak one weak?</b> (It tells us it was bad but never sets up a promise.) Students write the definition of <b>subvert</b> in their English book."},
-    {type:"built", key:"podReal", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Yesterday's sleeping pod, rewritten as the reality. Press Next for each move and ask what should come next. Point out the pattern: promise, twist, detail, detail, reaction."},
-    {type:"together", key:"t2", label:"Together", notes:"<b>8 min. Together.</b> Bring back the class greenhouse from Lesson 1. Rewrite it as the reality, using the frame. Tap the reality cards if the class needs ideas. Students write the class paragraph in their English book."},
-    {type:"yourturn", key:"y2", label:"Your turn", notes:"<b>15 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students go back to their first lines and add the twist, two details and a reaction. Orbit works in the Draft Writing book. Dome group works in Book 1, page 5. <b>Guided time today:</b> pull a small group of Orbit students who found Together tricky and write the first two sentences with them."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. Logging Lesson 2 sets off the water alarm on the base screen and starts the sol clock: 9 sols of water left by next lesson."}
+    {type:"built", key:"podReal", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Yesterday's sleeping pod, rewritten as the reality. Press Next for each move and ask what should come next. Point out the pattern: promise, twist, detail, detail, reaction. <b>Think aloud:</b> \"The reader has to believe the promise first, so I quote the brochure. Then Instead: that's where I knock it down.\""},
+    {type:"together", key:"t2", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Bring back the class greenhouse from Lesson 1. Rewrite it as the reality, using the frame. Tap the reality cards if the class needs ideas."},
+    {type:"yourturn", key:"y2", label:"Your turn", notes:"<b>15 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students go back to their first lines and add the twist, two details and a reaction. Surface and Orbit work in the Draft Writing book. Dome works in Book 1, page 5. <b>Guided time today:</b> pull a small group of Surface students and write the promise and the twist with them, then let them carry on."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. Logging Lesson 2 sets off the water alarm on the base screen and starts the sol clock: 9 sols of water left by next lesson. <b>Next steps:</b> If the check shows a student can't say what subvert means, give them the Dome frame (The brochure said ___, but ___) for Lesson 3's First lines. If most of a group got it wrong, re-read one Episode 1 twist with them in Lesson 3's guided time."}
    ],
    subvert:{weak:"The pod was not very good.", strong:"The brochure promised a window facing Olympus Mons. <b>Instead</b>, there was only a grey wall.", egs:[
      {src:"Dr Okafor's briefing", exp:"“Every system has been tested a thousand times. Nothing will go wrong.”", tw:"“Probably.”"},
@@ -963,10 +1061,10 @@ const LESSONS = {
     {type:"files", label:"Crew files", notes:"<b>5 min. Story moment.</b> DUST's crew files only <b>tell</b>. Open each file and ask: how did the author <b>show</b> this in Episode 1? Then tap to reveal. On Tama's file, push further: the joke shows funny, but what else does he show? (His shaking hands give away that he is scared. A hidden side, which is today's goal.) Save the empty fifth file for last: \"That's you today.\""},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students invent a crew member (made-up name) and write 2 sentences about them arriving at Waratah Base (Dome: one sentence in Book 1, page 6). Most will <b>tell</b> (\"She was brave\"). That's fine: they fix it in Your turn."},
     {type:"move", key:"m3", label:"Writer's move", notes:"<b>5 min. Writer's move: show, don't tell.</b> Read the weak sentence first: <b>why is it weak?</b> (It tells us. We can't picture it.) Then the strong one. Tap each card for an example of showing \"nervous\". Ask: what does Tama's sentence show that \"scared\" doesn't? (The joke shows he is funny. The seatbelt, the too-loud voice and the shaking hands show he is scared. Tap each move to light up where it is in the sentence.)"},
-    {type:"built", key:"remy", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy is your own invented crew member. Show the profile card first, then build each sentence. Before each press, ask: how could I show that without saying it?"},
-    {type:"together", key:"t3", label:"Together", notes:"<b>8 min. Together.</b> Invent a class crew member: fill in the five boxes, then write two show sentences together. Remind students to use a made-up name, not anyone in the class. Students copy them into their English book."},
-    {type:"yourturn", key:"y3", label:"Your turn", notes:"<b>16 min. Your turn.</b> Everyone fills in the profile card in Book 1, page 6. Then students go back to their first lines: find a telling word and change it into showing, then keep writing in the Draft Writing book. <b>Guided time today:</b> extend a small Orbit group: give their character a hidden side that breaks their type (the brave one who hates the dark)."},
-    {type:"check", label:"Check", notes:"<b>3 min.</b> Quick check, then log the lesson."}
+    {type:"built", key:"remy", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy is your own invented crew member. Show the profile card first, then build each sentence. Before each press, ask: how could I show that without saying it? <b>Think aloud:</b> \"Afraid of the dark. If I write 'Remy was scared', you can't see it. What would his body do? Press his back to the wall. Count his breaths.\""},
+    {type:"together", key:"t3", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Invent a class crew member: fill in the five boxes, then write two show sentences together. Remind students to use a made-up name, not anyone in the class."},
+    {type:"yourturn", key:"y3", label:"Your turn", notes:"<b>18 min. Your turn.</b> Everyone fills in the profile card in Book 1, page 6. Then students go back to their first lines: find a telling word and change it into showing, then keep writing in the Draft Writing book. <b>Guided time today:</b> extend a small Orbit group: give their character a hidden side that breaks their type (the brave one who hates the dark)."},
+    {type:"check", label:"Check", notes:"<b>3 min.</b> Quick check, then log the lesson. <b>Next steps:</b> If the check shows a student still tells (\"was nervous\"), sit with them in Lesson 4's First lines and turn one telling word into an action together. Students who showed a hidden side without help are ready for Orbit work."}
    ],
    files:[
      {n:"Priya", c:"#E8A36C", tell:"ROLE: COMMANDER.\nTRAIT: ORGANISED.", show:"She \"gripped her checklist so tightly that the paper crumpled\" and counted down \"loud enough for the whole capsule to hear\"."},
@@ -1128,9 +1226,9 @@ const LESSONS_456 = {
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write 2 sentences about their own crew member (from Lesson 3) getting to the recycler room before breakfast (Dome: one sentence in Book 1, page 7). Expect went, got and did. That's the point: they fix them in Your turn."},
     {type:"move", key:"m4", label:"Writer's move", notes:"<b>5 min. Writer's move: choose precise verbs.</b> Read the weak sentence: <b>what can't we see?</b> (How he moved. What he did.) Read the strong one. Tap each card to light up the verb that replaced went, did and got. Act two of them out: crept, yanked."},
     {type:"built", key:"leoFix", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> This is Leo's Sol 2 log rewritten as a story paragraph. Before each press, ask: <b>which lazy verb are we swapping now?</b> Think aloud: \"Went is lazy. Did he run? No, the crew is asleep. Crept.\""},
-    {type:"together", key:"t4", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Rewrite Leo's 15:30 entry as 3 or 4 story sentences. Every word from the banks lights up when the class uses it. Push for one verb that shows a feeling. Students copy the class paragraph into their English book."},
-    {type:"yourturn", key:"y4", label:"Your turn", notes:"<b>16 min. Your turn.</b> Students go back to their first lines, circle every went, got and did, swap them, then keep writing the job. Orbit works in the Draft Writing book; Dome works in Book 1, page 7. <b>Guided time today: the Dome group.</b> Act out three verbs together (creep, grab, push), then write one sentence each."},
-    {type:"check", label:"Check", notes:"<b>3 min.</b> Thumbs on each \"I can\". Quick check, hands up first. Then log the lesson."}
+    {type:"together", key:"t4", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Rewrite Leo's 15:30 entry as 3 or 4 story sentences. Every word from the banks lights up when the class uses it. Push for one verb that shows a feeling."},
+    {type:"yourturn", key:"y4", label:"Your turn", notes:"<b>18 min. Your turn.</b> Students go back to their first lines, circle every went, got and did, swap them, then keep writing the job. Surface and Orbit work in the Draft Writing book; Dome works in Book 1, page 7. <b>Guided time today: the Dome group.</b> Act out three verbs together (creep, grab, push), then write one sentence each."},
+    {type:"check", label:"Check", notes:"<b>3 min.</b> Thumbs on each \"I can\". Quick check, hands up first. Then log the lesson. <b>Next steps:</b> If the check shows a student chose went, did or got, give them the verb bank on their desk in Lesson 5 and Lesson 6. If a whole route struggled, act out three verbs with that group before Lesson 6's First lines."}
    ],
    move:{title:"Choose precise verbs", idea:"Lazy verbs like went, got and did tell us almost nothing. A precise verb lets the reader see exactly what happened.",
      weak:"Leo went to the recycler and did some things to it.",
@@ -1160,7 +1258,7 @@ const LESSONS_456 = {
      ideas:["decided", "because", "recommend", "therefore", "request", "report", "confirm", "regards"],
      heading:"Lesson 5: The vote",
      subs:[["Brainstorm","8 words you would use in a formal message"]]},
-   cans:["I can pick crater or rover and say why.","I can write a polite message with reasons and times.","I can show how my words change for different audiences."],
+   cans:["I can pick crater or rover and say why.","I can write a polite message with a reason and a time.","I can show how my words change for different audiences."],
    books:["Reference Book","Draft Writing book","English book"],
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Talk about which words you would never send to Mission Control (lol, gonna). These feed today's message."},
@@ -1169,11 +1267,11 @@ const LESSONS_456 = {
     {type:"chat", label:"Crew chat", notes:"<b>3 min.</b> Four students read the crew chat aloud in parts. Then tap the table rows: <b>how does each speaker sound, and why?</b> Point at Priya's row: that's what we write today."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Before any talk, students write which they'd choose and why (Dome: one sentence plus a quick drawing of what the crew will find, in Book 1, page 8). Tap the timer: 3 minutes. Most will write it casually. That's fine: they turn it into a formal message in Your turn."},
     {type:"move", key:"m5", label:"Writer's move", notes:"<b>4 min. Writer's move: write for your audience.</b> Read the weak line (the crew chat way), then the strong one. <b>Why would Mission Control prefer the strong one?</b> Tap each card to light up the decision, the reasons and the times. The example is about jam on purpose, so it doesn't sway the vote."},
-    {type:"built", key:"nursery", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> A message about a different decision. Before each press, ask: <b>what does Mission Control need to know next?</b>"},
-    {type:"vote", label:"The vote", notes:"<b>7 min. The vote.</b> 3 minutes: partners talk it over using a stem from the board. Then a show of hands for each option; tap + to count. Press Lock in the vote. Read the result in role, as Commander Priya. Once it's locked, the board takes the class down that path. Only download or print the winning Book 2."},
-    {type:"together", key:"t5", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Write the class's real message to Mission Control for the winning choice: decision, two reasons, times. Bank words light up when used. Students copy it into their English book."},
-    {type:"yourturn", key:"y5", label:"Your turn", notes:"<b>9 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Orbit rewrites their first lines as a formal message, then writes the same idea as a casual line to the crew and notes what changed. Dome works in Book 1, page 8. <b>Guided time today: the Surface group.</b> Co-write the first two sentences of their own message with them using the frame, then let them carry on with the Orbit task."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. DUST announces the result."}
+    {type:"built", key:"nursery", label:"Watch it built", notes:"<b>3 min. Watch it built.</b> A message about a different decision. Before each press, ask: <b>what does Mission Control need to know next?</b> <b>Think aloud:</b> \"Who is reading this? Dr Okafor. So no lol. She needs the decision first, then why, then when.\""},
+    {type:"vote", label:"The vote", notes:"<b>9 min. The vote.</b> 5 minutes: partners, then fours, talk it over using a stem from the board. Then a show of hands for each option; tap + to count. Press Lock in the vote. Read the result in role, as Commander Priya. Once it's locked, the board takes the class down that path. Only download or print the winning Book 2."},
+    {type:"together", key:"t5", label:"Together", notes:"<b>5 min. Together (the whole class: the We do).</b> Write a short class message for the winning choice: the decision, one reason and a time. Keep it quick: the vote and the talk are today's main event. Bank words light up when used."},
+    {type:"yourturn", key:"y5", label:"Your turn", notes:"<b>7 min. Your turn.</b> <b>Tap the 5-minute timer (top right) once everyone has started.</b> Everyone writes a short message: the decision, one reason with because, and a time. Then, back to the story: 2 sentences about their crew member packing for the trip, which feeds Lesson 6. Orbit adds a second reason and a casual line to the crew. Dome works in Book 1, page 8. <b>Guided time today: the Surface group.</b> Co-write the decision and the reason with them using the frame, then let them carry on with their own story lines."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. DUST announces the result. <b>Next steps:</b> If the check shows a student chose a casual line, they need the formal frame again. Pair them with a Surface or Orbit partner to read their message aloud before Lesson 6."}
    ],
    move:{title:"Write for your audience", idea:"The crew chat is casual. Mission Control needs a formal message: what you decided, why, and when.",
      weak:"jam. now. trust us lol",
@@ -1183,15 +1281,15 @@ const LESSONS_456 = {
            {k:"plan",h:"The times",how:"When will you go? When will you report back?",ex:"We will leave at ___ and report back by ___."}],
      waysLabel:"Three parts of a message to Mission Control"},
    together:{title:"Our message to Mission Control", voteLine:true,
-     task:"Write the class's message for the winning choice: the decision, two reasons and the times.",
+     task:"Write a short class message for the winning choice: the decision, one reason and a time.",
      example:"Dr Okafor, the crew has voted to investigate ___.",
      banks:[{h:"Reasons",w:["water","ice","parts","pump","filter","closer","safer","daylight"]},{h:"Formal words",w:["Dr Okafor","voted","because","also","leave","report back"]}],
      frame:"Dr Okafor, the crew has voted to investigate ___. We chose it because ___. We will leave the base at ___ and report back by ___.", ph:"Type the class's message here..."},
    yourturn:{
-     orbit:{task:"Write your own message to Mission Control. Then write the same idea as a quick line to the crew.",
+     orbit:{task:"Write a short message to Mission Control. Then get back to your story.",
        steps:["Start with who it is for and the decision.","Give two reasons, with because and also.","Add the times.","Now write it as a casual line to the crew. What changed?"],
-       starter:"Dr Okafor, the crew has voted to ___.", wagoll:"nursery", timer:8, where:"Draft Writing book"},
-     dome:{task:"Circle crater or rover. Write why. Use a word from the bank.", bank:["water","parts","safe","close","fast"], frame:"We pick the ___ because ___.", draw:false, where:"Book 1, page 8"},
+       starter:"Dr Okafor, the crew has voted to ___.", wagoll:"nursery", timer:5, where:"Draft Writing book"},
+     dome:{task:"Circle crater or rover. Write why. Draw what your crew member packs.", bank:["water","parts","safe","close","fast"], frame:"We pick the ___ because ___.", draw:true, where:"Book 1, page 8"},
      revisit:{orbit:"Read your first lines. Turn them into a formal message with two reasons and times.", dome:"Read your sentence. Add because and a reason."}},
    first:{prompt:"Crater or rover? Before we talk, what would you choose, and why?",
      orbit:"Write 2 sentences.", ostarter:"I would choose the ___ because ___.",
@@ -1209,12 +1307,13 @@ const LESSONS_456 = {
     {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. These become the detail between the commas in today's appositives: Leo, the engineer, ..."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Hand out Book 2 (the winning path only). Today we find out what the crew found."},
     {type:"read", label:"Episode 2", notes:"<b>9 min. Story moment.</b> Read the episode aloud. Each part ends at a stage: <b>expectation, build-up, twist, resolution</b>. Watch the tension meter climb, then drop. Ask the question before you press Next."},
+    {type:"genre", label:"Genre", notes:"<b>2 min. Name the genre again.</b> Is Episode 2 science fiction too? Take answers before you tap each card. The third card names the four stages: expectation, build-up, twist, resolution. That is the shape of our own stories. Ask the last question and keep the answers for Lesson 12."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students start their own crew member's solo task (Dome: one sentence in Book 2, page 9). They come back and add appositives in Your turn."},
     {type:"move", key:"m6", label:"Writer's move", notes:"<b>5 min. Writer's move: add a detail with an appositive.</b> Read the weak sentence, then the strong one from today's episode. Tap each card: the noun, the detail, then the commas that fence it in. Students write the definition in their English book: <b>an appositive is extra detail about a noun, fenced in by commas.</b>"},
-    {type:"built", key:"remySolo", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy from Lesson 3 starts his solo task. Before each press, ask: <b>what does the reader need to know next?</b> Point at both appositives."},
-    {type:"together", key:"t6", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Send the class crew member from Lesson 3 on a solo task. Write 3 sentences with two appositives. Bank phrases light up when used. Students copy it into their English book."},
-    {type:"yourturn", key:"y6", label:"Your turn", notes:"<b>13 min. Your turn.</b> Students add appositives to their first lines, then keep writing until the moment something changes. Orbit works in the Draft Writing book; Dome works in Book 2, page 9. <b>Guided time today: the Orbit group.</b> Challenge them to hide a clue for their twist inside an appositive, and check the commas."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"built", key:"remySolo", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy from Lesson 3 starts his solo task. Before each press, ask: <b>what does the reader need to know next?</b> Point at both appositives. <b>Think aloud:</b> \"I want you to know Remy's job without a whole new sentence. Name, comma, the detail, comma, then carry on.\""},
+    {type:"together", key:"t6", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Send the class crew member from Lesson 3 on a solo task. Write 3 sentences with two appositives. Bank phrases light up when used."},
+    {type:"yourturn", key:"y6", label:"Your turn", notes:"<b>13 min. Your turn.</b> Students add appositives to their first lines, then keep writing until the moment something changes. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 9. <b>Guided time today: the Orbit group.</b> Challenge them to hide a clue for their twist inside an appositive, and check the commas."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Next steps:</b> If the check shows a student missed the appositive, check their commas in Lesson 7's guided time. Appositives come back in the Lesson 8 opening, so note who needs the frame then."}
    ],
    moveBy:{
      crater:{weak:"Zara would climb down first.", strong:'<span data-k="n">Zara</span><span data-k="c">,</span> <span data-k="d">the lightest of the four</span><span data-k="c">,</span> would climb down first.'},
@@ -1283,13 +1382,14 @@ const LESSONS_789 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Sort them quickly: which would the reader EXPECT, and which would be a twist? Today's plans need both."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we plan a story with a twist, before we write it."},
+    {type:"taskcard", label:"The task", notes:"<b>2 min. The task.</b> Show the whole task before anyone plans: what the story is, when each part happens, and how long it is for each route. Read the four checklist points aloud. Students will see them on every Your turn screen until Lesson 11, and on Book 2, page 10."},
     {type:"cards", label:"Tama's story", notes:"<b>4 min. Story moment.</b> Read the scene, then Tama's story in your best dramatic voice. Tap each crew member to hear their reaction. Ask: <b>what did we expect? What did we get?</b> Nothing surprised us, so there was no twist."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students think about their crew member's solo task from Lesson 6 and write their twist idea: what the reader will think, and what is really going on (Dome: one sentence in Book 2, page 7, then a drawing in box 2). Expect obvious ideas. They test them in Your turn."},
     {type:"move", key:"m7", label:"Writer's move", notes:"<b>5 min. Writer's move: plan a twist in four parts.</b> Read the weak plan: <b>where is the surprise?</b> Read the strong one. Tap each card to light up that part. Then turn to Book 2, page 6: find the four parts in Episode 2 and the linking phrase that starts each one."},
-    {type:"built", key:"remyPlan", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's plan, one part at a time. Before each press, ask: <b>what should the reader think now?</b> Point out the red herring: it is the Orbit challenge."},
-    {type:"together", key:"t7", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Plan the twist for our class crew member's solo task from Lesson 6. Fill in the four boxes, then write the twist in one sentence: the reader thinks..., but really.... Students copy the plan into their English book."},
-    {type:"yourturn", key:"y7", label:"Your turn", notes:"<b>15 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students test their first lines: is it really a surprise? Then they plan. Orbit plans five parts in the Draft Writing book. Surface uses the four boxes in Book 2, page 7. Dome draws three pictures in Book 2, page 7. <b>Guided time today: the Surface group.</b> Plan the first two boxes with them, then check each box starts with a linking phrase."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"built", key:"remyPlan", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's plan, one part at a time. Before each press, ask: <b>what should the reader think now?</b> Point out the red herring: it is the Orbit challenge. <b>Think aloud:</b> \"If the reader guesses the ending, it isn't a twist. What will they think it is? A monster. What is it really? Something ordinary: Sprout.\""},
+    {type:"together", key:"t7", label:"Together", notes:"<b>5 min. Together (the whole class: the We do).</b> Plan the twist for our class crew member's solo task from Lesson 6. Fill in the four boxes, then write the twist in one sentence: the reader thinks..., but really...."},
+    {type:"yourturn", key:"y7", label:"Your turn", notes:"<b>16 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students test their first lines: is it really a surprise? Then they plan. Orbit plans five parts in the Draft Writing book. Surface uses the four boxes in Book 2, page 7. Dome draws three pictures in Book 2, page 7. <b>Guided time today: the Surface group.</b> Plan the first two boxes with them, then check each box starts with a linking phrase. Orbit plans five parts on their own."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Next steps:</b> If the check shows a student's plan has no twist, test it with them before Lesson 8: what will the reader think, and what is really going on? Their plan drives Lessons 8 to 10, so fix it now."}
    ],
    cards:{eyebrow:"Story moment · Crew storytime", title:"The Noise, by Tama",
      lead:["Sol 7. The power was low, so the crew sat around the one working lamp. Tama cleared his throat. \"I've written a story,\" he said. \"It's terrifying.\""],
@@ -1320,7 +1420,7 @@ const LESSONS_789 = {
      revisit:{orbit:"Read your twist idea. Would it really surprise a reader? Make it trickier, then plan.", dome:"Read your sentence. Draw it in box 2, then draw the start and the end."}},
    first:{prompt:"Think about your crew member's solo task from Lesson 6. What will the reader expect to happen? What is really going on?",
      orbit:"Write 2 sentences.", ostarter:"The reader will think ___. But really ___.",
-     dome:"Write 1 sentence.", dstarter:"It was not a ___. It was a ___!", ddraw:"Then draw it in box 2.", dwhere:"Book 2, page 7"},
+     dome:"Write 1 sentence.", dstarter:"It was not a ___, it was a ___!", ddraw:"Then draw it in box 2.", dwhere:"Book 2, page 7"},
    quiz:{q:"Which plan has a twist?", opts:["Leo hears a noise. It is a monster. He runs away.","Leo hears scratching and expects a monster, but it is Sprout stuck in a pipe.","Leo fixes the pump, then goes to bed.","Leo hears a noise, so he goes back to sleep."], a:1}
  },
  8:{title:"The opening", tag:"Lesson 8", pic:"l8-storm", picAlt:"Waratah Base at night in a dust storm, one window glowing", cap:"A dust storm on Sol 8.",
@@ -1336,10 +1436,10 @@ const LESSONS_789 = {
     {type:"cards", label:"Three openings", notes:"<b>4 min. Story moment.</b> Read the three openings aloud. Before you reveal anything, take a vote: <b>which one makes you want to read on?</b> Then tap each to hear what DUST thought. Ask: what does Priya's opening tell us that Tama's doesn't?"},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the first two sentences of their story from their plan (Dome: one sentence in Book 2, page 8, then draw where their crew member is). Don't help yet: they improve it in Your turn."},
     {type:"move", key:"m8", label:"Writer's move", notes:"<b>5 min. Writer's move: hook the reader.</b> Read the weak opening: <b>when? where? who?</b> We can't tell. Read the strong one. Tap each card to light up the time, the place and the character. Remind them: the character's appositive is the Lesson 6 move."},
-    {type:"built", key:"remyOpen", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's opening paragraph, from his plan. Before each press, ask: <b>what does the reader need next?</b> The last sentence sets up what the reader expects: that is the first part of the plan."},
-    {type:"together", key:"t8", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Write the opening paragraph of our class story from the class plan (shown on the right). Push for a time, a place with one sense, and an appositive. Students copy it into their English book."},
-    {type:"yourturn", key:"y8", label:"Your turn", notes:"<b>15 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students go back to their first lines, add a time, a place and an appositive, then finish the opening paragraph. Orbit works in the Draft Writing book; Dome works in Book 2, page 8. <b>Guided time today: the Dome group.</b> Say the frame together, then each student says theirs aloud before writing it."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"built", key:"remyOpen", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's opening paragraph, from his plan. Before each press, ask: <b>what does the reader need next?</b> The last sentence sets up what the reader expects: that is the first part of the plan. <b>Think aloud:</b> \"The reader needs when, where and who. At midnight, with a comma, gives me the when. Now where, with one sense.\""},
+    {type:"together", key:"t8", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Write the opening paragraph of our class story from the class plan (shown on the right). Push for a time, a place with one sense, and an appositive."},
+    {type:"yourturn", key:"y8", label:"Your turn", notes:"<b>17 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students go back to their first lines, add a time, a place and an appositive, then finish the opening paragraph. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 8. <b>Guided time today: the Dome group.</b> Say the frame together, then each student says theirs aloud before writing it."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Next steps:</b> If the check shows a student's opening has no time or place, mark the checklist point on their draft and make it their First lines job in Lesson 9."}
    ],
    cards:{eyebrow:"Story moment · Storm night", title:"Three ways to start",
      lead:["Last night a dust storm shook the dome until morning. DUST asked each crew member to write the first lines of a story about it.","Read all three. Which one makes you want to read on?"],
@@ -1363,11 +1463,11 @@ const LESSONS_789 = {
      orbit:{task:"Write your opening paragraph from your plan.",
        steps:["Start with a time, a place and an appositive.","End with something the reader will expect.","Write a second opening that starts with talking.","Star the better one and say why."],
        starter:"At ___, the ___ ___.", wagoll:"remyOpen", timer:8, where:"Draft Writing book"},
-     dome:{task:"Write when and where. Draw your crew member there.", bank:["morning","night","dome","greenhouse","solar panels","rover"], frame:"It is ___. ___ is in the ___.", draw:true, where:"Book 2, page 8"},
+     dome:{task:"Write 2 sentences: when, where and who. Draw your crew member there.", bank:["morning","night","dome","greenhouse","solar panels","rover"], frame:"It is ___. ___ is in the ___.", draw:true, where:"Book 2, page 8"},
      revisit:{orbit:"Read your first lines. Add a time, a place and an appositive, then finish the paragraph.", dome:"Read your sentence. Did you say when and where?"}},
    first:{prompt:"Look at your plan from Lesson 7. Write the first lines of your story. Just start.",
      orbit:"Write 2 sentences.", ostarter:"At ___, ___.",
-     dome:"Write 1 sentence.", dstarter:"It is ___. ___ is in the ___.", ddraw:"Then draw where your crew member is.", dwhere:"Book 2, page 8"},
+     dome:"Write 1 sentence.", dstarter:"At ___, ___ is in the ___.", ddraw:"Then draw where your crew member is.", dwhere:"Book 2, page 8"},
    quiz:{q:"Which opening tells us when, where and who?", opts:["One day there was a noise.","At midnight, Remy Vale, the greenhouse keeper, crept into the dark greenhouse.","The greenhouse was very big.","Remy liked plants a lot."], a:1}
  },
  9:{title:"The surprise", tag:"Lesson 9", pic:"l9-greenhouse", picAlt:"The dark greenhouse at night, a small red light blinking low between the vines", cap:"Something is in the greenhouse.",
@@ -1383,10 +1483,10 @@ const LESSONS_789 = {
     {type:"cards", label:"Night sounds", notes:"<b>4 min. Story moment.</b> Lights down if you can. Play each sound and ask: <b>what could it be?</b> Take three guesses before you tap to reveal. Then ask: before you knew, how did the sound make you feel? Sounds you can't see build tension."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the moment their crew member hears or sees something strange, without saying what it really is (Dome: one sentence in Book 2, page 9). They slow it down in Your turn."},
     {type:"move", key:"m9", label:"Writer's move", notes:"<b>5 min. Writer's move: make readers nervous.</b> Read the weak sentence: <b>does it make your heart beat faster?</b> Read the strong one slowly, pausing at each full stop. Tap each card: small clues, sound words, short sentences. These are in the Writer's toolkit, Book 2, page 2."},
-    {type:"built", key:"remyTwist", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's build-up and twist. Before each press, ask: <b>what do you think it is now?</b> The red eye is the red herring: it points the reader the wrong way."},
-    {type:"together", key:"t9", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Write the build-up and twist of our class story, following on from our opening (shown on the right). Bank words light up when used. Students copy it into their English book."},
-    {type:"yourturn", key:"y9", label:"Your turn", notes:"<b>15 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students slow down their first lines with a clue, a sound and a short sentence, then write the twist. Orbit works in the Draft Writing book; Dome works in Book 2, page 9. <b>Guided time today: the Orbit group.</b> Read their red herrings together: does each one really point the wrong way?"},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"built", key:"remyTwist", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's build-up and twist. Before each press, ask: <b>what do you think it is now?</b> The red eye is the red herring: it points the reader the wrong way. <b>Think aloud:</b> \"I don't want to say what it is yet. One small clue, a leaf. Then a sound. Short sentences make the reader hold their breath.\""},
+    {type:"together", key:"t9", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Write the build-up and twist of our class story, following on from our opening (shown on the right). Bank words light up when used."},
+    {type:"yourturn", key:"y9", label:"Your turn", notes:"<b>17 min. Your turn.</b> <b>Tap the 8-minute timer (top right) once everyone has started writing.</b> Students slow down their first lines with a clue, a sound and a short sentence, then write the twist. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 9. <b>Guided time today: the Orbit group.</b> Read their red herrings together: does each one really point the wrong way?"},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Next steps:</b> If the check shows a student gives the twist away too early, mark checklist point 2 on their draft. They slow it down in Lesson 10's First lines before writing the ending."}
    ],
    cards:{eyebrow:"Story moment · Night recorder", title:"Sol 9, 3:00 am",
      lead:["Zara couldn't sleep. She switched on DUST's night recorder and lay very still in the dark.","Three sounds. Play each one. What do you think it is?"],
@@ -1410,7 +1510,7 @@ const LESSONS_789 = {
      orbit:{task:"Write your build-up and twist paragraphs.",
        steps:["Start the build-up with a linking phrase.","Add a small clue, a sound word and two short sentences.","Add your red herring from your plan.","Reveal the twist."],
        starter:"Then, ___.", wagoll:"remyTwist", timer:8, where:"Draft Writing book"},
-     dome:{task:"Write what the surprise really is. Draw it.", bank:["light","noise","alien","robot","ice","friend"], frame:"I saw a ___. It was not a ___. It was a ___!", draw:true, where:"Book 2, page 9"},
+     dome:{task:"Write 2 sentences: what you saw and what it really was. Draw it.", bank:["light","noise","alien","robot","ice","friend"], frame:"I saw a ___. It was not a ___. It was a ___!", draw:true, where:"Book 2, page 9"},
      revisit:{orbit:"Read your first lines. Slow them down with a clue, a sound and a short sentence, then keep going.", dome:"Read your sentence. Now write what it really was."}},
    first:{prompt:"Your crew member hears or sees something strange. What is it? Don't tell the reader what it really is yet!",
      orbit:"Write 2 sentences.", ostarter:"Then ___ heard ___.",
@@ -1467,22 +1567,22 @@ const TEXT7 = {
 
 const LESSONS_1012 = {
  10:{title:"The ending", tag:"Lesson 10", pic:"l10-flower", picAlt:"The greenhouse at sunrise, the first strawberry flower and a small strawberry beside Sprout the watering robot", cap:"Sunrise on Sol 10.",
-   warm:{that:"for how a character feels at the end",
-     ideas:["relieved", "proud", "calm", "brave", "grateful", "peaceful", "confident", "joyful"],
+   warm:{that:"for actions that show how a character feels at the end",
+     ideas:["grinned", "sighed", "laughed", "hugged", "stretched", "cheered", "skipped", "beamed"],
      heading:"Lesson 10: The ending",
-     subs:[["Brainstorm","8 words for how a character feels at the end"]]},
-   cans:["I can write how my story ends.","I can improve my story using the writing check.","I can make my ending link back to my opening."],
+     subs:[["Brainstorm","8 actions that show how a character feels at the end"]]},
+   cans:["I can write how my story ends.","I can improve my story using the story checklist.","I can make my ending link back to my opening."],
    books:["Reference Book","Draft Writing book","English book"],
    steps:[
-    {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Ask how the character felt at the START of their story. The ending shows how they have changed."},
-    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we finish our stories, then check them with the writing check."},
+    {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Ask: what would a relieved or proud character DO? Show the feeling, don't name it (Lesson 3). The ending shows how they have changed."},
+    {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we finish our stories, then check them with the story checklist."},
     {type:"cards", label:"Three endings", notes:"<b>4 min. Story moment.</b> Read the three endings to Remy's story. Take a vote before you reveal anything: <b>which ending is best?</b> Then tap each to hear what DUST thought. Ask: what does Priya's ending remember from the start of the story?"},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the last lines of their story: how is the problem fixed, and how does their crew member feel now? (Dome: one sentence in Book 2, page 10.) They improve it in Your turn."},
     {type:"move", key:"m10", label:"Writer's move", notes:"<b>5 min. Writer's move: end with a link back.</b> Read the weak ending: <b>is the problem fixed? Has Remy changed?</b> Read the strong one. Tap each card to light up that part. Then read the model ending in Book 2, page 10: what does it link back to?"},
-    {type:"built", key:"remyEnd", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's ending, one move at a time. Before each press, ask: <b>what does the reader still need to know?</b> The last line links back to the opening: Remy hated the dark."},
-    {type:"together", key:"t10", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Write the ending of our class story, following on from our twist (shown on the right). Fix the problem, show how our character changed, and link back to the opening. Then run the writing check on it together. Students copy it into their English book."},
-    {type:"yourturn", key:"y10", label:"Your turn", notes:"<b>15 min. Your turn.</b> Students go back to their first lines, finish the ending paragraph, then run the writing check in Book 2, page 10. Orbit works in the Draft Writing book; Dome works in Book 2, page 10. Last 3 minutes: partners read each other's story aloud and the writer listens for any part that doesn't make sense. <b>Guided time today: the Surface group.</b> Run the writing check with them on one paragraph each, and help them make three changes."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"built", key:"remyEnd", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's ending, one move at a time. Before each press, ask: <b>what does the reader still need to know?</b> The last line links back to the opening: Remy hated the dark. <b>Think aloud:</b> \"At the start Remy hated the dark. If my ending shows him switching off his torch, the reader sees he has changed.\""},
+    {type:"together", key:"t10", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Write the ending of our class story, following on from our twist (shown on the right). Fix the problem, show how our character changed, and link back to the opening. Then tick the story checklist on it together."},
+    {type:"yourturn", key:"y10", label:"Your turn", notes:"<b>17 min. Your turn.</b> Students go back to their first lines, finish the ending paragraph, then tick the story checklist in Book 2, page 10. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 10. Last 3 minutes: partners read each other's story aloud and the writer listens for any part that doesn't make sense. <b>Guided time today: the Surface group.</b> Tick the story checklist with them on one paragraph each, and help them make three changes."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Next steps:</b> If the check shows a student's ending doesn't link back, read their opening and ending side by side with them in Lesson 11's guided time. Students missing a whole paragraph finish it before they publish."}
    ],
    cards:{eyebrow:"Story moment · Endings", title:"How should Remy's story end?",
      lead:["DUST read Remy's story up to the twist, then asked three crew members to write the ending.","Read all three. Which ending works best?"],
@@ -1498,7 +1598,7 @@ const LESSONS_1012 = {
            {k:"link",h:"Link back",how:"Echo something from the opening.",ex:"dark at the start → not scary at the end"}],
      waysLabel:"Three things a strong ending does"},
    together:{title:"Our ending", prev:"t9", prevLabel:"Our build-up and twist (Lesson 9)",
-     task:"Write the ending of our class story: fix the problem, show how our character changed, and link back to the opening. Then run the writing check.",
+     task:"Write the ending of our class story: fix the problem, show how our character changed, and link back to the opening. Then tick the story checklist.",
      example:"By the time the sun rose, the solar panels were humming again.",
      banks:[{h:"Linking phrases",w:["By the time","In the end","The next morning","That night","Finally"]},{h:"Feelings",w:["proud","relieved","braver","calm","grinning"]}],
      frame:"By the time ___, ___. For the first time, ___.", ph:"Type the class's ending here..."},
@@ -1506,7 +1606,7 @@ const LESSONS_1012 = {
      orbit:{task:"Write your ending, then check your whole story.",
        steps:["Fix the problem, starting with a linking phrase.","Show how your crew member has changed.","Write a second ending that links back to your opening. Star the better one.","Run the writing check and make three changes."],
        starter:"By the time ___, ___.", wagoll:"remyEnd", timer:8, where:"Draft Writing book"},
-     dome:{task:"Write how your story ends. Then tick the writing check with a helper.", bank:["happy","proud","safe","brave","fixed","friend"], frame:"In the end, ___ was ___.", draw:false, where:"Book 2, page 10"},
+     dome:{task:"Write 2 sentences: how your story ends and how your crew member feels. Then tick the checklist with a helper.", bank:["happy","proud","safe","brave","fixed","friend"], frame:"In the end, ___. Now ___ feels ___.", draw:false, where:"Book 2, page 10"},
      revisit:{orbit:"Read your first lines. Do they link back to your opening? Make them, then finish the ending.", dome:"Read your sentence. Add how your crew member feels."}},
    first:{prompt:"How does your story end? How is the problem fixed, and how does your crew member feel now?",
      orbit:"Write 2 sentences.", ostarter:"By the time ___, ___.",
@@ -1526,10 +1626,10 @@ const LESSONS_1012 = {
     {type:"cards", label:"Tama's message", notes:"<b>4 min. Story moment.</b> Read Tama's message aloud exactly as written, with no pauses (it should feel breathless). Ask: <b>what would Dr Okafor think?</b> Then tap each crew member to hear what they would fix."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students start their good copy: a title, then their first sentence with every capital and comma right (Dome: title and one sentence in Book 2, page 11). They keep going in Your turn."},
     {type:"move", key:"m11", label:"Writer's move", notes:"<b>5 min. Writer's move: edit like an author.</b> Read the weak sentence aloud with no pauses. <b>Where does it go wrong?</b> Read the strong one. Tap each card to light up the fix. The checklist is in Book 2, page 11."},
-    {type:"built", key:"remyEdit", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's draft gets edited, one fix at a time. Before each press, ask: <b>what else needs fixing?</b> The last move is the title and teaser: the Orbit extra."},
-    {type:"together", key:"t11", label:"Together", notes:"<b>8 min. Together (the Surface task, done as a class).</b> Edit our class opening (shown on the right) with the checklist: capitals, a comma after the opening phrase, speech marks. Then agree on a title for our class story. Students copy the edited version into their English book."},
-    {type:"yourturn", key:"y11", label:"Your turn", notes:"<b>15 min. Your turn.</b> Students edit with the checklist, then publish a good copy in the Draft Writing book (or type it, if you allow devices). Beginning EAL/D students can publish a shorter illustrated version. Dome works with a helper in Book 2, page 11. <b>Guided time today: the Dome group.</b> Edit one sentence together, then each student checks their own capitals and full stops. <b>After the lesson:</b> collect the published stories for assessment."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"built", key:"remyEdit", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's draft gets edited, one fix at a time. Before each press, ask: <b>what else needs fixing?</b> The last move is the title and teaser: the Orbit extra. <b>Think aloud:</b> \"I read it aloud first. Where do I run out of breath? That's where a full stop or a comma is missing.\""},
+    {type:"together", key:"t11", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Edit our class opening (shown on the right) with the checklist: capitals, a comma after the opening phrase, speech marks. Then agree on a title for our class story."},
+    {type:"yourturn", key:"y11", label:"Your turn", notes:"<b>17 min. Your turn.</b> Students edit with the checklist, then publish a good copy in the Draft Writing book (or type it, if you allow devices). Beginning EAL/D students can publish a shorter illustrated version. Dome works with a helper in Book 2, page 11. <b>Guided time today: the Dome group.</b> Edit one sentence together, then each student checks their own capitals and full stops. <b>After the lesson:</b> collect the published stories for assessment."},
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Next steps:</b> If the check shows a student still misses the comma after an opening phrase, note it for the GPSH program rather than holding up publishing. Collect every published story today."}
    ],
    cards:{eyebrow:"Story moment · Message to Earth", title:"Tama hit Send",
      lead:["Last night, Tama sent a message to Mission Control. He didn't check it first.","Read it aloud exactly as it is written. No pauses allowed."],
@@ -1574,11 +1674,11 @@ const LESSONS_1012 = {
     {type:"cards", label:"Sound check", notes:"<b>3 min. Story moment.</b> Read Remy's twist aloud. Then tap each crew member to hear how their sound check went. Ask: <b>what makes a story easy to listen to?</b>"},
     {type:"first", label:"First lines", notes:"<b>2 min. First lines.</b> Students write how they will introduce their story to the audience (Dome: one sentence in Book 2, page 12). This is what they say before they start reading."},
     {type:"move", key:"m12", label:"Speaker's move", notes:"<b>4 min. Speaker's move: read it like a broadcaster.</b> Read the weak version aloud in one breath. Then read the strong one with the pauses. Tap each card. <b>Where did you slow down? Where did you look up?</b>"},
-    {type:"built", key:"remyRead", label:"Watch it read", notes:"<b>3 min. Watch it read.</b> Remy's surprise, marked up for reading aloud. Read each line as it appears, doing what the mark says. Students mark their own twist the same way in Your turn."},
+    {type:"built", key:"remyRead", label:"Watch it read", notes:"<b>3 min. Watch it read.</b> Remy's surprise, marked up for reading aloud. Read each line as it appears, doing what the mark says. Students mark their own twist the same way in Your turn. <b>Think aloud:</b> \"Full stop: I take a breath. Before the twist I stop, look up, then say it.\""},
     {type:"together", key:"t12", label:"Together", notes:"<b>6 min. Together (practice broadcast).</b> The class reads our class story aloud together (shown on the right), with the marks. Then a volunteer reads one paragraph and the class gives two stars and a wish. Type them in as the class suggests."},
     {type:"yourturn", key:"y12", label:"Your turn", notes:"<b>18 min. Your turn: the broadcast.</b> Crews take turns reading to each other, so everyone presents. Listeners fill in a feedback slip in Book 2, page 12 for each speaker (Dome fills in \"I liked\"). Each writer replies to one comment. Finish with three or four volunteers reading to the whole class. <b>Guided time today: the Orbit group.</b> They host: read their teaser, introduce each volunteer, and ask each one a question about their twist."},
     {type:"radio", key:"text7", label:"Text 7", notes:"<b>3 min. Text 7.</b> Play the message. Tap each card. Ask: <b>did we keep the one rule?</b> Then: why will the newcomers need a better guide than the brochure? That is Unit 2."},
-    {type:"check", label:"Reflect", notes:"<b>3 min.</b> Students answer in their English book: <b>What did I subvert in my story? What will I try next time?</b> Then log the lesson: the water recycler comes back online and the last dome light switches on. <b>After the lesson:</b> mark the published stories against the success criteria, then set the Unit 1 points to Taught or Assessed in the scope and sequence."}
+    {type:"check", label:"Reflect", notes:"<b>3 min.</b> Students answer in their English book: <b>What did I subvert in my story? What makes my story science fiction? What will I try next time?</b> Then log the lesson: the water recycler comes back online and the last dome light switches on. <b>After the lesson:</b> mark the published stories against the success criteria, then set the Unit 1 points to Taught or Assessed in the scope and sequence. <b>Next steps:</b> If the reflection shows a student can't say what they subverted, add them to the first guided group in Unit 2. Mark the stories against the 4-point rubric, using the checklist points students named in their slips as extra evidence."}
    ],
    cards:{eyebrow:"Story moment · Sound check", title:"Testing, testing",
      lead:["One hour until the Launch Broadcast. DUST ran a sound check. Each crew member read the same lines into the microphone."],
@@ -1612,6 +1712,96 @@ const LESSONS_1012 = {
  }
 };
 Object.assign(LESSONS, LESSONS_1012);
+
+/* ================= V25: AERO audit changes (7 Dec 2026) ================= */
+/* My story checklist (audit item 1): the same 4 points as the slimmed rubric */
+const CHECKLIST = [
+ "My setting and character are shown, not just told.",
+ "I set up what the reader expects, then twist it.",
+ "My paragraphs start with a link. My ending links back.",
+ "I use precise verbs, an appositive, capitals and commas."
+];
+/* What makes it science fiction? (audit item 4) */
+const GENRE = {
+ 2:{eyebrow:"Name the genre", title:"What makes it science fiction?", from:"Episode 1",
+    what:"A story set in space or the future, built around science or technology.",
+    clues:[["Where is it set?","On Mars, at Waratah Base."],["What technology?","The water recycler, the rocket, the parachute."],["Who helps?","DUST, the base computer."],["What is the problem?","A broken machine the crew must fix to survive."]],
+    purpose:"To entertain, and to make readers ask \"what if?\"", audience:"Readers our age.",
+    ask:"Is Episode 1 science fiction? How do we know?"},
+ 6:{eyebrow:"Name the genre", title:"Is Episode 2 science fiction too?", from:"Episode 2",
+    what:"A story set in space or the future, built around science or technology.",
+    clues:[["Where is it set?","Outside the base, on the surface of Mars."],["What technology?","Spacesuits, the filter cartridge and the pump."],["How is it built?","Expectation, build-up, twist, resolution."],["What surprised us?","The twist: what the crew really found."]],
+    purpose:"To entertain, and to make readers ask \"what if?\"", audience:"Readers our age.",
+    ask:"What makes our own stories science fiction?"}
+};
+/* The task card (audit item 2), shown in Lesson 7 */
+const TASK_CARD = {
+ title:"My First Shift at Waratah Base",
+ what:"A science fiction story about your own crew member on a solo shift. Set up what the reader expects, then twist it.",
+ when:[["Lesson 7","Plan it"],["Lessons 8 to 10","Draft it"],["Lesson 11","Edit and publish it"],["Lesson 12","Read it at the Launch Broadcast"]],
+ length:[["dome","Dome","3 short paragraphs of 2 sentences, and pictures"],["surface","Surface","4 paragraphs"],["orbit","Orbit","4 or 5 paragraphs, with a red herring"]]
+};
+/* Per-lesson changes. surf: Surface and Orbit panel. dfirst: Dome First lines support. remember: an earlier move (item 8). today: checklist points to highlight. fade: starter on tap (item 10). */
+const AUDIT = {
+ 1:{shared:["Name the place with a precise noun.","Add what you see, hear and smell.","Write 3 or 4 sentences."], orbitOnly:["End with a hint that something is wrong."],
+    dfirst:{bank:["🪟 window","🛏️ bed","🌱 plants","🤖 robot","🍎 food","🏊 pool"], ex:"I can see a big blue pool."},
+    check:"If the check shows a student chose A, B or D, they need the precise noun again: add a noun-and-picture bank to their First lines next lesson. Anyone who wrote the hint on their own could try Orbit in Lesson 2."},
+ 2:{shared:["Set up the promise.","Twist it with \"Instead,\" or \"But\".","Show two details."], orbitOnly:["End with a reaction that shows how you feel."],
+    dfirst:{bank:["🌫️ dusty","🔧 broken","📦 small","🌑 dark","🥶 cold","🫙 empty"], ex:"It was really dark."},
+    check:"If the check shows a student can't say what subvert means, give them the Dome frame (The brochure said ___, but ___) for Lesson 3's First lines. If most of a group got it wrong, re-read one Episode 1 twist with them in Lesson 3's guided time."},
+ 3:{shared:["Fill in the profile card (Book 1, page 6).","Write one sentence that shows a strength.","Write one sentence that shows a flaw."], orbitOnly:["Give them a hidden side that surprises us."], swhere:"Book 1, page 6 · Draft Writing book",
+    dfirst:{bank:["💪 brave","😄 funny","🙈 shy","💛 kind","🧠 clever","📣 bossy"], ex:"My crew member is a shy boy called Kai."},
+    check:"If the check shows a student still tells (\"was nervous\"), sit with them in Lesson 4's First lines and turn one telling word into an action together. Students who showed a hidden side without help are ready for Orbit work."},
+ 4:{shared:["Circle every went, got and did.","Swap each one for a precise verb.","Write 3 more sentences about the job."], orbitOnly:["Use one verb that shows a feeling."],
+    dfirst:{bank:["⛽ pump","🍳 kitchen","🚪 airlock","🚙 garage","🛏️ bunk","🛢️ tank"], ex:"My crew member went to the airlock."},
+    check:"If the check shows a student chose went, did or got, give them the verb bank on their desk in Lesson 5 and Lesson 6. If a whole route struggled, act out three verbs with that group before Lesson 6's First lines."},
+ 5:{shared:["Start with who it is for and the decision.","Give one reason with because.","Add a time.","Then write 2 sentences: your crew member packs for the trip."], orbitOnly:["Add a second reason with also, and write the same idea as a casual line to the crew."],
+    dfirst:{bank:["🕳️ crater","🚙 rover","💧 water","⚙️ parts"], ex:"I pick the red team."},
+    check:"If the check shows a student chose a casual line, they need the formal frame again. Pair them with a Surface or Orbit partner to read their message aloud before Lesson 6."},
+ 6:{shared:["Introduce your crew member with an appositive.","Keep writing their solo task.","Stop at the moment something changes."], orbitOnly:["Add an appositive for a place or a machine.","Hide a clue for your twist inside an appositive."],
+    remember:["Lesson 4","Use one precise verb for how your crew member moves."],
+    dfirst:{bank:["☀️ solar panels","🌱 greenhouse","🚙 garage","🚪 airlock","⛰️ ridge"], ex:"Kai is going to the kitchen."},
+    check:"If the check shows a student missed the appositive, check their commas in Lesson 7's guided time. Appositives come back in the Lesson 8 opening, so note who needs the frame then."},
+ 7:{shared:["Expectation: what will the reader think?","Build-up: hints and sounds.","Twist, then resolution.","Start each part with a linking phrase."], orbitOnly:["Add a red herring that points the wrong way (five parts)."], swhere:"Book 2, page 7 (the four boxes)",
+    remember:["Lesson 2","Set it up, then knock it down."], today:[1,2],
+    dfirst:{bank:["👻 ghost","🤖 robot","👽 alien","🧑‍🚀 friend","🌑 shadow","🕷️ spider"], ex:"It was not a ghost, it was a curtain!"},
+    check:"If the check shows a student's plan has no twist, test it with them before Lesson 8: what will the reader think, and what is really going on? Their plan drives Lessons 8 to 10, so fix it now."},
+ 8:{shared:["Start with a time, a place and an appositive.","End with something the reader will expect."], orbitOnly:["Write a second opening that starts with talking.","Star the better one and say why."],
+    remember:["Lesson 1","A precise noun and one sense for the place."], today:[0,2],
+    dfirst:{starter:"At ___, ___ is in the ___.", bank:["🌅 morning","🌙 night","🏠 dome","🌱 greenhouse","☀️ solar panels","🚙 rover"], ex:"At night, Tama is in the rover garage."},
+    check:"If the check shows a student's opening has no time or place, mark the checklist point on their draft and make it their First lines job in Lesson 9."},
+ 9:{shared:["Start the build-up with a linking phrase.","Add a small clue, a sound word and two short sentences.","Reveal the twist."], orbitOnly:["Add your red herring from your plan."],
+    remember:["Lesson 3","Show the fear through actions. Don't write \"scared\"."], today:[0,1], fade:true,
+    dfirst:{bank:["💡 light","🌑 shadow","👁️ eye","🐾 footprint","✨ glow"], ex:"I saw a long, thin shadow."},
+    check:"If the check shows a student gives the twist away too early, mark checklist point 2 on their draft. They slow it down in Lesson 10's First lines before writing the ending."},
+ 10:{shared:["Fix the problem, starting with a linking phrase.","Show how your crew member has changed.","Link back to your opening.","Tick the story checklist and make three changes."], orbitOnly:["Write a second ending. Star the better one."],
+    remember:["Lesson 3","Show how your character has changed. Don't tell us."], today:[1,2], fade:true,
+    dfirst:{bank:["😊 happy","🏅 proud","🛡️ safe","💪 brave","🔧 fixed","🤝 friend"], ex:"In the end, the cat came home."},
+    check:"If the check shows a student's ending doesn't link back, read their opening and ending side by side with them in Lesson 11's guided time. Students missing a whole paragraph finish it before they publish."},
+ 11:{shared:["Edit with the checklist in Book 2, page 11.","Give your story a title.","Copy your whole story out neatly."], orbitOnly:["Write a one-line teaser that hooks the reader.","Whisper-read it: pause at full stops, slow down before the twist."],
+    remember:["Lesson 4","Swap one lazy verb before you copy it out."], today:[3], fade:true,
+    dfirst:{bank:["🌙 Night","🔦 Shift","🔴 Mars","🤫 Secret","❗ Surprise"], ex:"My story is called The Lost Key."},
+    check:"If the check shows a student still misses the comma after an opening phrase, note it for the GPSH program rather than holding up publishing. Collect every published story today."},
+ 12:{shared:["Read your title, then your story.","Look up, use a clear voice and pause before the twist.","Fill in a feedback slip for each speaker: two stars and a wish."], orbitOnly:["Name a checklist point in every star and wish.","Reply to one comment about your story."], swhere:"Book 2, page 12",
+    fade:true, feedback:true,
+    dfirst:{bank:["👂 listen","🔀 twist","😮 surprise","🧑‍🚀 crew"], ex:"My story is called The Lost Key."},
+    check:"If the reflection shows a student can't say what they subverted, add them to the first guided group in Unit 2. Mark the stories against the 4-point rubric, using the checklist points students named in their slips as extra evidence."}
+};
+/* Think-aloud lines for Watch it built (audit item 7) */
+const THINK = {
+ 2:"\"The reader has to believe the promise first, so I quote the brochure. Then Instead: that's where I knock it down.\"",
+ 3:"\"Afraid of the dark. If I write 'Remy was scared', you can't see it. What would his body do? Press his back to the wall. Count his breaths.\"",
+ 5:"\"Who is reading this? Dr Okafor. So no lol. She needs the decision first, then why, then when.\"",
+ 6:"\"I want you to know Remy's job without a whole new sentence. Name, comma, the detail, comma, then carry on.\"",
+ 7:"\"If the reader guesses the ending, it isn't a twist. What will they think it is? A monster. What is it really? Something ordinary: Sprout.\"",
+ 8:"\"The reader needs when, where and who. At midnight, with a comma, gives me the when. Now where, with one sense.\"",
+ 9:"\"I don't want to say what it is yet. One small clue, a leaf. Then a sound. Short sentences make the reader hold their breath.\"",
+ 10:"\"At the start Remy hated the dark. If my ending shows him switching off his torch, the reader sees he has changed.\"",
+ 11:"\"I read it aloud first. Where do I run out of breath? That's where a full stop or a comma is missing.\"",
+ 12:"\"Full stop: I take a breath. Before the twist I stop, look up, then say it.\""
+};
+Object.entries(AUDIT).forEach(([n,a])=>{ LESSONS[n].audit = a; });
+
 
 
 const BIGWORDS = [["hy","dro","pon","ic"],["au","to","mat","ic"],["as","tro","naut"]];
@@ -2150,17 +2340,41 @@ const RENDER = {
  },
 
  first(el, L){
-   const F = L.first;
+   const F = L.first, A = L.audit||{}, DF = A.dfirst||{};
+   const dstart = DF.starter || F.dstarter;
    el.innerHTML = `<div class="first">
      <div class="head fhead"><div><span class="eyebrow">First lines</span><h2>Start your writing</h2></div>
        <button class="ftimer" type="button" aria-label="Start the 3 minute timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">3:00</span><span class="fl">Start</span></button></div>
      <div class="prompt panel">${F.prompt}</div>
      <div class="fcols">
-       <div class="fc panel"><div class="ch"><span class="route-mark rm-dome"></span><b>Dome</b></div><div class="do">${F.dome}</div><div class="starter">${F.dstarter}</div>${F.ddraw?`<div class="ddraw">${PENCIL}${F.ddraw}</div>`:""}<div class="where">${BOOK_ICON}${F.dwhere}</div></div>
+       <div class="fc panel"><div class="ch"><span class="route-mark rm-dome"></span><b>Dome</b></div><div class="do">${F.dome}</div>${DF.bank?`<div class="dbank">${DF.bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:""}<div class="starter">${dstart}</div>${DF.ex?`<div class="dex"><b>Like this:</b> ${DF.ex}</div>`:""}${F.ddraw?`<div class="ddraw">${PENCIL}${F.ddraw}</div>`:""}<div class="where">${BOOK_ICON}${F.dwhere}</div></div>
        <div class="fc panel"><div class="ch"><span class="route-mark rm-surface"></span><span class="route-mark rm-orbit"></span><b>Surface and Orbit</b></div><div class="do">${F.orbit}</div><div class="starter">${F.ostarter}</div><div class="where">${BOOK_ICON}Draft Writing book</div></div>
      </div>
-     <div class="later">Just start. You will come back to these lines later and make them better.</div></div>`;
+     <div class="later">Just start. <span class="bs">Use a word from your brainstorm.</span> You will come back to these lines later and make them better.</div></div>`;
    firstTimer(el.querySelector(".ftimer"), F.secs||180);
+ },
+
+ genre(el, L){
+   const G = GENRE[view.lesson];
+   el.innerHTML = `<div class="genre">
+     <div class="gl panel"><span class="eyebrow">${G.eyebrow}</span><h2>${G.title}</h2>
+       <div class="grow"><span class="lab">What it is</span><div>${G.what}</div></div>
+       <div class="grow two"><div><span class="lab">Purpose</span><div>${G.purpose}</div></div><div><span class="lab">Audience</span><div>${G.audience}</div></div></div>
+       <div class="gask">${G.ask}</div></div>
+     <div class="gr"><span class="eyebrow" style="color:var(--apricot)">How we know: evidence from ${G.from}</span>
+       ${G.clues.map((c,i)=>`<button class="gclue panel hid" data-i="${i}"><span class="q">${c[0]}</span><span class="a">${c[1]}</span><span class="tap">Tap to reveal</span></button>`).join("")}</div></div>`;
+   el.querySelectorAll(".gclue").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("hid"); sfx("reveal"); }));
+ },
+
+ taskcard(el, L){
+   const T = TASK_CARD;
+   el.innerHTML = `<div class="taskcard">
+     <div class="tl panel"><span class="eyebrow">The task</span><h2>${T.title}</h2><p class="what">${T.what}</p>
+       <div class="when">${T.when.map(w=>`<div><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</div>
+       <div class="len"><div class="lab">How long?</div>${T.length.map(l=>`<div class="lrow"><span class="route-mark rm-${l[0]}"></span><b>${l[1]}</b><span>${l[2]}</span></div>`).join("")}</div></div>
+     <div class="tr panel"><span class="eyebrow">My story checklist</span><h3>My story has...</h3>
+       ${CHECKLIST.map((c,i)=>`<div class="ck"><span class="box"></span><span>${i+1}. ${c}</span></div>`).join("")}
+       <p class="note">This checklist is on the Your turn screen in Lessons 7 to 11, and in Book 2.</p></div></div>`;
  },
 
  subvert(el, L){
@@ -2201,7 +2415,7 @@ const RENDER = {
    const fieldsVal = store.get(key+"f", {});
    el.innerHTML = `<div class="together">
      <div class="tg-left">
-       <div class="panel"><span class="eyebrow" style="display:flex;align-items:center;gap:10px"><span class="route-mark rm-surface"></span>Together</span><h2>${T.title}</h2><div class="task">${T.task}</div>
+       <div class="panel"><span class="eyebrow">Together · the whole class</span><h2>${T.title}</h2><div class="task">${T.task}</div>
          <div class="eg-line"><span class="lab">Worked example</span>${ex}</div></div>
        ${T.quote?`<div class="quote"><span class="lab">${T.quote.label}</span>${T.quote.text}</div>`:""}
        ${T.reality?`<div class="panel"><div class="bankh">Promise → reality (tap)</div><div class="pr">${T.reality.map((r,i)=>`<span class="p">${r[0]}</span><button class="hid" data-i="${i}">Tap</button>`).join("")}</div></div>`:""}
@@ -2215,7 +2429,7 @@ const RENDER = {
        <div class="bh"><h3>Our class writing</h3><span class="small saveState">${saved?"Saved on this computer":"Type as the class suggests"}</span></div>
        <textarea class="ideas" placeholder="${T.ph}">${esc(saved)}</textarea>
        ${T.noName?`<div class="namenote">A red word has been named in our writing. Can we show it instead?</div>`:""}
-       <span class="small">${BOOK_ICON} Copy our class writing into your English book.</span>
+       <span class="small">This stays on the board. Next, everyone writes their own in Your turn.</span>
      </div></div>`;
    bindArea(el, key);
    el.querySelectorAll(".fields input").forEach(inp=>{ inp.addEventListener("keydown",e=>e.stopPropagation()); inp.addEventListener("input",()=>{ const v=store.get(key+"f",{}); v[inp.dataset.f]=inp.value; store.set(key+"f",v); }); });
@@ -2224,29 +2438,54 @@ const RENDER = {
  },
 
  yourturn(el, L, step){
-   const Y = L.yourturn, O = Y.orbit, D = Y.dome;
-   const tKey = "t"+view.lesson; const together = store.get(tKey,"");
+   const Y = L.yourturn, O = Y.orbit, D = Y.dome, A = L.audit||{};
    const W = BUILT[O.wagoll];
    const wag = W.moves.filter(m=>m[1]!=="(profile)").map(m=>`<em>${m[1]}</em>`).join(" ");
-   el.innerHTML = `<div class="yt">
-     <div class="head"><h2>Your turn</h2>
-       <div class="wedid"><span class="route-mark rm-surface"></span><b>We did this together:</b><span class="t">${together?esc(together.replace(/\s+/g," ")):"our class writing (see Together)"}</span></div>${O.timer?`<button class="ftimer sm" type="button" aria-label="Start the ${O.timer} minute writing timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">${O.timer}:00</span><span class="fl">Start</span></button>`:""}</div>
+   const shared = A.shared || O.steps, oOnly = A.orbitOnly || [];
+   const sWhere = A.swhere || O.where, oWhere = O.where;
+   const whereLine = sWhere===oWhere ? `${BOOK_ICON}${oWhere}` : `${BOOK_ICON}<span class="wm"><span class="route-mark rm-surface"></span>${sWhere}</span><span class="wm"><span class="route-mark rm-orbit"></span>${oWhere}</span>`;
+   const starter = A.fade ? `<button class="starter tapstart" type="button"><span class="tl">Stuck? Tap for a starter</span><span class="ts">${O.starter}</span></button>` : `<div class="starter">${O.starter}</div>`;
+   let side;
+   if(A.feedback){
+     side = `<div class="sh">Learning intention</div><div class="sli">${LI}</div>
+       <div class="sh">Feedback slip</div>
+       <div class="fb"><b>★</b> I liked how you ___. <span>(checklist point 1 to 4)</span></div>
+       <div class="fb"><b>★</b> I liked ___.</div>
+       <div class="fb"><b>Wish</b> Next time, try ___.</div>
+       <div class="sh" style="margin-top:6px">My story checklist</div>
+       ${CHECKLIST.map((c,i)=>`<div class="ck sm"><span class="box"></span><span>${i+1}. ${c}</span></div>`).join("")}`;
+   } else if(A.today){
+     side = `<div class="sh">Learning intention</div><div class="sli">${LI}</div>
+       <div class="sh">My story checklist</div>
+       ${CHECKLIST.map((c,i)=>{ const on=A.today.includes(i); return `<div class="ck${on?" on":""}"><span class="box"></span><span>${i+1}. ${c}${on?' <b class="today">Today</b>':""}</span></div>`; }).join("")}`;
+   } else {
+     const M = Object.assign({}, L.move||{}, L.moveBy ? L.moveBy[branch()||"crater"] : {});
+     if(L.subvert && !L.move) Object.assign(M,{title:"Set it up, then knock it down", ways:[{h:"Set up the promise"},{h:"Twist it"},{h:"Show it"},{h:"Reaction"}]});
+     side = `<div class="sh">Learning intention</div><div class="sli">${LI}</div>
+       ${M.title?`<div class="sh">Today's ${M.eyebrow?M.eyebrow.toLowerCase():"writer's move"}</div><div class="smove">${M.title}</div>
+       ${(M.ways||[]).map(w=>`<div class="ck sm on"><span class="tick">✓</span><span>${w.h}</span></div>`).join("")}`:`<div class="sh">Today</div><div class="smove">${L.title}</div>`}`;
+   }
+   el.innerHTML = `<div class="yt v3">
+     <div class="head"><h2>Your turn</h2><span class="allwrite">Everyone writes their own.</span><div style="flex:1"></div>${O.timer?`<button class="ftimer sm" type="button" aria-label="Start the ${O.timer} minute writing timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">${O.timer}:00</span><span class="fl">Start</span></button>`:""}</div>
      <div class="cols">
        <section class="col dome"><div class="ch"><span class="route-mark rm-dome"></span><h3>Dome</h3></div>
          <div class="cb"><div class="can">${L.cans[0]}</div>${Y.revisit?`<div class="revisit"><b>First lines:</b> ${Y.revisit.dome}</div>`:""}<div class="task">${D.task}</div>
            <div class="bank">${D.bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
            <div class="starter">${D.frame}</div>${D.draw?`<div class="draw">Draw it</div>`:""}
            <div class="where">${BOOK_ICON}${D.where}</div></div></section>
-       <section class="col orbit"><div class="ch"><span class="route-mark rm-orbit"></span><h3>Orbit</h3></div>
-         <div class="cb"><div class="can">${L.cans[2]}</div>${Y.revisit?`<div class="revisit"><b>First lines:</b> ${Y.revisit.orbit}</div>`:""}<div class="task">${O.task}</div>
-           <ol class="steps">${O.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
-           <div class="starter">${O.starter}</div>
-           <button class="wagoll"><span class="lab"><span>WAGOLL: ${W.title} (${W.sub.toLowerCase()})</span><span class="tg">Tap to show</span></span><span class="body">${wag}</span><span class="tags">${W.moves.map(m=>`<span>${m[0]}</span>`).join("")}</span></button>
-           <div class="where">${BOOK_ICON}${O.where}</div></div></section>
+       <section class="col orbit so"><div class="ch"><span class="route-mark rm-surface"></span><span class="route-mark rm-orbit"></span><h3>Surface and Orbit</h3></div>
+         <div class="cb"><div class="can"><div><span class="route-mark rm-surface"></span>${L.cans[1]}</div><div><span class="route-mark rm-orbit"></span>${L.cans[2]}</div></div>${Y.revisit?`<div class="revisit"><b>First lines:</b> ${Y.revisit.orbit}</div>`:""}<div class="task">${O.task}</div>
+           <ol class="steps">${shared.map(s=>`<li>${s}</li>`).join("")}${oOnly.map(s=>`<li class="oo"><span class="route-mark rm-orbit"></span><b>Orbit:</b> ${s}</li>`).join("")}</ol>
+           ${A.remember?`<div class="remember"><b>Remember (${A.remember[0]}):</b> ${A.remember[1]}</div>`:""}
+           ${starter}
+           <button class="wagoll"><span class="lab"><span>WAGOLL: ${W.title} (${W.sub.toLowerCase()})${A.fade?" · for checking, not copying":""}</span><span class="tg">Tap to show</span></span><span class="body">${wag}</span><span class="tags">${W.moves.map(m=>`<span>${m[0]}</span>`).join("")}</span></button>
+           <div class="where">${whereLine}</div></div></section>
+       <section class="col side">${side}</section>
      </div></div>`;
    if(O.timer) firstTimer(el.querySelector(".yt .ftimer"), O.timer*60);
    const wb = el.querySelector(".wagoll");
    wb.addEventListener("click",()=>{ const o=wb.classList.toggle("open"); wb.querySelector(".tg").textContent=o?"Tap to hide":"Tap to show"; sfx("reveal"); });
+   const ts = el.querySelector(".tapstart"); if(ts) ts.addEventListener("click",()=>{ ts.classList.toggle("open"); sfx("reveal"); });
  },
 
  countdown(el){
