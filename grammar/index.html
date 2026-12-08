@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammar base</title>
+<meta name="claude:search" content="A menu screen for a Stage 3 grammar and punctuation unit set on a Mars base. The teacher picks one of three lessons from large tiles showing the week, the lesson name and its three sentence tools. Dark navy and rust styling with a photo of the base.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* VOICE: the grammar program's front door, same console look as the Waratah board.
+   IDEA: a mission menu: each lesson is a module you launch.
+   PICTURE: the base photo across the top, three launch tiles below.
+   COLOUR and TYPE: navy, rust, teal, warning yellow, paper; Saira Stencil + Nunito.
+   LAYOUT: fixed 1600x900 stage scaled to fit, like the lesson boards. */
+:root{--night:#1B2440;--night2:#24305a;--rust:#B5452A;--apricot:#E8A36C;--teal:#2FA4A0;--yellow:#F2C230;--paper:#F4EFE6;--ink:#15203A;--soft:#4B5675;
+--display:"Saira Stencil One","Arial Black",Impact,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--paper);font-family:var(--body);overflow:hidden}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1600px;height:900px;position:relative;border-radius:10px;overflow:hidden;background:var(--night)}
+.hero{position:absolute;left:0;right:0;top:0;height:430px;background:center 60%/cover url('art/menu-base.jpg')}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,36,64,.85) 0%,rgba(27,36,64,.55) 45%,rgba(27,36,64,0) 70%),linear-gradient(180deg,rgba(27,36,64,0) 50%,var(--night) 100%)}
+.head{position:absolute;left:48px;top:40px;z-index:2}
+.head .k{font-weight:900;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.head h1{font-family:var(--display);font-weight:400;font-size:76px;line-height:1;margin:8px 0 0;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.head p{font-size:26px;font-weight:800;margin:12px 0 0;text-shadow:0 2px 10px rgba(0,0,0,.7);max-width:820px}
+.tiles{position:absolute;left:48px;right:48px;top:360px;bottom:90px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;z-index:2}
+a.tile{display:flex;flex-direction:column;gap:12px;background:var(--paper);color:var(--ink);border-radius:24px;padding:26px 28px;text-decoration:none;border:4px solid transparent;transition:transform .2s,border-color .2s;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-6px);border-color:var(--yellow);outline:none}
+.wk{display:flex;justify-content:space-between;align-items:center}
+.wk span{font-weight:900;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.wk b{font-family:var(--display);font-weight:400;font-size:26px;background:var(--night);color:var(--yellow);border-radius:10px;padding:2px 14px}
+.tile h2{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.02;margin:0}
+.tile ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:21px;font-weight:800;line-height:1.25}
+.tile li{display:flex;gap:10px}.tile li i{font-style:normal;flex:none;font-family:var(--display);background:var(--yellow);border-radius:7px;padding:0 8px;font-size:18px;height:26px;line-height:26px}
+.tile .before{margin-top:auto;font-size:18px;font-weight:800;color:var(--soft)}
+.go{align-self:flex-start;font-weight:900;font-size:21px;background:var(--teal);color:#fff;border-radius:14px;padding:10px 20px}
+.foot{position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#8d98c2}
+.foot a{color:var(--apricot);font-weight:900;text-decoration:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="hero"></div>
+  <div class="head"><div class="k">Red Planet Juniors · Unit 1</div><h1>Grammar base</h1>
+    <p>One 1-hour lesson a week, taught before that week's writing. Pick this week's lesson.</p></div>
+  <nav class="tiles" id="tiles"></nav>
+  <div class="foot"><span>In a lesson: Space or → next · N teacher notes · T timer · B back to this base</span><a href="../">← All boards</a></div>
+</div></div>
+<script>
+{
+const L=[
+ {c:"G1",n:"Build the base",w:"Week 1",before:"Before writing Lesson 1",t:["Noun groups and capitals","Join ideas, then cut one short","Precise verbs"]},
+ {c:"G2",n:"Link it up",w:"Week 2",before:"Before writing Lesson 5",t:["Because, when, until","Linking phrases and appositives","Speech marks"]},
+ {c:"G3",n:"Edit like an author",w:"Week 3",before:"Before writing Lesson 9",t:["New speaker, new line","Suspense: short sentences and ellipsis","Edit with CAPS"]}];
+document.getElementById("tiles").innerHTML=L.map(l=>`<a class="tile" href="${l.c.toLowerCase()}/"><div class="wk"><span>${l.w}</span><b>${l.c}</b></div><h2>${l.n}</h2>
+ <ul>${l.t.map((x,k)=>`<li><i>${"ABC"[k]}</i>${x}</li>`).join("")}</ul><div class="before">${l.before}</div><span class="go">Start lesson →</span></a>`).join("");
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);document.getElementById("stage").style.transform=`scale(${s})`;}
+addEventListener("resize",fit);fit();
+}
+</script>
+</body>
+</html>

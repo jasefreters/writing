@@ -126,10 +126,11 @@ h2 b{color:var(--yellow);font-weight:400}
   <main id="main"></main>
   <aside id="notes" hidden></aside>
   <div class="bot">
+    <button id="home" title="Grammar base (B)">⌂ Base</button>
     <button id="back">← Back</button>
     <button id="nbtn">Teacher notes (N)</button>
     <button id="tbtn">Timer (T)</button>
-    <span class="hint">Space or → next · ← back · N notes · T timer</span>
+    <span class="hint">Space or → next · ← back · N notes · T timer · B base</span>
     <button class="next" id="next">Next →</button>
   </div>
 </div></div>
@@ -314,11 +315,13 @@ function setTimer(s){clearInterval(timer.id);timer.left=s;timer.run=false;$("#cl
 function toggleTimer(){if(timer.run){clearInterval(timer.id);timer.run=false;return;}if(timer.left<=0)timer.left=S[i].time*60;timer.run=true;
   timer.id=setInterval(()=>{timer.left--;$("#clock").textContent=fmt(Math.max(0,timer.left));if(timer.left<=0){clearInterval(timer.id);timer.run=false;$("#clock").classList.add("done");}},1000);}
 function go(d){const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
+$("#home").onclick=()=>{location.href="../";};
 $("#next").onclick=()=>go(1);$("#back").onclick=()=>go(-1);
 $("#nbtn").onclick=()=>$("#notes").hidden=!$("#notes").hidden;$("#tbtn").onclick=toggleTimer;$("#clock").onclick=toggleTimer;
 addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(1);}else if(e.key==="ArrowLeft")go(-1);
-  else if(e.key==="n"||e.key==="N")$("#nbtn").click();else if(e.key==="t"||e.key==="T")toggleTimer();});
+  else if(e.key==="n"||e.key==="N")$("#nbtn").click();else if(e.key==="t"||e.key==="T")toggleTimer();
+  else if(e.key==="b"||e.key==="B")$("#home").click();});
 function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`scale(${s})`;}
 addEventListener("resize",fit);fit();
 render();
