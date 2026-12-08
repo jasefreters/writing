@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2 Link it up</title>
+<meta name="claude:search" content="An interactive whiteboard lesson for a Stage 3 class on complex sentences with because and when, linking phrases, appositives and speech marks. Students repair a broken base-computer message at the start and end of the hour and compare scores. Mars-base styling with teacher notes, timers and printable cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Nunito:wght@500;700;800;900&family=Special+Elite&display=swap">
+<style>
+/* VOICE: a mission-control lesson board for a release teacher, plain and bold.
+   IDEA: DUST's broken transmissions on a Mars base console; students are the repair crew.
+   PICTURE: the transmission itself, large, with faults lighting up as they are fixed.
+   COLOUR and TYPE: Waratah board palette (navy, rust, teal, warning yellow, paper); Saira Stencil + Nunito + Special Elite for DUST.
+   LAYOUT: fixed 1600x900 stage scaled to fit; top track, one step per screen, controls along the bottom. */
+:root{--night:#1B2440;--night2:#24305a;--rust:#B5452A;--apricot:#E8A36C;--teal:#2FA4A0;--yellow:#F2C230;--paper:#F4EFE6;--paper2:#EAE2D4;--ink:#15203A;--soft:#4B5675;--line:#CFC4B2;
+--display:"Saira Stencil One","Arial Black",Impact,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;--log:"Special Elite","Courier New",monospace;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:var(--night);color:var(--paper);font-family:var(--body);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center;background:radial-gradient(circle at 80% 0%,#2b3a6b 0,var(--night) 55%);border-radius:10px;overflow:hidden}
+.top{position:absolute;left:0;right:0;top:0;height:78px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:2px solid #33416e}
+.top .logo{font-family:var(--display);font-size:30px;color:var(--yellow)}
+.top .part{font-weight:900;font-size:20px;padding:6px 16px;border-radius:30px;background:var(--rust);color:#fff}
+.track{display:flex;gap:6px;margin-left:auto}
+.track i{width:26px;height:10px;border-radius:5px;background:#3a4775}.track i.on{background:var(--teal)}.track i.now{background:var(--yellow)}
+.clock{font-family:var(--display);font-size:34px;color:var(--yellow);min-width:110px;text-align:right}
+.clock.done{color:#ff7a5c;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
+main{position:absolute;left:34px;right:34px;top:100px;bottom:96px}
+.bot{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;align-items:center;gap:12px;padding:0 34px;border-top:2px solid #33416e}
+.bot button{font-weight:900;font-size:20px;border:0;border-radius:14px;padding:12px 20px;background:var(--night2);color:var(--paper)}
+.bot .next{background:var(--teal);color:#fff;margin-left:auto}
+.bot .hint{font-size:16px;color:#8d98c2}
+h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:1.02;margin:0;color:var(--paper)}
+h2{font-family:var(--display);font-weight:400;font-size:48px;line-height:1.05;margin:0 0 18px;color:var(--paper)}
+h2 b{color:var(--yellow);font-weight:400}
+.paper{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px 30px}
+.lbl{font-weight:900;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.big{font-size:34px;font-weight:800;line-height:1.35}
+.mid{font-size:27px;font-weight:700;line-height:1.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;height:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cta{font:inherit;font-weight:900;font-size:24px;background:var(--yellow);color:var(--ink);border:0;border-radius:16px;padding:14px 26px}
+.cta.alt{background:var(--teal);color:#fff}
+.route{border-radius:18px;padding:18px 20px;font-size:24px;font-weight:800;line-height:1.3;background:var(--paper);color:var(--ink);display:flex;gap:14px;align-items:flex-start}
+.mk{flex:none;width:30px;height:30px;margin-top:2px}
+.mk.dome{border-radius:50%;background:var(--teal)}.mk.surface{background:var(--rust)}.mk.orbit{background:var(--night);transform:rotate(45deg) scale(.8)}
+.route b{display:block;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+/* title */
+.title{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;height:100%}
+.title .pic{border-radius:24px;background:center/cover no-repeat;position:relative}
+.tools{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.tools div{font-size:28px;font-weight:800;display:flex;gap:14px;align-items:center}
+.tools span{font-family:var(--display);color:var(--ink);background:var(--yellow);border-radius:10px;padding:2px 12px;font-size:24px}
+/* transmission */
+.tx{display:grid;grid-template-columns:1fr 330px;gap:26px;height:100%}
+.screen{background:#0d1428;border:3px solid #3e4f86;border-radius:22px;padding:30px 36px;position:relative;font-family:var(--log);font-size:44px;line-height:1.75;color:#bfe9e4}
+.screen .hd{font-size:22px;color:var(--yellow);letter-spacing:.1em;margin-bottom:14px;display:flex;justify-content:space-between}
+.screen .glitch{position:absolute;inset:0;border-radius:20px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px)}
+.f{border-radius:6px;padding:0 4px;transition:background .3s,color .3s}
+.f.lit{background:var(--yellow);color:var(--ink)}
+.f.lit s{opacity:.55}
+.fix{display:inline-block;margin-left:6px;font-family:var(--body);font-weight:900;font-size:26px;color:var(--ink);background:#8ee0d8;border-radius:8px;padding:0 8px}
+.side{display:flex;flex-direction:column;gap:16px}
+.score{font-family:var(--display);font-size:80px;color:var(--yellow);line-height:1}
+.faultlist{font-size:24px;font-weight:800;line-height:1.35;color:var(--ink);margin:0;padding-left:26px}
+.faultlist li{opacity:.25}.faultlist li.on{opacity:1}
+/* rule */
+.ws{display:grid;grid-template-columns:1fr;gap:16px}
+.weak,.strong{border-radius:18px;padding:18px 24px;font-size:32px;font-weight:800;display:flex;gap:18px;align-items:center}
+.weak{background:#3a2430;color:#f3cfc6}.strong{background:#173f45;color:#dff7f3}
+.weak em,.strong em{font-style:normal;font-family:var(--display);font-size:22px;padding:4px 12px;border-radius:8px;flex:none}
+.weak em{background:var(--rust);color:#fff}.strong em{background:var(--teal);color:#fff}
+.u{background:linear-gradient(transparent 62%,rgba(242,194,48,.55) 62%)}
+.rules{font-size:26px;font-weight:700;line-height:1.45;margin:0;padding-left:28px}
+.rules b{color:var(--rust)}
+.anat{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.anat div{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:8px 14px;text-align:center;font-size:30px;font-weight:900}
+.anat small{display:block;font-size:16px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}.reveal.on{opacity:1;transform:none}
+/* activity */
+.steps{font-size:27px;font-weight:700;line-height:1.45;margin:0;padding-left:34px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 14px}
+.card{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 16px;font-size:34px;font-weight:900;transition:transform .3s,background .3s}
+.card.cap{transform:translateY(-14px);background:var(--yellow);border-color:#c99a10}
+.card.ng{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,164,160,.35)}
+.ans{font-size:28px;font-weight:800;line-height:1.5}
+.ans div{margin-bottom:6px}
+.join{color:var(--rust);font-weight:900}
+/* rounds */
+.round{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:100%}
+.rq{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.rq .n{font-family:var(--display);font-size:30px;color:var(--apricot)}
+.rq .s{font-size:46px;font-weight:900;line-height:1.25}
+.rq .s mark{background:transparent;color:var(--yellow);border-bottom:5px dashed var(--yellow)}
+.rq .cue{font-size:28px;font-weight:800;color:#9fb0e6}
+.dots{display:flex;gap:10px}.dots button{width:46px;height:46px;border-radius:50%;border:3px solid #4a5784;background:transparent;color:var(--paper);font-weight:900;font-size:20px}
+.dots button.now{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+/* you do */
+.yd{display:grid;grid-template-columns:1fr 520px;gap:26px;height:100%}
+.book{background:#fbf8f1;color:var(--ink);border-radius:18px;padding:24px 28px 24px 76px;position:relative;font-size:24px;font-weight:700;line-height:1.5}
+.book::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:3px;background:#e6a08a}
+.book .bh{font-weight:900;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.book .ln{border-bottom:2px solid #cfd8ea;min-height:42px;padding-top:6px}
+.book .gh{color:#9aa3bf}
+.routes{display:flex;flex-direction:column;gap:14px}
+/* notes */
+#notes{position:absolute;right:0;top:78px;bottom:80px;width:620px;background:#fbf8f1;color:var(--ink);padding:26px 30px;overflow:auto;box-shadow:-20px 0 40px rgba(0,0,0,.35);font-size:20px;line-height:1.5;z-index:5}
+#notes h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 10px;color:var(--rust)}
+#notes .say{background:#e7f1fb;border-left:5px solid var(--teal);padding:8px 12px;border-radius:6px;margin:8px 0}
+#notes ul{padding-left:22px;margin:6px 0}
+#notes .t{font-weight:900;color:var(--soft)}
+/* print */
+#printables{position:absolute;inset:0;background:var(--paper);color:var(--ink);z-index:9;overflow:auto;padding:30px 40px}
+#printables h2{color:var(--ink)}
+.pnote{font-size:20px;max-width:1100px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage" role="application" aria-label="G2 Link it up lesson board">
+  <div class="top"><div class="logo">G2 · Link it up</div><div class="part" id="part"></div><div class="track" id="track"></div><div class="clock" id="clock" title="Timer (T)"></div></div>
+  <main id="main"></main>
+  <aside id="notes" hidden></aside>
+  <div class="bot">
+    <button id="back">← Back</button>
+    <button id="nbtn">Teacher notes (N)</button>
+    <button id="tbtn">Timer (T)</button>
+    <span class="hint">Space or → next · ← back · N notes · T timer</span>
+    <button class="next" id="next">Next →</button>
+  </div>
+</div></div>
+<script>
+const L={
+ code:"G2", name:"Link it up", week:"Week 2", books:"English book, Draft Writing book", titleArt:"l5-comms.jpg",
+ tools:["Because, when, until: complex sentences","Linking phrases and appositives with commas","Speech marks"],
+ sc:{dome:"I can give a reason with because and use speech marks.",surface:"I can write complex sentences, appositives and punctuated speech.",orbit:"I can start paragraphs with linking phrases and vary my dialogue tags."},
+ story:{lbl:"Previously at Waratah Base", art:"l2-real-base.jpg", p:[
+   "The four young crew members landed on Mars. Waratah Base was nothing like the brochure.",
+   "The water recycler broke. Leo, the engineer, has been keeping a log of the damage.",
+   "This week the crew must vote: search the Teacup crater or strip parts from PIP, an old rover.",
+   "DUST is still sending broken messages. Today the faults are in the links between ideas."]},
+ tx:{
+  A:{head:"DUST LOG · SOL 5 · 0700", parts:[
+    ["f","After the storm the","After the storm, the","Opening comma"]," crew checked the solar panels. ",
+    ["f","Leo the engineer","Leo, the engineer,","Appositive commas"]," counted the spare filters. The water was low ",
+    ["f","the recycler","because the recycler","Missing because"]," was still broken. ",
+    ["f","Priya said we need a plan.","Priya said, \"We need a plan.\"","Speech marks"]," ",["f","tama","Tama","Name capital"]," groaned."]},
+  B:{head:"DUST LOG · SOL 5 · 2100", parts:[
+    ["f","Before dawn Zara","Before dawn, Zara","Opening comma"]," opened the airlock. The rover was stuck ",
+    ["f","it had","because it had","Missing because"]," a flat tyre. ",
+    ["f","Tama the crew's joker","Tama, the crew's joker,","Appositive commas"]," fetched a pump. ",
+    ["f","Zara shouted hurry up!","Zara shouted, \"Hurry up!\"","Speech marks"]," ",["f","priya","Priya","Name capital"]," ran to help."]}
+ },
+ mine:{p:"Open your Draft Writing book. Copy one sentence you wrote last week.", p2:"Choose a plain one. You'll upgrade it at the end of the lesson.", ex:"Leo went to the recycler and it was broken."},
+ rules:{
+  A:{h:'Tool 1: <b>because, when, until</b>', weak:"We should go to the rover. Its parts may still work.",
+     strong:'We should go to the rover <span class="join">because</span> its parts may still work.',
+     more:'<span class="join">Because</span> its parts may still work<span class="join">,</span> we should go to the rover.',
+     rules:['A <b>complex sentence</b> has a main idea plus a linked idea that cannot stand alone.','Link words: <b>because</b> (why), <b>when</b>, <b>after</b>, <b>before</b>, <b>until</b> (time), <b>although</b> (but).','Linked idea at the <b>front</b>? Put a <b>comma</b> after it.']},
+  B:{h:'Tool 2: <b>linking phrases</b> and <b>appositives</b>', weak:"Then Priya went to the greenhouse. Then she saw the leak.",
+     strong:'<span class="u">Back in the greenhouse</span><span class="join">,</span> Priya spotted the leak.',
+     more:'Leo<span class="join">,</span> <span class="u">the careful engineer</span><span class="join">,</span> checked the pump twice.',
+     rules:['A <b>linking phrase</b> starts a paragraph by telling when, where or why: <b>A few minutes later</b>, <b>Back in the dome</b>, <b>Because of the storm</b>. Put a <b>comma</b> after it.','An <b>appositive</b> is extra detail about a noun, fenced in by <b>two commas</b>.','Test: cover the appositive. The sentence should still work.']},
+  C:{h:'Tool 3: <b>speech marks</b>', weak:"Tama said this base is a disaster.",
+     strong:'<span class="join">"</span>This base is a disaster<span class="join">,"</span> Tama said.',
+     more:'Tama said<span class="join">, "</span>This base is a disaster<span class="join">."</span>',
+     rules:['<b>Speech marks</b> go around the exact words someone says.','The spoken words start with a <b>capital</b>.','The <b>comma</b>, <b>?</b> or <b>!</b> goes <b>inside</b> the closing speech mark.','Say who spoke: said Tama, whispered Zara, Priya asked.']}
+ },
+ surg:{h:'Sentence Surgery <b>in pairs</b>', tasks:[
+   {lbl:"Task 1 · Match and join", p:"Match each main idea to its link card.", lines:["The crew wore helmets ...","Zara checked the map ...","The alarm rang ...","Nobody spoke ..."],
+    ans:['The crew wore helmets <span class="join">because the air was thin</span>.','Zara checked the map <span class="join">before the rover left</span>.','The alarm rang <span class="join">when the water dropped</span>.','Nobody spoke <span class="join">until DUST beeped</span>.']},
+   {lbl:"Task 2 · Move it to the front", p:"Move two link cards to the front. Add a comma card.", lines:["because the air was thin","before the rover left","when the water dropped","until DUST beeped"],
+    ans:['<span class="join">Because the air was thin,</span> the crew wore helmets.','<span class="join">When the water dropped,</span> the alarm rang.','<span class="u">Any two</span>, each with a comma after the link.']}]},
+ human:{h:'Human punctuation: <b>where do the commas stand?</b>', p:"Card holders line up. Comma holders step into the gaps where commas belong.", rounds:[
+   {w:["After lunch","the crew","fixed the pump."], ins:[[0,","]], fix:"After lunch, the crew fixed the pump."},
+   {w:["Zara","the one who notices everything","spotted the leak."], ins:[[1,","],[0,","]], fix:"Zara, the one who notices everything, spotted the leak."},
+   {w:["Back in the dome","Tama","the crew's joker","told a terrible joke."], ins:[[2,","],[1,","],[0,","]], fix:"Back in the dome, Tama, the crew's joker, told a terrible joke.", lbl:"three commas!"}]},
+ rounds:{board:"Write the sentence with speech marks. 3, 2, 1, show me!", items:[
+   {s:"Is it meant to make that noise asked Zara", cue:"A question.", a:'"Is it meant to make that noise?" asked Zara.'},
+   {s:"Priya said we leave at dawn", cue:"Who speaks first? Priya.", a:'Priya said, "We leave at dawn."'},
+   {s:"Run shouted Leo", cue:"He is shouting.", a:'"Run!" shouted Leo.'},
+   {s:"I'm not scared whispered Tama", cue:"Comma inside the speech marks.", a:'"I\'m not scared," whispered Tama.'},
+   {s:'"The pump is broken again," <mark>said</mark> Zara.', cue:"Swap said for a word that shows how she feels.", a:"sighed · groaned · muttered · grumbled"}]},
+ you:{
+  A:{task:"Mission Control wants your vote: crater or rover? Write two reasons with because.", head:"Because, when, until",
+     ex:"We should search the crater because the glow might be ice.", dome:'I can give a reason with because. Frame: "We should go to the ___ because ___."',
+     surface:"I can write two complex sentences with because or when.", orbit:"I can put a because idea at the front and add the comma."},
+  B:{task:"Write a paragraph opener for your crew member: a linking phrase, then an appositive.", head:"Linking phrases and appositives",
+     ex:"A few minutes later, Mia, the youngest engineer, crept into the airlock.", dome:'I can say who my crew member is between two commas. Frame: "___, the ___, ___."',
+     surface:"I can start with a linking phrase and add an appositive.", orbit:"I can write two openers with different linking phrases (time, place, cause)."},
+  C:{task:"Write two lines of dialogue between your crew member and another crew member.", head:"Speech marks",
+     ex:'"Did you hear that?" whispered Mia.', dome:'I can put speech marks around the words. Frame: "___," said ___.',
+     surface:"I can punctuate speech with a capital and a comma inside.", orbit:"I can use a said-word that shows feeling, in both patterns."}
+ },
+ upg:{ticks:["A because or when link","A linking phrase or an appositive, with commas","A line of speech in speech marks"], before:"Leo went to the recycler and it was broken.",
+   after:'Before breakfast, Leo, the careful engineer, hurried to the recycler because it was clanking. "Not again," he groaned.'},
+ wrap:"This week in writing you will give reasons for the crew's vote, add appositives, plan with linking phrases and write a story opening.",
+ steps:[
+  {t:"title",part:"Start",time:1},{t:"story",part:"Start",time:2},{t:"tx",k:"A",part:"Repair 1",time:5},{t:"mine",part:"Repair 1",time:1},
+  {t:"rule",k:"A",part:"Part A",time:4},{t:"surgery",part:"Part A",time:7},{t:"youdo",k:"A",part:"Part A",time:4},
+  {t:"rule",k:"B",part:"Part B",time:4},{t:"human",part:"Part B",time:7},{t:"youdo",k:"B",part:"Part B",time:4},
+  {t:"rule",k:"C",part:"Part C",time:4},{t:"rounds",part:"Part C",time:5},{t:"youdo",k:"C",part:"Part C",time:3},
+  {t:"upgrade",part:"Upgrade",time:4},{t:"tx",k:"B",part:"Repair 2",time:4},{t:"wrap",part:"Finish",time:1}],
+ notes:[
+  {h:"Before the lesson (1 min)", b:`<p><b>You need:</b> English books and Draft Writing books, mini whiteboards and markers, one Sentence Surgery sheet and scissors per pair, and the Human Punctuation cards (one set; keep for next year).</p>
+   <p>This lesson comes before the class's Week 2 writing lessons, where students vote, add appositives, plan and write an opening.</p>
+   <div class="say">"Last week you fixed capitals, joins and verbs. This week DUST's messages are broken in a new way: the links between ideas are missing."</div>`},
+  {h:"Previously at Waratah Base (2 min)", b:`<div class="say">Read the panel aloud.</div><p>Ask: "Who remembers what DUST is?" (The base computer.) "What's broken on the base?" (The water recycler.) You don't need to know more of the story.</p>`},
+  {h:"Repair 1 (5 min)", b:`<ul><li><span class="t">3 min:</span> students copy and repair the message in their English book under <b>Repair 1</b>. No help.</li><li><span class="t">2 min:</span> press <b>Show next fault</b> five times. Students tick and write <b>Start: _/5</b>.</li></ul>
+   <p><b>Answers:</b> After the storm, the / Leo, the engineer, / low because the recycler / Priya said, "We need a plan." / Tama.</p><p>Accept "so", "as" or "since" for because.</p>`},
+  {h:"My sentence (1 min)", b:`<p>Students copy one plain sentence from last week's writing in their Draft Writing book into the English book under <b>My sentence</b>. They upgrade it at the end.</p>`},
+  {h:"Part A: because, when, until (4 min, I do)", b:`<div class="say">"Two short sentences. They're true, but they don't tell us how the ideas connect. Watch me link them."</div>
+   <p>Press <b>Show strong</b>: "because" links the reason. Press <b>Show more</b>: move the because idea to the front and point at the comma.</p><p>Ask: "Could the 'because' part be a sentence on its own?" (No. It needs the main idea.)</p>`},
+  {h:"Part A: Sentence Surgery (7 min, pairs)", b:`<ul><li><span class="t">1 min:</span> pairs cut out the strips.</li><li><span class="t">3 min:</span> Task 1, match each main idea with a link card. Task 2, move two link cards to the front and add a comma card.</li><li><span class="t">3 min:</span> press <b>Show answers</b>; pairs check.</li></ul>
+   <p>Other matches can work if they make sense, such as "Nobody spoke when the alarm rang." Ask pairs to read theirs aloud.</p>`},
+  {h:"Part A: you do (4 min)", b:`<p>Students write two reasons for the class vote (crater or rover) in their English book. They don't need to know which one wins. Read the "I can" lines and start the timer.</p>`},
+  {h:"Part B: linking phrases and appositives (4 min, I do)", b:`<div class="say">"Writers don't start every paragraph with 'Then'. They tell us when, where or why, then put a comma."</div><p>Press <b>Show strong</b>, then <b>Show more</b> for the appositive. Cover "the careful engineer" with your hand: the sentence still works.</p>`},
+  {h:"Part B: Human punctuation (7 min, we do)", b:`<ul><li>Give the phrase cards to students to hold in order at the front. Give two or three students a big comma card each.</li><li>The class tells the comma holders where to stand. Press <b>Check</b>.</li><li>Three rounds. Round 3 needs three commas.</li></ul>
+   <p><b>Answers:</b> After lunch, the crew... / Zara, the one who notices everything, spotted... / Back in the dome, Tama, the crew's joker, told...</p>`},
+  {h:"Part B: you do (4 min)", b:`<p>Students write an opener about their own crew member (they invented one in writing Lesson 3). If a student has no crew member, they use Mia.</p>`},
+  {h:"Part C: speech marks (4 min, I do)", b:`<div class="say">"Speech marks hug the exact words someone says, like a speech bubble in a comic."</div><p>Press <b>Show strong</b> and <b>Show more</b> to show both patterns. Trace the speech marks with your finger around the spoken words. Point out the comma inside.</p>`},
+  {h:"Part C: mini whiteboard rounds (5 min, we do)", b:`<p>Students write the whole sentence on their whiteboard with speech marks (40 seconds). "3, 2, 1, show me." Press <b>Show answer</b>. Round 5 asks for a better word than said.</p><p>Common mistakes: speech marks around "said Zara"; the comma or full stop outside the speech marks.</p>`},
+  {h:"Part C: you do (3 min)", b:`<p>Two lines of dialogue between their crew member and another crew member. Dome students use the frame.</p>`},
+  {h:"Upgrade my sentence (4 min)", b:`<p>Students rewrite <b>My sentence</b> using today's tools and tick the ones they used. Two volunteers read their before and after.</p>`},
+  {h:"Repair 2 (4 min)", b:`<ul><li><span class="t">2.5 min:</span> repair it alone under <b>Repair 2</b>.</li><li><span class="t">1.5 min:</span> reveal; students write <b>End: _/5</b>.</li></ul><p><b>Answers:</b> Before dawn, Zara / stuck because it had / Tama, the crew's joker, / Zara shouted, "Hurry up!" / Priya.</p>`},
+  {h:"Finish (1 min)", b:`<p>Hands up if your score went up. Thumbs on the "I can" lines.</p><p><b>For the class teacher:</b> note students who scored 2 or less on Repair 2, and anyone who still puts speech marks around "said".</p>`}]
+};
+
+{
+/* Grammar board engine (G2 onward). Lesson data is in const L, defined before this block. */
+const S=L.steps, $=s=>document.querySelector(s), main=$("#main");
+let i=0, rv=0, timer={left:0,run:false,id:null};
+const art=f=>`art/${f}`;
+function fault(p,shown){return Array.isArray(p)?`<span class="f ${shown?'lit':''}">${shown?`<s>${p[1]}</s><span class="fix">${p[2]}</span>`:p[1]}</span>`:p}
+const SC=`<div class="routes">${[["dome","Dome"],["surface","Surface"],["orbit","Orbit"]].map(([k,n])=>`<div class="route"><div class="mk ${k}"></div><div><b>${n}</b>${L.sc[k]}</div></div>`).join("")}</div>`;
+const R={
+ title:()=>`<div class="title"><div><div class="lbl" style="color:var(--apricot)">Grammar and punctuation · ${L.week}</div><h1>${L.name}</h1>
+   <p class="mid" style="margin:16px 0 0">I am learning to build and punctuate sentences like an author.</p>
+   <div class="tools">${L.tools.map((t,k)=>`<div><span>${"ABC"[k]}</span>${t}</div>`).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:22px">Books today: ${L.books}</p></div>
+   <div style="display:flex;flex-direction:column;gap:16px"><div class="pic" style="flex:1;background-image:url('${art(L.titleArt)}')"></div>${SC}</div></div>`,
+ story:()=>`<div class="grid2"><div class="paper" style="display:flex;flex-direction:column;justify-content:center;gap:18px">
+   <div class="lbl">${L.story.lbl}</div>${L.story.p.map((x,k)=>`<p class="big" style="margin:0;font-size:31px${k===L.story.p.length-1?';color:var(--rust)':''}">${x}</p>`).join("")}</div>
+   <div style="border-radius:24px;background:center/cover url('${art(L.story.art)}')"></div></div>`,
+ tx:st=>{const t=L.tx[st.k],fs=t.parts.filter(Array.isArray);return `<div class="tx"><div class="screen"><div class="hd"><span>INCOMING · ${t.head}</span><span>5 FAULTS HIDDEN</span></div>
+   <div id="txt">${t.parts.map(p=>fault(p,false)).join("")}</div><div class="glitch"></div></div>
+   <div class="side"><div class="paper"><div class="lbl">Repair ${st.k==='A'?'1':'2'}</div><div class="mid" style="font-size:23px">Copy the message into your English book and fix the 5 faults.</div></div>
+   <div class="paper"><div class="lbl">Faults found</div><div class="score" id="sc">0/5</div>
+   <ol class="faultlist" id="fl">${fs.map(f=>`<li>${f[3]}</li>`).join("")}</ol></div>
+   <button class="cta" id="rvb">Show next fault</button>
+   <div class="mid" style="font-size:22px;color:var(--apricot)">Write <b>${st.k==='A'?'Start':'End'}: _/5</b> in your book.</div></div></div>`},
+ mine:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:22px"><h2>Choose <b>my sentence</b></h2>
+   <p class="big" style="margin:0">${L.mine.p}</p><p class="mid" style="margin:0;color:#9fb0e6">${L.mine.p2}</p></div>
+   <div class="book"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.mine.ex}</div><div class="ln"></div><div class="ln"></div></div></div>`,
+ rule:st=>{const r=L.rules[st.k];return `<h2>${r.h}</h2><div class="grid2" style="height:auto;grid-template-columns:1.15fr .85fr">
+   <div class="ws"><div class="weak"><em>WEAK</em><span>${r.weak}</span></div><div class="strong reveal" id="strong"><em>STRONG</em><span>${r.strong}</span></div>
+   ${r.more?`<div class="strong reveal" id="more" style="background:#2c3866;color:#e8ebf6"><em style="background:var(--apricot)">ALSO</em><span>${r.more}</span></div>`:""}
+   <div><button class="cta" id="rvb">Show strong</button></div></div>
+   <div class="paper"><div class="lbl">The rule</div><ul class="rules">${r.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+ human:()=>{const h=L.human;return `<h2>${h.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${h.p}</p>
+   ${h.rounds.map((c,k)=>`<div class="paper" style="margin-bottom:14px;padding:16px 24px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="margin:0">Round ${k+1}${c.lbl?' · '+c.lbl:''}</div>
+   <button class="cta alt" style="font-size:20px;padding:8px 18px" data-r="${k}">Check round ${k+1}</button></div>
+   <div class="cards" id="c${k}" style="margin:12px 0 6px">${c.w.map(w=>`<div class="card" style="font-size:30px">${w}</div>`).join("")}</div><div class="ans reveal" id="a${k}" style="font-size:24px">${c.fix}</div></div>`).join("")}`},
+ surgery:()=>{const s=L.surg;return `<h2>${s.h}</h2><div class="grid2" style="height:auto">
+   ${s.tasks.map((t,k)=>`<div class="paper"><div class="lbl">${t.lbl}</div><p class="mid" style="margin:0 0 10px">${t.p}</p><div class="ans" id="t${k}">${t.lines.map(x=>`<div>${x}</div>`).join("")}</div></div>`).join("")}</div>
+   <div style="margin-top:18px"><button class="cta" id="rvb">Show answers</button></div>`},
+ rounds:()=>`<div class="round"><div class="rq"><div class="n" id="rn"></div><div class="s" id="rs"></div><div class="cue" id="rc"></div>
+   <div class="dots" id="dots">${L.rounds.items.map((_,k)=>`<button data-k="${k}" aria-label="Round ${k+1}">${k+1}</button>`).join("")}</div></div>
+   <div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="paper"><div class="lbl">On your whiteboard</div><p class="big" style="margin:0">${L.rounds.board}</p></div>
+   <div class="paper reveal" id="ra"><div class="lbl">Answer</div><p class="big" style="margin:0" id="rat"></p></div><button class="cta" id="rvb">Show answer</button></div></div>`,
+ youdo:st=>{const y=L.you[st.k];return `<div class="yd"><div style="display:flex;flex-direction:column;gap:16px"><h2>Your turn: <b>${y.head}</b></h2>
+   <p class="big" style="margin:0">${y.task}</p>
+   <div class="routes"><div class="route"><div class="mk dome"></div><div><b>Dome</b>${y.dome}</div></div>
+   <div class="route"><div class="mk surface"></div><div><b>Surface</b>${y.surface}</div></div>
+   <div class="route"><div class="mk orbit"></div><div><b>Orbit</b>${y.orbit}</div></div></div></div>
+   <div class="book"><div class="bh">${y.book||"English book"}</div><div class="ln"><b>${y.head}</b></div><div class="ln gh">Example: ${y.ex}</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>`},
+ upgrade:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px"><h2>Upgrade <b>my sentence</b></h2>
+   <p class="big" style="margin:0">Rewrite your sentence underneath. Use as many tools as you can, then tick them.</p>
+   <div class="paper mid">${L.upg.ticks.map(t=>`<div>☐ ${t}</div>`).join("")}</div></div>
+   <div class="book"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.upg.before}</div><div class="ln"><b>Upgraded</b></div>
+   <div class="ln gh">${L.upg.after}</div><div class="ln"></div></div></div>`,
+ wrap:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:20px"><h2>Mission <b>debrief</b></h2>
+   <p class="big" style="margin:0">Compare your Start and End scores. Did your score go up?</p>
+   <p class="mid" style="margin:0;color:#9fb0e6">${L.wrap}</p></div>${SC}</div>`
+};
+function render(){
+  const st=S[i]; rv=0;
+  $("#part").textContent=st.part;
+  $("#track").innerHTML=S.map((_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join("");
+  setTimer(st.time*60,false);
+  main.innerHTML=R[st.t](st);
+  $("#notes").innerHTML=`<h3>${L.notes[i].h}</h3>${L.notes[i].b}`;
+  bind(st);
+}
+function bind(st){
+  const b=$("#rvb");
+  if(st.t==="tx"){const spans=[...main.querySelectorAll(".f")],fs=L.tx[st.k].parts.filter(Array.isArray);
+    b.onclick=()=>{if(rv>=fs.length)return;spans[rv].outerHTML=fault(fs[rv],true);rv++;$("#sc").textContent=rv+"/5";
+      $("#fl").children[rv-1].classList.add("on");if(rv===fs.length)b.textContent="All 5 found";};}
+  if(st.t==="rule"){b.onclick=()=>{if(!rv){$("#strong").classList.add("on");rv=1;if($("#more"))b.textContent="Show more";else b.hidden=true;}else{$("#more").classList.add("on");b.hidden=true;}};}
+  if(st.t==="human"){main.querySelectorAll("[data-r]").forEach(btn=>btn.onclick=()=>{const k=+btn.dataset.r,c=L.human.rounds[k],box=$("#c"+k),cs=[...box.children];
+    Object.entries(c.rep||{}).forEach(([n,w])=>{cs[n].textContent=w;cs[n].classList.add("cap");});
+    (c.ins||[]).slice().sort((a,b)=>b[0]-a[0]).forEach(([n,p])=>{const d=document.createElement("div");d.className="card cap";d.textContent=p;
+      if(n<0)box.prepend(d);else cs[n].after(d);});
+    $("#a"+k).classList.add("on");btn.hidden=true;});}
+  if(st.t==="surgery"){b.onclick=()=>{L.surg.tasks.forEach((t,k)=>$("#t"+k).innerHTML=t.ans.map(x=>`<div>${x}</div>`).join(""));b.hidden=true;};}
+  if(st.t==="rounds"){const it=L.rounds.items,show=k=>{const r=it[k];$("#rn").textContent=`Round ${k+1} of ${it.length}`;$("#rs").innerHTML=r.s;$("#rc").textContent=r.cue;
+      $("#rat").innerHTML=r.a;$("#ra").classList.remove("on");b.hidden=false;[...$("#dots").children].forEach((d,j)=>d.classList.toggle("now",j===k));};
+    show(0);$("#dots").onclick=e=>{const d=e.target.closest("button");if(d)show(+d.dataset.k);};
+    b.onclick=()=>{$("#ra").classList.add("on");b.hidden=true;};}
+}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function setTimer(s){clearInterval(timer.id);timer.left=s;timer.run=false;$("#clock").textContent=fmt(s);$("#clock").classList.remove("done");}
+function toggleTimer(){if(timer.run){clearInterval(timer.id);timer.run=false;return;}if(timer.left<=0)timer.left=S[i].time*60;timer.run=true;
+  timer.id=setInterval(()=>{timer.left--;$("#clock").textContent=fmt(Math.max(0,timer.left));if(timer.left<=0){clearInterval(timer.id);timer.run=false;$("#clock").classList.add("done");}},1000);}
+function go(d){const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
+$("#next").onclick=()=>go(1);$("#back").onclick=()=>go(-1);
+$("#nbtn").onclick=()=>$("#notes").hidden=!$("#notes").hidden;$("#tbtn").onclick=toggleTimer;$("#clock").onclick=toggleTimer;
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(1);}else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key==="n"||e.key==="N")$("#nbtn").click();else if(e.key==="t"||e.key==="T")toggleTimer();});
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`scale(${s})`;}
+addEventListener("resize",fit);fit();
+render();
+}
+
+</script>
+</body>
+</html>
