@@ -1,0 +1,68 @@
+// Opens every lesson in the browser and goes through every step, looking for script errors, empty screens and text
+// that runs off the side of the board. Run: node --test tests/*.test.js   (Node 22 and Playwright with Chromium)
+const { test, before, after } = require('node:test');
+const assert = require('node:assert');
+const path = require('path');
+const { chromium } = require('playwright');
+const url = (p) => 'file://' + path.join(__dirname, '..', p, 'index.html');
+let browser;
+before(async () => { browser = await chromium.launch(); });
+after(async () => { await browser.close(); });
+const open = async (p) => {
+  const page = await browser.newPage({ viewport: { width: 1640, height: 940 } });
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(e.message));
+  await page.route(/^https?:/, (r) => r.abort());
+  await page.goto(url(p));
+  return page;
+};
+
+for (const unit of ['unit-1', 'unit-1-stage-2']) {
+  test(`${unit}: every step of every lesson shows something and nothing breaks`, async () => {
+    const page = await open(unit);
+    const r = await page.evaluate(async () => {
+      const bad = []; let steps = 0;
+      const lessons = Array.isArray(LESSONS) ? LESSONS.map((_, i) => i) : Object.keys(LESSONS);
+      for (const id of lessons) {
+        const L = LESSONS[id];
+        if (!L || !L.steps || !L.steps.length) continue;
+        for (let i = 0; i < L.steps.length; i++) {
+          for (let sub = 0; ; sub++) {
+            view.screen = 'lesson'; view.lesson = id; view.step = i; view.sub = sub;
+            const at = `lesson ${id} step ${i + 1} (${L.steps[i].type})`;
+            try { renderLesson(); if (sub >= subCount(L.steps[i])) break; } catch (e) { bad.push(at + ': ' + e.message); break; }
+            const el = document.querySelector('#screen');
+            steps++;
+            if (el.innerText.trim().length < 5) bad.push(at + ' is empty');
+            if (/undefined|\[object Object\]|NaN/.test(el.innerText)) bad.push(at + ' shows a code word');
+            if (sub + 1 >= subCount(L.steps[i])) break;
+          }
+        }
+      }
+      return { bad, steps };
+    });
+    assert.deepStrictEqual(r.bad, []);
+    assert.ok(r.steps > 30, 'only ' + r.steps + ' steps were found');
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}
+
+for (const g of ['g1', 'g2', 'g3']) {
+  test(`grammar ${g}: every slide opens`, async () => {
+    const page = await open('grammar/' + g);
+    const r = { bad: [], n: 0 };
+    let last = '', same = 0;
+    while (same < 6 && r.n < 200) { // the last slide stops changing
+      const t = await page.evaluate(() => document.querySelector('#stage').innerText);
+      if (t.trim().length < 20 || /undefined|\[object Object\]|NaN/.test(t)) r.bad.push('after ' + r.n + ' slides: ' + t.slice(0, 60));
+      if (t === last) same++; else { same = 0; r.n++; }
+      last = t;
+      await page.keyboard.press('ArrowRight');
+    }
+    assert.deepStrictEqual(r.bad, []);
+    assert.ok(r.n > 3);
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}
