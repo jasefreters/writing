@@ -66,3 +66,29 @@ for (const g of ['g1', 'g2', 'g3']) {
     await page.close();
   });
 }
+
+// Taps every lesson tile on the menu, as a teacher would, in a browser with nothing saved. Catches a lesson that is
+// built but still locked on the menu. Lessons 6 to 12 are opened once for each vote path.
+for (const unit of ['unit-1', 'unit-1-stage-2']) {
+  for (const path of ['crater', 'rover']) {
+    test(`${unit}: every menu tile opens its lesson (${path} path, nothing saved)`, async () => {
+      const page = await open(unit);
+      const shut = [];
+      for (let n = 1; n <= 12; n++) {
+        await page.evaluate(() => localStorage.clear());
+        await page.reload();
+        const tile = page.locator(`#screen .tile[data-lesson="${n}"]`);
+        if (await tile.count() !== 1) { shut.push(n + ': no tile'); continue; }
+        if (await tile.getAttribute('aria-disabled') === 'true') { shut.push(n + ': locked'); continue; }
+        await tile.click();
+        const pick = page.locator(`#screen .pick button[data-b="${path}"]`);
+        if (await pick.count()) await pick.click();
+        const st = await page.evaluate(() => ({ screen: view.screen, lesson: String(view.lesson), text: document.querySelector('#screen').innerText.trim().length }));
+        if (st.screen !== 'lesson' || st.lesson !== String(n) || st.text < 5) shut.push(n + ': did not open (' + JSON.stringify(st) + ')');
+      }
+      assert.deepStrictEqual(shut, []);
+      assert.deepStrictEqual(page.errors, []);
+      await page.close();
+    });
+  }
+}
