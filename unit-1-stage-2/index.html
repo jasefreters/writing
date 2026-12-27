@@ -390,8 +390,6 @@ textarea.ideas::placeholder{color:#a59b8a}
 .fc .starter{font-size:28px;font-weight:800;background:#e3e6f2;border-radius:14px;padding:14px 18px}
 .fc .where{margin-top:auto;font-size:20px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
 .first .later{font-size:24px;font-weight:800;color:var(--apricot)}
-.revisit{background:#fbe7a6;border-radius:12px;padding:8px 12px;font-size:19px;font-weight:700;line-height:1.35;color:var(--ink)}
-.revisit b{color:var(--rust)}
 
 /* ---------- restored from v1: columns, read ---------- */
 .small{font-size:17px;font-weight:700;color:var(--ink-soft)}
@@ -412,7 +410,6 @@ textarea.ideas::placeholder{color:#a59b8a}
 .col.surface .starter{background:#f7e3dc}
 .col.orbit .starter{background:#e3e6f2}
 .col .where{margin-top:auto;font-size:18px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
-.draw{border:3px dashed var(--line);border-radius:16px;height:110px;display:grid;place-items:center;color:#a59b8a;font-weight:800;font-size:20px}
 .read{position:absolute;inset:0;display:grid;grid-template-columns:1fr 430px;gap:24px}
 .page{padding:28px 40px 24px;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
 .page .ph{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -518,20 +515,36 @@ body.portrait .cards{grid-template-columns:1fr!important;position:relative;inset
 .yt{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;gap:14px}
 .yt .head{display:flex;align-items:center;gap:20px}
 .yt .head h2{font-family:var(--display);font-size:50px;color:var(--paper);line-height:1}
-.yt .head .wedid{flex:1;display:flex;align-items:center;gap:12px;background:#26325c;border-radius:16px;padding:10px 16px;min-width:0}
-.yt .head .wedid .t{font-size:18px;font-weight:700;color:#e8ebf6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.yt .head .wedid b{color:var(--apricot);white-space:nowrap;font-size:18px}
-.yt .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:20px;min-height:0}
-.yt .col .cb{gap:12px}
+.yt .head .sli{flex:1;font-size:21px;font-weight:700;color:var(--apricot);line-height:1.3}
+.yt .cols{display:grid;grid-template-columns:1fr 1.35fr;gap:20px;min-height:0}
+.yt .cols.open{grid-template-columns:.85fr 1.2fr .8fr;gap:16px}
+.yt .col .ch{padding:12px 24px}
+.yt .col .ch h3{font-size:32px;white-space:nowrap}
+.yt .col .ch .route-mark{width:28px;height:28px}
+.yt .col .ch .where{margin:0 0 0 auto;font-size:18px;color:inherit;text-align:right;display:inline-flex;gap:2px 16px;flex-wrap:wrap;justify-content:flex-end}
+.yt .col .ch .where span:not(.route-mark){display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.yt .col .ch .where .route-mark{width:16px;height:16px;border-width:2px}
+.yt .col .cb{padding:18px 24px;gap:16px}
+.yt .col .can{font-size:20px;font-weight:700;color:var(--ink-soft);display:flex;flex-direction:column;gap:4px;padding-bottom:14px}
+.yt .col .can > div{display:flex;gap:10px;align-items:flex-start}
+.yt .col .can .route-mark,.yt .oo .route-mark{flex:none;width:18px;height:18px;margin-top:4px;border-width:0}
+.yt .col .task{font-size:26px;font-weight:900;line-height:1.3}
+.yt .steps{gap:8px;line-height:1.35}
+.yt .oo{display:flex;gap:10px;font-size:23px;font-weight:700;line-height:1.35}
+.yt .oo .route-mark{margin-top:6px}
+.yt .help{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.yt .help button{border:2px solid var(--night);background:none;color:var(--night);border-radius:12px;padding:9px 18px;font:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.yt .help button[aria-expanded="true"]{background:var(--night);color:var(--paper)}
+.yt .cols.open .steps,.yt .cols.open .oo{font-size:20px}
+.yt .cols.open .task{font-size:23px}
+.yt .cols.open .starter{font-size:22px}
+.yt .cols.open .can{font-size:18px}
+.yt .cols.open .cb{gap:11px;padding:14px 20px}
+.yt .cols.open .bank .chip{font-size:19px}
+.yt .cols.open .help button{font-size:17px;padding:7px 12px}
+.yt .cols.open .ch .where{font-size:16px}
+.yt .cols.open .ch h3{font-size:28px}
 .steps{margin:0;padding-left:28px;font-size:23px;font-weight:700;line-height:1.4;display:flex;flex-direction:column;gap:4px}
-.wagoll{border:0;text-align:left;background:#e3e6f2;border-radius:14px;padding:12px 16px;font:inherit;color:var(--ink);font-size:20px;line-height:1.45}
-.wagoll .lab{display:flex;justify-content:space-between;font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--night);margin-bottom:4px}
-.wagoll .body{display:none}
-.wagoll.open .body{display:block}
-.wagoll .body em{font-style:normal;background:#fbe7a6;border-radius:6px;padding:0 3px}
-.wagoll .tags{display:none;margin-top:8px;gap:6px;flex-wrap:wrap}
-.wagoll.open .tags{display:flex}
-.wagoll .tags span{font-size:15px;font-weight:900;background:var(--night);color:var(--paper);border-radius:8px;padding:4px 8px}
 
 /* ---------- OPENERS ---------- */
 .count{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:linear-gradient(#0d1430 0%,#1b2440 55%,#6b2a1d 130%)}
@@ -749,50 +762,26 @@ body.portrait #dustbox{position:fixed}
 .fc .dex b{color:var(--teal-ink)}
 .fc{gap:12px}
 .first .later .bs{color:var(--paper)}
-.yt.v3 .head .allwrite{font-size:22px;font-weight:800;color:var(--apricot)}
-.yt.v3 .cols{grid-template-columns:0.95fr 1.25fr 0.72fr;gap:16px}
-.yt.v3 .col .ch{padding:12px 18px}
-.yt.v3 .col .ch h3{font-size:32px}
-.yt.v3 .col .ch .route-mark{width:28px;height:28px}
-.yt.v3 .col .cb{padding:14px 18px;gap:10px}
-.yt.v3 .col .can{font-size:19px;display:flex;flex-direction:column;gap:4px}
-.yt.v3 .col .can > div{display:flex;gap:8px;align-items:flex-start}
-.yt.v3 .col .can .route-mark{flex:none;width:18px;height:18px;margin-top:3px;border-width:0}
-.yt.v3 .revisit{font-size:17px;padding:6px 10px}
-.yt.v3 .col .task{font-size:21px;line-height:1.35}
-.yt.v3 .col .bank .chip{font-size:18px}
-.yt.v3 .col .starter{font-size:21px;padding:9px 14px}
-.yt.v3 .steps{font-size:19px;gap:2px;line-height:1.35}
-.yt.v3 .steps li.oo::marker{color:var(--night)}
-.yt.v3 .steps li.oo .route-mark{display:inline-block;width:14px;height:14px;border-width:0;margin-right:4px;vertical-align:-1px}
-.yt.v3 .steps li.oo b{color:var(--night)}
-.yt.v3 .draw{height:80px}
-.yt.v3 .wagoll{font-size:17px;padding:9px 14px}
-.yt.v3 .wagoll .lab{font-size:13px}
-.yt.v3 .col .where{font-size:16px;flex-wrap:wrap}
-.yt.v3 .col .where .wm{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
-.yt.v3 .col .where .route-mark{width:14px;height:14px;border-width:0}
-.remember{background:#e3f3f2;border-left:6px solid var(--teal);border-radius:10px;padding:6px 12px;font-size:17px;font-weight:700;line-height:1.35}
-.remember b{color:var(--teal-ink)}
-.tapstart{border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
-.tapstart .ts{display:none}
-.tapstart .tl{font-size:17px;font-weight:900;letter-spacing:.04em;color:var(--night)}
-.tapstart.open .ts{display:block}
-.tapstart.open .tl{display:none}
-.col.side{padding:16px 18px;gap:6px;overflow:auto}
-.col.side .sh{font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--rust);margin-top:6px}
-.col.side .sli{font-size:17px;font-weight:800;line-height:1.3;padding-bottom:10px;border-bottom:2px dotted var(--line)}
-.col.side .smove{font-family:var(--display);font-size:26px;line-height:1.1;margin:2px 0 4px}
-.col.side .fb{font-size:17px;font-weight:700;line-height:1.35;background:#fbe7a6;border-radius:10px;padding:6px 10px;margin-top:6px}
+.col.side{padding:18px 20px;gap:8px;overflow:auto;position:relative}
+.col.side[hidden]{display:none}
+.col.side .shut{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:12px;background:var(--paper-2);color:var(--ink);font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.col.side .sh{font-size:15px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);padding-right:50px;min-height:32px}
+.col.side .smove{font-family:var(--display);font-size:28px;line-height:1.1;margin:2px 0 4px}
+.col.side .wag{font-size:20px;line-height:1.5}
+.col.side .wag em{font-style:normal;background:#fbe7a6;border-radius:6px;padding:0 3px}
+.col.side .tags{display:flex;gap:6px;flex-wrap:wrap}
+.col.side .tags span{font-size:15px;font-weight:900;background:var(--night);color:var(--paper);border-radius:8px;padding:4px 8px}
+.col.side .fb{font-size:20px;font-weight:700;line-height:1.35;background:#fbe7a6;border-radius:10px;padding:10px 12px}
 .col.side .fb b{color:var(--rust);margin-right:4px}
-.col.side .fb span{font-size:14px;color:var(--ink-soft)}
+.col.side .fb span{font-size:16px;color:var(--ink-soft)}
+.col.side .ck{font-size:19px;margin-top:2px}
+.remember{background:#e3f3f2;border-left:6px solid var(--teal);border-radius:10px;padding:8px 12px;font-size:18px;font-weight:700;line-height:1.35;margin-top:6px}
+.remember b{color:var(--teal-ink)}
 .ck{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding:8px 10px;border-radius:12px;font-size:17px;line-height:1.3;font-weight:600;opacity:.75}
 .ck.on{background:#fbe7a6;font-weight:800;opacity:1}
 .ck .box{flex:none;width:24px;height:24px;border:3px solid var(--ink);border-radius:6px;margin-top:1px}
 .ck .tick{flex:none;width:24px;height:24px;border-radius:6px;background:var(--teal);color:var(--paper);display:grid;place-items:center;font-weight:900;font-size:15px}
 .ck .today{color:var(--rust);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.ck.sm{font-size:15px;padding:5px 8px;margin-top:4px}
-.ck.sm .box,.ck.sm .tick{width:20px;height:20px}
 /* genre card */
 .genre{position:absolute;inset:0;display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
 .genre .gl{padding:28px 32px;display:flex;flex-direction:column;gap:16px}
@@ -832,8 +821,6 @@ body.portrait .genre,body.portrait .taskcard{position:static;grid-template-colum
 .fc .ch{font-size:28px}
 .fc .ddraw{font-size:22px}
 .tg-left{overflow:auto}
-.yt.v3 .wagoll .lab{gap:14px}
-.yt.v3 .wagoll .lab .tg{flex:none}
 .genre .grow{font-size:29px}
 .genre .gl{gap:22px}
 .genre h2{font-size:54px}
@@ -1007,11 +994,9 @@ const LESSONS = {
      banks:[{h:"Noun groups",w:["green seedlings","tall vines","shiny trays","glass walls","misty sprinklers","red strawberries"]},{h:"Senses",w:["sweet","fresh","misty","shiny","humming","warm"]}],
      frame:"I can see / hear / smell ___ .", ph:"Type the class's sentences here..."},
    yourturn:{
-     orbit:{task:"Keep writing about the place you chose. Make it sound perfect.",
-       steps:["Name the place with a noun group.","Add what you see, hear and smell.","End with a hint that something is wrong."],
+     orbit:{task:"Write 3 sentences that make your place sound perfect.",
        starter:"My ___ is a ___, ___ ___.", wagoll:"pod", timer:10, where:"Draft Writing book"},
-     dome:{task:"Draw the base. Write one sentence about it.", bank:["dome","window","bed","plants","robot","food"], frame:"I can see a ___ ___.", draw:true, where:"Book 1, page 4"},
-     revisit:{orbit:"Read your first lines. Make one sentence more perfect with a move, then keep going.", dome:"Read your sentence. Add a word that tells what it looks like."}},
+     dome:{steps:["Read your sentence. Add a word that tells what it looks like.","Draw the base.","Write one sentence about it."], bank:["dome","window","bed","plants","robot","food"], frame:"I can see a ___ ___.", where:"Book 1, page 4"}},
    first:{prompt:"Pick one place at the base: the kitchen, the gym, the viewing deck or the rover garage. Make it sound perfect.",
      orbit:"Write 2 sentences.", ostarter:"The ___ at Waratah Base is ___.",
      dome:"Write 1 sentence.", dstarter:"I can see a ___.", dwhere:"Book 1, page 4"},
@@ -1048,10 +1033,8 @@ const LESSONS = {
      frame:"The brochure promised ___, but ___.", ph:"Type the class's reality paragraph here..."},
    yourturn:{
      orbit:{task:"Rewrite your perfect place from Lesson 1 as the reality.",
-       steps:["Set up the promise.","Knock it down with \"but\".","Show two details.","End with a reaction."],
        starter:"The brochure promised ___, but ___.", wagoll:"podReal", timer:10, where:"Draft Writing book"},
-     dome:{task:"Write what the brochure said, then what was real. Draw it.", bank:["no window","no food","dust","small room","broken water machine"], frame:"The brochure said ___, but ___.", draw:true, where:"Book 1, page 5"},
-     revisit:{orbit:"Read your first lines. Add the promise and the twist, then show two details and a reaction.", dome:"Read your sentence. Add what the brochure said."}},
+     dome:{steps:["Read your sentence.","Write what the brochure said, then what was real.","Draw it."], bank:["no window","no food","dust","small room","broken water machine"], frame:"The brochure said ___, but ___.", where:"Book 1, page 5"}},
    first:{prompt:"Look at your perfect place from Lesson 1. The crew have landed. What is it really like?",
      orbit:"Write 2 sentences.", ostarter:"When I got to the ___, it was ___.",
      dome:"Write 1 sentence.", dstarter:"It was really ___.", dwhere:"Book 1, page 5"},
@@ -1094,11 +1077,9 @@ const LESSONS = {
      noName:true, banks:[{h:"Strengths",w:["brave","patient","clever","kind","funny","careful"]},{h:"Flaws",w:["bossy","messy","scared of the dark","impatient","forgetful","shy"]}],
      frame:"When ___, she / he / they ___.", ph:"Type the class's two show sentences here..."},
    yourturn:{
-     orbit:{task:"Keep building your crew member from First lines. Use a made-up name, not anyone in our class.",
-       steps:["Fill in the profile card (Book 1, page 6).","Write one action that shows a strength.","Write one action that shows a flaw.","Give them a hidden side that surprises us."],
+     orbit:{task:"Keep building your crew member. Use a made-up name, not anyone in our class.",
        starter:"When ___, ___ ___.", wagoll:"remy", timer:10, where:"Book 1, page 6 · Draft Writing book"},
-     dome:{task:"Draw your crew member. Circle one word. Write about them.", bank:["brave","funny","shy","kind","clever","scared","bossy","messy"], frame:"My crew member is ___. They ___.", draw:true, where:"Book 1, page 6"},
-     revisit:{orbit:"Read your first lines. Find a telling word and change it into an action, then keep going.", dome:"Read your sentence. Add one thing your crew member does."}},
+     dome:{steps:["Draw your crew member.","Circle one word.","Write who they are and one thing they do."], bank:["brave","funny","shy","kind","clever","scared","bossy","messy"], frame:"My crew member is ___. They ___.", where:"Book 1, page 6"}},
    first:{prompt:"A new crew member is stepping out of the rover at Waratah Base. Invent them. Use a made-up name.",
      orbit:"Write 2 sentences.", ostarter:"___ stepped out of the rover and ___.",
      dome:"Write 1 sentence.", dstarter:"My crew member is ___.", dwhere:"Book 1, page 6"},
@@ -1252,11 +1233,9 @@ const LESSONS_456 = {
      banks:[{h:"Instead of went",w:["crept","squeezed","knelt","scrambled","hurried"]},{h:"Instead of got, did or said",w:["grabbed","yanked","unscrewed","scrubbed","groaned","muttered","whispered"]}],
      frame:"Leo ___ to the recycler and ___ the ___.", ph:"Type the class's sentences here..."},
    yourturn:{
-     orbit:{task:"Go back to your first lines, then keep writing your crew member's first job.",
-       steps:["Circle every went, got, did and said.","Swap each one for a precise verb.","Write 3 more sentences about the job.","Use a saying or thinking verb that shows a feeling."],
+     orbit:{task:"Keep writing your crew member's first job.",
        starter:"At 6 am, ___ crept ___.", wagoll:"leoFix", timer:10, where:"Draft Writing book"},
-     dome:{task:"Circle the better doing word. Then write about your crew member.", bank:["ran","crept","jumped","grabbed","fixed","pushed"], frame:"My crew member ___ to the ___.", draw:false, where:"Book 1, page 7"},
-     revisit:{orbit:"Read your first lines. Swap every lazy verb, then keep going.", dome:"Read your sentence. Swap went for a better word."}},
+     dome:{steps:["Circle the better doing word.","Swap went in your sentence for a better word.","Write about your crew member."], bank:["ran","crept","jumped","grabbed","fixed","pushed"], frame:"My crew member ___ to the ___.", where:"Book 1, page 7"}},
    first:{prompt:"It's Sol 3. Your crew member has to get from the bunk room to the recycler room before breakfast. How do they get there? What do they do?",
      orbit:"Write 2 sentences.", ostarter:"At 6 am, ___ ___ to the recycler room.",
      dome:"Write 1 sentence.", dstarter:"My crew member went to the ___.", dwhere:"Book 1, page 7"},
@@ -1295,11 +1274,9 @@ const LESSONS_456 = {
      banks:[{h:"Reasons",w:["water","ice","parts","pump","closer","safer","glowing","old"]},{h:"Polite words",w:["Dear","please","thank you","vote","but","From"]}],
      frame:"Dear Dr Okafor, we vote for the ___. The ___ is ___, but the ___ is ___. From ___", ph:"Type the class's message here..."},
    yourturn:{
-     orbit:{task:"Write a polite message to Mission Control. Then get back to your story.",
-       steps:["Start with a greeting and your vote.","Compare both choices with but.","Add a reason with and, then sign off.","Now say it as a quick line to a friend. What changed?"],
+     orbit:{task:"Write a polite message to Mission Control, then get back to your story.",
        starter:"Dear Dr Okafor, we vote for the ___.", wagoll:"nursery", timer:10, where:"Draft Writing book"},
-     dome:{task:"Circle crater or rover. Write why. Draw what your crew member packs.", bank:["water","parts","safe","close","fast"], frame:"I pick the ___. It has ___ and ___.", draw:true, where:"Book 1, page 8"},
-     revisit:{orbit:"Read your first lines. Turn them into a polite message that compares both choices with but.", dome:"Read your sentence. Add what it has."}},
+     dome:{steps:["Circle crater or rover.","Write why. Say what it has.","Draw what your crew member packs."], bank:["water","parts","safe","close","fast"], frame:"I pick the ___. It has ___ and ___.", where:"Book 1, page 8"}},
    first:{prompt:"Crater or rover? Before we talk, what would you choose, and why?",
      orbit:"Write 2 sentences.", ostarter:"I would pick the ___. It has ___.",
      dome:"Write 1 sentence.", dstarter:"I pick the ___.", ddraw:"Then draw what the crew will find there.", dwhere:"Book 1, page 8"},
@@ -1339,10 +1316,8 @@ const LESSONS_456 = {
      frame:"___ saw ___, ___ and ___.", ph:"Type the class's three sentences here..."},
    yourturn:{
      orbit:{task:"Keep writing your crew member's solo task.",
-       steps:["Describe the place with noun groups.","Add a list of three, with commas.","Use a precise verb (Lesson 4).","Stop at the moment something changes."],
        starter:"___ saw ___, ___ and ___.", wagoll:"remySolo", timer:10, where:"Draft Writing book"},
-     dome:{task:"Write what your crew member saw. Draw it.", bank:["rocks","ice","dust","panels","a robot","a light"], frame:"___ saw ___ and ___.", draw:true, where:"Book 2, page 5"},
-     revisit:{orbit:"Read your first lines. Add a noun group and a list of three, then keep going.", dome:"Read your sentence. Add one more thing they saw."}},
+     dome:{steps:["Read your sentence.","Add one more thing they saw.","Draw it."], bank:["rocks","ice","dust","panels","a robot","a light"], frame:"___ saw ___ and ___.", where:"Book 2, page 5"}},
    first:{prompt:"Your crew member sets off alone on a job: checking the solar panels, a night shift in the greenhouse, a trip to the rover garage, or your own idea. Introduce them.",
      orbit:"Write 2 sentences.", ostarter:"___ pulled on ___ suit and ___.",
      dome:"Write 1 sentence.", dstarter:"___ is going to the ___.", dwhere:"Book 2, page 5"},
@@ -1421,11 +1396,9 @@ const LESSONS_789 = {
      banks:[{h:"Time words",w:["First","Then","Suddenly","Next","After that","In the end"]}],
      frame:"The reader thinks ___, but really ___.", ph:"Our twist in one sentence: the reader thinks..., but really..."},
    yourturn:{
-     orbit:{task:"Plan your own story in four parts, in your Draft Writing book.",
-       steps:["Beginning: who, where, and what the reader expects.","Problem, then a false clue that points the wrong way.","The twist, then the ending.","Start each part with a time word."],
+     orbit:{task:"Plan your own story.",
        starter:"The reader thinks ___, but really ___.", wagoll:"remyPlan", timer:10, where:"Draft Writing book"},
-     dome:{task:"Draw three pictures: the start, the surprise and the end.", bank:["night","noise","light","robot","ice","friend"], frame:"It was not a ___, it was a ___!", draw:true, where:"Book 2, page 7"},
-     revisit:{orbit:"Read your twist idea. Would it really surprise a reader? Make it trickier, then plan.", dome:"Read your sentence. Draw it in box 2, then draw the start and the end."}},
+     dome:{steps:["Read your sentence.","Draw it in box 2.","Draw the start and the end."], bank:["night","noise","light","robot","ice","friend"], frame:"It was not a ___, it was a ___!", where:"Book 2, page 7"}},
    first:{prompt:"Think about your crew member's solo task from Lesson 6. What will the reader expect to happen? What is really going on?",
      orbit:"Write 2 sentences.", ostarter:"The reader will think ___. But really ___.",
      dome:"Write 1 sentence.", dstarter:"It was not a ___, it was a ___!", ddraw:"Then draw it in box 2.", dwhere:"Book 2, page 7"},
@@ -1469,10 +1442,8 @@ const LESSONS_789 = {
      frame:"At ___, the ___ was ___. ___ was ___.", ph:"Type the class's opening here..."},
    yourturn:{
      orbit:{task:"Write your opening paragraph from your plan.",
-       steps:["Start with when, where and who.","End with something the reader will expect.","Write a second opening that starts with talking.","Choose the better one and say why."],
        starter:"At ___, the ___ ___.", wagoll:"remyOpen", timer:10, where:"Draft Writing book"},
-     dome:{task:"Write 2 sentences: when, where and who. Draw your crew member there.", bank:["morning","night","dome","greenhouse","solar panels","rover"], frame:"It is ___. ___ is in the ___.", draw:true, where:"Book 2, page 8"},
-     revisit:{orbit:"Read your first lines. Add a time, a place and who is there, then finish the paragraph.", dome:"Read your sentence. Did you say when and where?"}},
+     dome:{steps:["Read your sentence.","Write 2 sentences: when, where and who.","Draw your crew member there."], bank:["morning","night","dome","greenhouse","solar panels","rover"], frame:"It is ___. ___ is in the ___.", where:"Book 2, page 8"}},
    first:{prompt:"Look at your plan from Lesson 7. Write the first lines of your story. Just start.",
      orbit:"Write 2 sentences.", ostarter:"At ___, ___.",
      dome:"Write 1 sentence.", dstarter:"At ___, ___ is in the ___.", ddraw:"Then draw where your crew member is.", dwhere:"Book 2, page 8"},
@@ -1516,10 +1487,8 @@ const LESSONS_789 = {
      frame:"Then ___. ___! It was not a ___, it was ___!", ph:"Type the class's build-up and twist here..."},
    yourturn:{
      orbit:{task:"Write your build-up and twist paragraphs.",
-       steps:["Start the build-up with a time word.","Add setting details and a sound word.","Add your false clue from your plan.","Reveal the surprise."],
        starter:"Then, ___.", wagoll:"remyTwist", timer:10, where:"Draft Writing book"},
-     dome:{task:"Write 2 sentences: what you saw and what it really was. Draw it.", bank:["light","noise","alien","robot","ice","friend"], frame:"I saw a ___. It was not a ___, it was a ___!", draw:true, where:"Book 2, page 9"},
-     revisit:{orbit:"Read your first lines. Slow them down with a setting detail and a sound word, then keep going.", dome:"Read your sentence. Now write what it really was."}},
+     dome:{steps:["Read your sentence.","Write 2 sentences: what you saw and what it really was.","Draw it."], bank:["light","noise","alien","robot","ice","friend"], frame:"I saw a ___. It was not a ___, it was a ___!", where:"Book 2, page 9"}},
    first:{prompt:"Your crew member hears or sees something strange. What is it? Don't tell the reader what it really is yet!",
      orbit:"Write 2 sentences.", ostarter:"Then ___ heard ___.",
      dome:"Write 1 sentence.", dstarter:"I saw a ___.", dwhere:"Book 2, page 9"},
@@ -1612,10 +1581,8 @@ const LESSONS_1012 = {
      frame:"In the end, ___. ___ ___ and ___.", ph:"Type the class's ending here..."},
    yourturn:{
      orbit:{task:"Write your ending, then check your whole story.",
-       steps:["Solve the problem, starting with a time word.","Show how your crew member feels with an action.","Link back to your opening.","Tick the story checklist and make two changes."],
        starter:"In the end, ___.", wagoll:"remyEnd", timer:22, where:"Draft Writing book"},
-     dome:{task:"Write 2 sentences: how your story ends and how your crew member feels. Then tick the checklist with a helper.", bank:["happy","proud","safe","brave","fixed","friend"], frame:"In the end, ___. Now ___ feels ___.", draw:false, where:"Book 2, page 10"},
-     revisit:{orbit:"Read your first lines. Is the problem solved? Add how your crew member feels, then finish the ending.", dome:"Read your sentence. Add how your crew member feels."}},
+     dome:{steps:["Read your sentence.","Write 2 sentences: how your story ends and how your crew member feels.","Tick the checklist with a helper."], bank:["happy","proud","safe","brave","fixed","friend"], frame:"In the end, ___. Now ___ feels ___.", where:"Book 2, page 10"}},
    first:{prompt:"How does your story end? How is the problem fixed, and how does your crew member feel now?",
      orbit:"Write 2 sentences.", ostarter:"In the end, ___.",
      dome:"Write 1 sentence.", dstarter:"In the end, ___.", dwhere:"Book 2, page 10"},
@@ -1659,11 +1626,9 @@ const LESSONS_1012 = {
      banks:[{h:"Capitals",w:["Waratah Base","Mars","DUST","Dr Okafor","Sol"]},{h:"Check",w:["capital letter","full stop","list comma","title"]}],
      frame:"Title: ___. At ___, the ___ ___.", ph:"Type our edited opening and title here..."},
    yourturn:{
-     orbit:{task:"Publish your story: a good copy, a title and a teaser.",
-       steps:["Edit with the checklist in Book 2, page 11.","Copy your whole story out in your neatest handwriting.","Write a title and a one-line teaser that hooks the reader.","Whisper-read it: pause at full stops."],
+     orbit:{task:"Publish your story.",
        starter:"Title: ___. Teaser: ___.", wagoll:"remyPub", timer:22, where:"Draft Writing book"},
-     dome:{task:"Check with a helper. Copy your story neatly. Draw your cover.", bank:["capital","full stop","name","title","cover"], frame:"My story is called ___.", draw:true, where:"Book 2, page 11"},
-     revisit:{orbit:"Read your title and first sentence. Is every capital and full stop right? Then keep copying.", dome:"Read your title. Does it start with a capital letter?"}},
+     dome:{steps:["Check capitals and full stops with a helper.","Copy your story neatly.","Draw your cover."], bank:["capital","full stop","name","title","cover"], frame:"My story is called ___.", where:"Book 2, page 11"}},
    first:{prompt:"Start your good copy in your neatest handwriting. Write your title, then your first sentence with every capital and full stop right.",
      orbit:"Write a title and 2 sentences.", ostarter:"At ___, ___",
      dome:"Write a title and 1 sentence.", dstarter:"My story is called ___.", dwhere:"Book 2, page 11"},
@@ -1709,10 +1674,8 @@ const LESSONS_1012 = {
      frame:"I liked how you ___. Next time, try ___.", ph:"Type what we liked and our helpful comment here..."},
    yourturn:{
      orbit:{task:"Read your story to your crew. Give feedback to every speaker.",
-       steps:["Read your title and teaser, then your story.","Look up, use expression and pause before the twist.","Give each speaker one helpful comment on a slip.","Reply to one comment about your story."],
        starter:"I liked how you ___. Next time, try ___.", wagoll:"remyRead", where:"Book 2, page 12"},
-     dome:{task:"Read your story to your crew. Fill in \"I liked\" for each speaker.", bank:["twist","voice","pause","ending","picture"], frame:"I liked ___.", draw:false, where:"Book 2, page 12"},
-     revisit:{orbit:"Read your introduction from First lines. Then mark your twist with / and // before you read.", dome:"Read your introduction. Then point to your twist before you read."}},
+     dome:{steps:["Read your introduction. Point to your twist.","Read your story to your crew.","Fill in \"I liked\" for each speaker."], bank:["twist","voice","pause","ending","picture"], frame:"I liked ___.", where:"Book 2, page 12"}},
    first:{prompt:"How will you introduce your story to the audience? Tell them the title and give them a reason to listen.",
      orbit:"Write 2 sentences.", ostarter:"My story is called ___. Listen for ___.",
      dome:"Write 1 sentence.", dstarter:"My story is called ___.", dwhere:"Book 2, page 12"},
@@ -1751,46 +1714,46 @@ const TASK_CARD = {
 };
 /* Per-lesson changes. surf: Surface and Orbit panel. dfirst: Dome First lines support. remember: an earlier move (item 8). today: checklist points to highlight. fade: starter on tap (item 10). */
 const AUDIT = {
- 1:{shared:["Name the place with a noun group.","Add what you see, hear and smell.","Write 3 sentences."], orbitOnly:["End with a hint that something is wrong."],
+ 1:{shared:["Read your first lines. Make one sentence more perfect.","Name the place with a noun group.","Add what you see, hear and smell."], orbitOnly:["End with a hint that something is wrong."],
     dfirst:{bank:["🪟 window","🛏️ bed","🌱 plants","🤖 robot","🍎 food","🏊 pool"], ex:"I can see a big blue pool."},
     check:"If the check shows a student chose A, B or D, they need noun groups again: add a noun-and-picture bank to their First lines next lesson. Anyone who wrote the hint on their own could try Orbit in Lesson 2."},
- 2:{shared:["Set up the promise.","Knock it down with \"but\".","Show two details."], orbitOnly:["End with a reaction that shows how you feel."],
+ 2:{shared:["Read your first lines. Add the promise.","Knock it down with \"but\".","Show two details."], orbitOnly:["End with a reaction that shows how you feel."],
     dfirst:{bank:["🌫️ dusty","🔧 broken","📦 small","🌑 dark","🥶 cold","🫙 empty"], ex:"It was really dark."},
     check:"If the check shows a student can't set up a promise and knock it down, give them the Dome frame (The brochure said ___, but ___) for Lesson 3's First lines. If most of a group got it wrong, re-read one Episode 1 twist with them in Lesson 3's guided time."},
- 3:{shared:["Fill in the profile card (Book 1, page 6).","Write one action that shows a strength.","Write one action that shows a flaw."], orbitOnly:["Give them a hidden side that surprises us."], swhere:"Book 1, page 6 · Draft Writing book",
+ 3:{shared:["Read your first lines. Change one telling word into an action.","Fill in the profile card.","Write one action that shows a strength.","Write one action that shows a flaw."], orbitOnly:["Give them a hidden side that surprises us."], swhere:"Book 1, page 6 · Draft Writing book",
     dfirst:{bank:["💪 brave","😄 funny","🙈 shy","💛 kind","🧠 clever","📣 bossy"], ex:"My crew member is a shy boy called Kai."},
     check:"If the check shows a student still tells (\"was nervous\"), sit with them in Lesson 4's First lines and turn one telling word into an action together. Students who showed a hidden side without help are ready for Orbit work."},
- 4:{shared:["Circle every went, got, did and said.","Swap each one for a precise verb.","Write 3 more sentences about the job."], orbitOnly:["Use a saying or thinking verb that shows a feeling."],
+ 4:{shared:["Read your first lines. Circle every went, got, did and said.","Swap each one for a precise verb.","Write 3 more sentences about the job."], orbitOnly:["Use a saying or thinking verb that shows a feeling."],
     dfirst:{bank:["⛽ pump","🍳 kitchen","🚪 airlock","🚙 garage","🛏️ bunk","🛢️ tank"], ex:"My crew member went to the airlock."},
     check:"If the check shows a student chose went, did or got, give them the verb bank on their desk in Lesson 5 and Lesson 6. If a whole route struggled, act out three verbs with that group before Lesson 6's First lines."},
- 5:{shared:["Start with a greeting and your vote.","Compare both choices with but.","Sign off.","Then write 2 sentences: your crew member packs for the trip."], orbitOnly:["Add a reason with and, then say the same idea as a quick line to a friend."],
+ 5:{shared:["Read your first lines. Add a greeting and your vote.","Compare both choices with but, then sign off.","Write 2 story sentences: your crew member packs for the trip."], orbitOnly:["Add a reason with and. Then say it as a quick line to a friend."],
     dfirst:{bank:["🕳️ crater","🚙 rover","💧 water","⚙️ parts"], ex:"I pick the red team."},
     check:"If the check shows a student chose a casual line, they need the polite message frame again. Pair them with a Surface or Orbit partner to read their message aloud before Lesson 6."},
- 6:{shared:["Describe the place with noun groups.","Add a list of three, with commas.","Stop at the moment something changes."], orbitOnly:["Use two describing words with a comma: a cold, silent ridge.","Hide a clue for your twist in your list."],
+ 6:{shared:["Read your first lines. Add a noun group for the place.","Add a list of three, with commas.","Stop at the moment something changes."], orbitOnly:["Use two describing words with a comma: a cold, silent ridge. Hide a clue for your twist in your list."],
     remember:["Lesson 4","Use one precise verb for how your crew member moves."],
     dfirst:{bank:["☀️ solar panels","🌱 greenhouse","🚙 garage","🚪 airlock","⛰️ ridge"], ex:"Kai is going to the kitchen."},
     check:"If the check shows a student missed the list commas, check them in Lesson 7's guided time. Lists come back in the Lesson 11 edit, so note who needs help then."},
- 7:{shared:["Beginning: what will the reader expect?","Problem and twist: what is really going on?","Ending: how is it fixed?","Start each part with a time word."], orbitOnly:["Add a false clue that points the wrong way (four parts)."], swhere:"Book 2, page 7 (boxes 1 to 3)",
+ 7:{shared:["Read your twist idea. Would it really surprise a reader?","Plan three parts: beginning, problem with a twist and ending.","Start each part with a time word."], orbitOnly:["Add a false clue that points the wrong way (four parts)."], swhere:"Book 2, page 7",
     remember:["Lesson 2","Set it up, then knock it down."], today:[1,2],
     dfirst:{bank:["👻 ghost","🤖 robot","👽 alien","🧑‍🚀 friend","🌑 shadow","🕷️ spider"], ex:"It was not a ghost, it was a curtain!"},
     check:"If the check shows a student's plan has no twist, test it with them before Lesson 8: what will the reader think, and what is really going on? Their plan drives Lessons 8 to 10, so fix it now."},
- 8:{shared:["Start with when, where and who.","End with something the reader will expect."], orbitOnly:["Write a second opening that starts with talking.","Choose the better one and say why."],
+ 8:{shared:["Read your first lines. Add when, where and who.","End with something the reader will expect."], orbitOnly:["Write a second opening that starts with talking. Choose the better one and say why."],
     remember:["Lesson 1","A noun group and one sense for the place."], today:[0,2],
     dfirst:{starter:"At ___, ___ is in the ___.", bank:["🌅 morning","🌙 night","🏠 dome","🌱 greenhouse","☀️ solar panels","🚙 rover"], ex:"At night, Tama is in the rover garage."},
     check:"If the check shows a student's opening has no time or place, mark the checklist point on their draft and make it their First lines job in Lesson 9."},
- 9:{shared:["Start the build-up with a time word.","Add setting details and a sound word.","Reveal the surprise."], orbitOnly:["Add your false clue from your plan."],
+ 9:{shared:["Read your first lines. Start with a time word.","Add setting details and a sound word.","Reveal the surprise."], orbitOnly:["Add your false clue from your plan."],
     remember:["Lesson 3","Show the fear through actions. Don't write \"scared\"."], today:[0,1], fade:true,
     dfirst:{bank:["💡 light","🌑 shadow","👁️ eye","🐾 footprint","✨ glow"], ex:"I saw a long, thin shadow."},
     check:"If the check shows a student gives the twist away too early, mark checklist point 2 on their draft. They slow it down in Lesson 10's First lines before writing the ending."},
- 10:{shared:["Solve the problem, starting with a time word.","Show how your crew member feels with an action.","Tick the story checklist and make two changes."], orbitOnly:["Link back to your opening."],
+ 10:{shared:["Read your first lines. Solve the problem, starting with a time word.","Show how your crew member feels with an action.","Tick the story checklist and make two changes."], orbitOnly:["Link back to your opening."],
     remember:["Lesson 3","Show the feeling with an action. Don't tell us."], today:[2], fade:true,
     dfirst:{bank:["😊 happy","🏅 proud","🛡️ safe","💪 brave","🔧 fixed","🤝 friend"], ex:"In the end, the cat came home."},
     check:"If the check shows a student's ending doesn't solve the problem, read their problem and ending side by side with them in Lesson 11's guided time. Students missing a whole paragraph finish it before they publish."},
- 11:{shared:["Edit with the checklist in Book 2, page 11.","Give your story a title.","Copy it out in your neatest handwriting."], orbitOnly:["Write a one-line teaser that hooks the reader.","Whisper-read it: pause at full stops."],
+ 11:{shared:["Edit with the checklist in Book 2, page 11.","Give your story a title.","Copy it out in your neatest handwriting."], orbitOnly:["Write a one-line teaser that hooks the reader. Whisper-read it: pause at full stops."],
     remember:["Lesson 4","Swap one lazy verb before you copy it out."], today:[3], fade:true,
     dfirst:{bank:["🌙 Night","🔦 Shift","🔴 Mars","🤫 Secret","❗ Surprise"], ex:"My story is called The Lost Key."},
     check:"If the check shows a student still misses list commas or full stops, note it for grammar and punctuation time rather than holding up publishing. Collect every published story today."},
- 12:{shared:["Read your title, then your story.","Look up, use expression and pause before the twist.","Say one thing you liked about each story."], orbitOnly:["Give each speaker one helpful comment.","Reply to one comment about your story."], swhere:"Book 2, page 12",
+ 12:{shared:["Mark your twist with / and // before you read.","Read your introduction, then your title and story.","Look up, use expression and pause before the twist.","Say one thing you liked about each story."], orbitOnly:["Give each speaker one helpful comment. Reply to one comment about your story."], swhere:"Book 2, page 12",
     fade:true, feedback:true,
     dfirst:{bank:["👂 listen","🔀 twist","😮 surprise","🧑‍🚀 crew"], ex:"My story is called The Lost Key."},
     check:"If the reflection shows a student can't say how they tricked their reader, add them to the first guided group in Unit 2. Mark the stories against the 4-point rubric, using the checklist points students named in their slips as extra evidence."}
@@ -2456,55 +2419,61 @@ const RENDER = {
    el.querySelectorAll(".pr button").forEach(b=>b.addEventListener("click",()=>{ const r=T.reality[+b.dataset.i]; const h=b.classList.toggle("hid"); b.textContent = h? "Tap" : r[1]; sfx("reveal"); }));
  },
 
+ /* Your turn: only what students need while they write. The help buttons open one card at a time beside the groups. */
  yourturn(el, L, step){
    const Y = L.yourturn, O = Y.orbit, D = Y.dome, A = L.audit||{};
    const W = BUILT[O.wagoll];
-   const wag = W.moves.filter(m=>m[1]!=="(profile)").map(m=>`<em>${m[1]}</em>`).join(" ");
-   const shared = A.shared || O.steps, oOnly = A.orbitOnly || [];
-   const sWhere = A.swhere || O.where, oWhere = O.where;
-   const whereLine = sWhere===oWhere ? `${BOOK_ICON}${oWhere}` : `${BOOK_ICON}<span class="wm"><span class="route-mark rm-surface"></span>${sWhere}</span><span class="wm"><span class="route-mark rm-orbit"></span>${oWhere}</span>`;
-   const starter = A.fade ? `<button class="starter tapstart" type="button"><span class="tl">Stuck? Tap for a starter</span><span class="ts">${O.starter}</span></button>` : `<div class="starter">${O.starter}</div>`;
-   let side;
+   const mark = r=>`<span class="route-mark rm-${r}"></span>`;
+   const li = a=>a.map(s=>`<li>${s}</li>`).join("");
+   const sWhere = A.swhere || O.where;
+   const whereLine = sWhere===O.where ? O.where : `<span>${mark("surface")}${sWhere}</span><span>${mark("orbit")}${O.where}</span>`;
+   const checklist = `<div class="sh">My story checklist</div>${CHECKLIST.map((c,i)=>{ const on=(A.today||[]).includes(i); return `<div class="ck${on?" on":""}"><span class="box"></span><span>${i+1}. ${c}${on?' <b class="today">Today</b>':""}</span></div>`; }).join("")}`;
+   const remember = A.remember ? `<div class="remember"><b>Remember (${A.remember[0]}):</b> ${A.remember[1]}</div>` : "";
+   const help = [];
+   // Lessons 9 to 11 keep the starter on a tap. Lesson 12's starter is the feedback sentence, so it stays in view.
+   const tapStarter = A.fade && !A.feedback;
+   if(tapStarter) help.push(["Starter", `<div class="sh">Stuck? Start with this</div><div class="starter">${O.starter}</div>`]);
+   help.push(["WAGOLL", `<div class="sh">WAGOLL: ${W.title}${A.fade?" · for checking, not copying":""}</div><div class="wag">${W.moves.filter(m=>m[1]!=="(profile)").map(m=>`<em>${m[1]}</em>`).join(" ")}</div><div class="tags">${W.moves.map(m=>`<span>${m[0]}</span>`).join("")}</div>`]);
    if(A.feedback){
-     side = `<div class="sh">Learning intention</div><div class="sli">${LI}</div>
-       <div class="sh">Feedback slip</div>
+     help.push(["Feedback slip", `<div class="sh">Feedback slip</div>
        <div class="fb"><b>★</b> I liked how you ___. <span>(checklist point 1 to 4)</span></div>
        <div class="fb"><b>★</b> I liked ___.</div>
-       <div class="fb"><b>Wish</b> Next time, try ___.</div>
-       <div class="sh" style="margin-top:6px">My story checklist</div>
-       ${CHECKLIST.map((c,i)=>`<div class="ck sm"><span class="box"></span><span>${i+1}. ${c}</span></div>`).join("")}`;
-   } else if(A.today){
-     side = `<div class="sh">Learning intention</div><div class="sli">${LI}</div>
-       <div class="sh">My story checklist</div>
-       ${CHECKLIST.map((c,i)=>{ const on=A.today.includes(i); return `<div class="ck${on?" on":""}"><span class="box"></span><span>${i+1}. ${c}${on?' <b class="today">Today</b>':""}</span></div>`; }).join("")}`;
-   } else {
+       <div class="fb"><b>Wish</b> Next time, try ___.</div>`]);
+   }
+   if(A.feedback || A.today) help.push(["Checklist", checklist+remember]);
+   else {
      const M = Object.assign({}, L.move||{}, L.moveBy ? L.moveBy[branch()||"crater"] : {});
      if(L.subvert && !L.move) Object.assign(M,{title:"Set it up, then knock it down", ways:[{h:"Set up the promise"},{h:"Knock it down with but"},{h:"Show it"},{h:"Reaction"}]});
-     side = `<div class="sh">Learning intention</div><div class="sli">${LI}</div>
-       ${M.title?`<div class="sh">Today's ${M.eyebrow?M.eyebrow.toLowerCase():"writer's move"}</div><div class="smove">${M.title}</div>
-       ${(M.ways||[]).map(w=>`<div class="ck sm on"><span class="tick">✓</span><span>${w.h}</span></div>`).join("")}`:`<div class="sh">Today</div><div class="smove">${L.title}</div>`}`;
+     if(M.title) help.push(["Writer's move", `<div class="sh">Today's ${M.eyebrow?M.eyebrow.toLowerCase():"writer's move"}</div><div class="smove">${M.title}</div>${(M.ways||[]).map(w=>`<div class="ck on"><span class="tick">✓</span><span>${w.h}</span></div>`).join("")}${remember}`]);
    }
-   el.innerHTML = `<div class="yt v3">
-     <div class="head"><h2>Your turn</h2><span class="allwrite">Everyone writes their own.</span><div style="flex:1"></div>${O.timer?`<button class="ftimer sm" type="button" title="Timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">${O.timer}:00</span><span class="fl">Start</span></button>`:""}</div>
+   el.innerHTML = `<div class="yt">
+     <div class="head"><h2>Your turn</h2><span class="sli">${LI}</span>${O.timer?`<button class="ftimer sm" type="button" title="Timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">${O.timer}:00</span><span class="fl">Start</span></button>`:""}</div>
      <div class="cols">
-       <section class="col dome"><div class="ch"><span class="route-mark rm-dome"></span><h3>Dome</h3></div>
-         <div class="cb"><div class="can">${L.cans[0]}</div>${Y.revisit?`<div class="revisit"><b>First lines:</b> ${Y.revisit.dome}</div>`:""}<div class="task">${D.task}</div>
-           <div class="bank">${D.bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
-           <div class="starter">${D.frame}</div>${D.draw?`<div class="draw">Draw it</div>`:""}
-           <div class="where">${BOOK_ICON}${D.where}</div></div></section>
-       <section class="col orbit so"><div class="ch"><span class="route-mark rm-surface"></span><span class="route-mark rm-orbit"></span><h3>Surface and Orbit</h3></div>
-         <div class="cb"><div class="can"><div><span class="route-mark rm-surface"></span>${L.cans[1]}</div><div><span class="route-mark rm-orbit"></span>${L.cans[2]}</div></div>${Y.revisit?`<div class="revisit"><b>First lines:</b> ${Y.revisit.orbit}</div>`:""}<div class="task">${O.task}</div>
-           <ol class="steps">${shared.map(s=>`<li>${s}</li>`).join("")}${oOnly.map(s=>`<li class="oo"><span class="route-mark rm-orbit"></span><b>Orbit:</b> ${s}</li>`).join("")}</ol>
-           ${A.remember?`<div class="remember"><b>Remember (${A.remember[0]}):</b> ${A.remember[1]}</div>`:""}
-           ${starter}
-           <button class="wagoll"><span class="lab"><span>WAGOLL: ${W.title} (${W.sub.toLowerCase()})${A.fade?" · for checking, not copying":""}</span><span class="tg">Tap to show</span></span><span class="body">${wag}</span><span class="tags">${W.moves.map(m=>`<span>${m[0]}</span>`).join("")}</span></button>
-           <div class="where">${whereLine}</div></div></section>
-       <section class="col side">${side}</section>
+       <section class="col dome"><div class="ch">${mark("dome")}<h3>Dome</h3><span class="where">${D.where}</span></div>
+         <div class="cb"><div class="can"><div>${L.cans[0]}</div></div>
+           <ol class="steps">${li(D.steps)}</ol>
+           <div class="starter">${D.frame}</div>
+           <div class="bank">${D.bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div></div></section>
+       <section class="col orbit"><div class="ch">${mark("surface")}${mark("orbit")}<h3>Surface and Orbit</h3><span class="where">${whereLine}</span></div>
+         <div class="cb"><div class="can"><div>${mark("surface")}${L.cans[1]}</div><div>${mark("orbit")}${L.cans[2]}</div></div>
+           <div class="task">${O.task}</div>
+           <ol class="steps">${li(A.shared)}</ol>
+           <div class="oo">${mark("orbit")}<span><b>Orbit:</b> ${A.orbitOnly.join(" ")}</span></div>
+           ${tapStarter?"":`<div class="starter">${O.starter}</div>`}
+           <div class="help">${help.map((h,i)=>`<button type="button" data-i="${i}" aria-expanded="false">${h[0]}</button>`).join("")}</div></div></section>
+       <section class="col side" aria-live="polite" hidden></section>
      </div></div>`;
    if(O.timer) firstTimer(el.querySelector(".yt .ftimer"), O.timer*60);
-   const wb = el.querySelector(".wagoll");
-   wb.addEventListener("click",()=>{ const o=wb.classList.toggle("open"); wb.querySelector(".tg").textContent=o?"Tap to hide":"Tap to show"; sfx("reveal"); });
-   const ts = el.querySelector(".tapstart"); if(ts) ts.addEventListener("click",()=>{ ts.classList.toggle("open"); sfx("reveal"); });
+   const cols = el.querySelector(".cols"), side = el.querySelector(".side"), btns = [...el.querySelectorAll(".help button")];
+   const show = i=>{
+     btns.forEach((b,j)=>b.setAttribute("aria-expanded", j===i));
+     side.hidden = i<0; cols.classList.toggle("open", i>=0);
+     side.innerHTML = i<0 ? "" : `<button class="shut" type="button" aria-label="Close">✕</button>${help[i][1]}`;
+     side.scrollTop = 0;
+     if(i>=0) side.querySelector(".shut").addEventListener("click",()=>{ show(-1); btns[i].focus(); });
+     sfx("reveal");
+   };
+   btns.forEach((b,i)=>b.addEventListener("click",()=>show(b.getAttribute("aria-expanded")==="true"?-1:i)));
  },
 
  countdown(el){

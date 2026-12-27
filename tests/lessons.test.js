@@ -92,3 +92,36 @@ for (const unit of ['unit-1', 'unit-1-stage-2']) {
     });
   }
 }
+
+// The Your turn screen: every help button opens its card and closes again, and nothing is cut off at board size.
+for (const unit of ['unit-1', 'unit-1-stage-2']) {
+  test(`${unit}: Your turn fits the board and its help buttons work in every lesson`, async () => {
+    const page = await open(unit);
+    const bad = await page.evaluate(() => {
+      const bad = [];
+      for (let n = 1; n <= 12; n++) {
+        view.screen = 'lesson'; view.lesson = n; view.sub = 0;
+        view.step = LESSONS[n].steps.findIndex((s) => s.type === 'yourturn');
+        renderLesson();
+        const side = document.querySelector('.yt .side');
+        const fits = (at) => document.querySelectorAll('.yt .ch, .yt .cb, .yt .side:not([hidden])').forEach((e) => {
+          if (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) bad.push(`lesson ${n} ${at}: text is cut off`);
+        });
+        fits('closed');
+        const buttons = [...document.querySelectorAll('.yt .help button')];
+        if (buttons.length < 2) bad.push(`lesson ${n}: help buttons missing`);
+        for (const b of buttons) {
+          b.click();
+          if (side.hidden || side.innerText.trim().length < 15) bad.push(`lesson ${n} ${b.textContent}: did not open`);
+          fits(b.textContent);
+          b.click();
+          if (!side.hidden) bad.push(`lesson ${n} ${b.textContent}: did not close`);
+        }
+      }
+      return bad;
+    });
+    assert.deepStrictEqual(bad, []);
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}
