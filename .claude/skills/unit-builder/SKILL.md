@@ -30,6 +30,7 @@ Warm-up "8 words that…" (2 to 4 min) · story moment, different every lesson �
 - Dome tasks suit a Kindergarten-level writer: plain words, a frame and an example per sentence, and drawing. A frame has exactly as many sentences as the task asks for.
 - One learning intention per unit ("I am learning to…"), three success criteria a lesson ("I can…"), 12 words or fewer each.
 - Student pages have no grammar-program labels, no spoilers, no teacher talk, and never the words support, core or stretch.
+- The Your turn screen shows only what students need while they write: I can lines, one task line, 2 to 4 short numbered steps, the Orbit extra, the starter and the Dome word bank. The WAGOLL, writer's move and checklist open on a tap.
 - Name the genre in two lessons: what it is, how we know, why writers use it.
 - Check invented names against the class list, on Jason's side. Never put class data in this repository.
 - Rubrics are A to E for Year 5 and Year 6 on the same criteria. A sound Year 5 is a Year 5 C and a Year 6 D. Anchor them in the ACARA work samples.
