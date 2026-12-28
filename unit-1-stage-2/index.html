@@ -246,7 +246,7 @@ textarea.ideas::placeholder{color:#a59b8a}
 /* ---------- BROCHURE ---------- */
 .broch{position:absolute;inset:0;display:grid;grid-template-columns:1fr 430px;gap:24px}
 .poster{border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:#fffaf2;color:#1d2a4a;box-shadow:0 10px 0 rgba(0,0,0,.2)}
-.poster .hero{position:relative;height:250px;background:linear-gradient(180deg,#7fc6e8 0%,#f6c08a 70%,#e58c5a 100%)}
+.poster .hero{position:relative;height:200px;background:linear-gradient(180deg,#7fc6e8 0%,#f6c08a 70%,#e58c5a 100%)}
 .poster .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .poster .hero h2{position:absolute;left:34px;top:26px;font-family:var(--body);font-weight:900;font-size:52px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);line-height:1}
 .poster .hero h2 small{display:block;font-size:26px;font-weight:800;margin-top:8px}
@@ -345,6 +345,8 @@ textarea.ideas::placeholder{color:#a59b8a}
 .cmp .txt span.hl{background:var(--yellow)}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;min-height:0}
 .way{border:0;text-align:left;border-radius:22px;background:var(--paper);color:var(--ink);padding:20px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.move .later{visibility:hidden}
+.move .now{animation:rise .4s ease both}
 .way .n{font-family:var(--display);font-size:22px;color:var(--rust)}
 .way h3{font-family:var(--display);font-size:36px;line-height:1;color:var(--ink)}
 .way .how{font-size:22px;font-weight:700;line-height:1.35}
@@ -439,6 +441,8 @@ textarea.ideas::placeholder{color:#a59b8a}
 .moves{background:#0f1630;border:3px solid #3a4778;border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;gap:12px}
 .moves h2{font-family:var(--display);font-size:38px;color:var(--apricot);line-height:1}
 .moves .sub{font-size:19px;font-weight:700;color:#9aa3c4}
+.built.wide{grid-template-columns:1fr}
+.built.wide .prow{grid-template-columns:270px 1fr!important}
 .mv{display:flex;gap:12px;align-items:flex-start;font-size:21px;font-weight:800;color:#6c76a0;line-height:1.3}
 .mv .d{flex:none;width:34px;height:34px;border-radius:50%;border:3px solid #4b578a;display:grid;place-items:center;font-size:16px}
 .mv.done{color:#c9cfe6}.mv.done .d{background:var(--teal);border-color:var(--teal);color:var(--night)}
@@ -465,6 +469,9 @@ textarea.ideas::placeholder{color:#a59b8a}
 .bankh{font-weight:900;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .bank{display:flex;flex-wrap:wrap;gap:8px}
 .bank .chip{font-size:20px}
+.tabrow{display:flex;flex-wrap:wrap;gap:8px}
+.tabrow button{border:2px solid var(--night);background:none;color:var(--night);border-radius:12px;padding:7px 14px;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.tabrow button[aria-expanded="true"]{background:var(--night);color:var(--paper)}
 .frame{font-size:23px;font-weight:800;background:#e3e6f2;border-radius:14px;padding:10px 14px;line-height:1.4}
 .tg-right{padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .tg-right .bh{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -2071,7 +2078,9 @@ function renderLesson(){
   $("#prevBtn").disabled = view.step===0 && view.sub===0;
   $("#nextBtn").innerHTML = view.step===L.steps.length-1 ? "Base ▶" : "Next ▶";
 }
-function subCount(step){ if(step.type==="read"){ const E=epFor(LESSONS[view.lesson]); return (E?E.chunks:EP1).length; } if(step.type==="built") return BUILT[step.key].moves.length+1; return 1; }
+function subCount(step){ if(step.type==="read"){ const E=epFor(LESSONS[view.lesson]); return (E?E.chunks:EP1).length; } if(step.type==="built") return BUILT[step.key].moves.length+1; if(step.type==="move") return moveOf(LESSONS[view.lesson]).ways.length+2; return 1; }
+/* A lesson's writer's move; Lesson 6 differs by vote branch. */
+function moveOf(L){ return Object.assign({}, L.move, L.moveBy ? L.moveBy[branch()||"crater"] : {}); }
 function next(){
   if(view.screen!=="lesson") return;
   if(!$("#dustbox").hidden){ closeDust(); return; }
@@ -2306,12 +2315,13 @@ const RENDER = {
  },
 
  move(el, L){
-   const M = Object.assign({}, L.move, L.moveBy ? L.moveBy[branch()||"crater"] : {});
+   const M = moveOf(L), k = view.sub; /* 0 weak, 1 strong, then one move each press */
+   const come = n=> k<n ? " later" : k===n&&n ? " now" : "";
    el.innerHTML = `<div class="move ${M.strong.replace(/<[^>]+>/g,"").length>170?"long":""}">
      <div class="head"><span class="eyebrow">${M.eyebrow||"Writer's move"}</span><h2>${M.title}</h2><p>${M.idea}</p></div>
      <div class="compare"><div class="cmp weak panel"><span class="lab">Weak</span><div class="txt">${M.weak}</div></div>
-       <div class="cmp strong panel"><span class="lab">Strong</span><div class="txt">${M.strong}</div></div></div>
-     <div>${M.waysLabel?`<div class="eyebrow" style="margin-bottom:10px">${M.waysLabel}</div>`:""}<div class="ways${M.ways.length===4?" four":""}">${M.ways.map((w,i)=>`<button class="way" data-k="${w.k}"><span class="n">Move ${i+1}</span><h3>${w.h}</h3><span class="how">${w.how}</span><span class="ex">${w.ex}</span><span class="tap">Tap for an example</span></button>`).join("")}</div></div></div>`;
+       <div class="cmp strong panel${come(1)}"><span class="lab">Strong</span><div class="txt">${M.strong}</div></div></div>
+     <div>${M.waysLabel?`<div class="eyebrow${come(2)}" style="margin-bottom:10px">${M.waysLabel}</div>`:""}<div class="ways${M.ways.length===4?" four":""}">${M.ways.map((w,i)=>`<button class="way${come(i+2)}" data-k="${w.k}"><span class="n">Move ${i+1}</span><h3>${w.h}</h3><span class="how">${w.how}</span><span class="ex">${w.ex}</span><span class="tap">Tap for an example</span></button>`).join("")}</div></div></div>`;
    el.querySelectorAll(".way").forEach(b=>b.addEventListener("click",()=>{
      const on = !b.classList.contains("on");
      el.querySelectorAll(".way").forEach(x=>x.classList.remove("on"));
@@ -2377,9 +2387,9 @@ const RENDER = {
    const sentences = B.list ? B.moves.map((m,i)=> i>=k ? "" : `<div class="prow ${i===k-1?"now":""}"><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")
      : B.moves.map((m,i)=>{ if(m[1]==="(profile)") return ""; if(i>=k) return ""; return `<span class="${i===k-1?"now":""}">${m[1]}</span>`; }).join(" ");
    const showCard = B.card && k>=1;
-   el.innerHTML = `<div class="built">
-     <div class="moves"><span class="eyebrow">Watch it built</span><h2>${B.title}</h2><span class="sub">${B.sub}</span>${mv}</div>
-     <div class="para panel"><div class="ph"><div><span class="eyebrow">Model</span><h3>${B.title}</h3></div>${speakBtn("readModel","Read the model")}</div>
+   el.innerHTML = `<div class="built${B.list?" wide":""}">
+     ${B.list?"":`<div class="moves"><span class="eyebrow">Watch it built</span><h2>${B.title}</h2><span class="sub">${B.sub}</span>${mv}</div>`}
+     <div class="para panel"><div class="ph"><div><span class="eyebrow">${B.list?`Watch it built · ${B.sub}`:"Model"}</span><h3>${B.title}</h3></div>${speakBtn("readModel","Read the model")}</div>
        ${showCard?`<div class="card">${B.card}</div>`:""}
        <div class="pt${B.list?" list":""}">${k===0?`<span class="ghost">Press Next to watch it being built, one move at a time.</span>`:sentences}</div>
        <div class="ask">${k<B.moves.length?`<span>▶ Before the next press, ask: what should come next?</span>`:`<span>✓ Built. Read it aloud together.</span>`}</div></div></div>`;
@@ -2395,16 +2405,15 @@ const RENDER = {
    const pfTxt = Object.keys(pf).filter(k=>pf[k]).map(k=>k+": "+pf[k]).join(" · ");
    const prevTxt = T.prev ? [pfTxt, store.get(T.prev,"")].filter(Boolean).join("\n") : "";
    const fieldsVal = store.get(key+"f", {});
+   const tabs = [...(T.reality?[["Promise → reality", `<div class="pr">${T.reality.map((r,i)=>`<span class="p">${r[0]}</span><button class="hid" data-i="${i}">Tap</button>`).join("")}</div>`]]:[]), ...(T.banks||[]).map(b=>[b.h, `<div class="bank">${b.w.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`]), ["Example", `<div class="eg-line">${ex}</div>`]];
    el.innerHTML = `<div class="together">
      <div class="tg-left">
        <div class="panel"><span class="eyebrow">Together · the whole class</span><h2>${T.title}</h2><div class="task">${T.task}</div>
-         <div class="eg-line"><span class="lab">Worked example</span>${ex}</div></div>
-       ${T.quote?`<div class="quote"><span class="lab">${T.quote.label}</span>${T.quote.text}</div>`:""}
-       ${T.reality?`<div class="panel"><div class="bankh">Promise → reality (tap)</div><div class="pr">${T.reality.map((r,i)=>`<span class="p">${r[0]}</span><button class="hid" data-i="${i}">Tap</button>`).join("")}</div></div>`:""}
-       ${T.banks?`<div class="panel">${T.banks.map(b=>`<div class="bankh">${b.h}</div><div class="bank">${b.w.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`).join("")}</div>`:""}
-       <div class="panel"><div class="bankh">Frame</div><div class="frame">${T.frame}</div></div>
+         <div class="bankh">Frame</div><div class="frame">${T.frame}</div></div>
+       <div class="panel tabs"><div class="tabrow">${tabs.map((t,i)=>`<button type="button" aria-expanded="${i===0}">${t[0]}</button>`).join("")}</div>${tabs.map((t,i)=>`<div class="tab"${i?" hidden":""}>${t[1]}</div>`).join("")}</div>
      </div>
      <div class="tg-right panel">
+       ${T.quote?`<div class="quote"><span class="lab">${T.quote.label}</span>${T.quote.text}</div>`:""}
        ${T.voteLine?`<div class="voteline">${bn?`The class voted for <b>${bn==="rover"?"the Rover":"the Crater"}</b>. Write the message for that choice.`:`No vote locked in yet. Go back to The vote step first.`}</div>`:""}
        ${T.prev?`<div class="bankh">${T.prevLabel}</div><div class="prev">${prevTxt?esc(prevTxt):`Nothing saved from Lesson ${T.prev.slice(1)} on this computer. Ask the class to recall it.`}</div>`:""}
        ${T.fields?`<div class="fields${T.fields.length===4?" n4":""}">${T.fields.map(f=>`<label>${f}<input data-f="${f}" value="${esc(fieldsVal[f]||"").replace(/"/g,"&quot;")}"></label>`).join("")}</div>`:""}
@@ -2416,6 +2425,8 @@ const RENDER = {
    bindArea(el, key);
    el.querySelectorAll(".fields input").forEach(inp=>{ inp.addEventListener("keydown",e=>e.stopPropagation()); inp.addEventListener("input",()=>{ const v=store.get(key+"f",{}); v[inp.dataset.f]=inp.value; store.set(key+"f",v); }); });
    lightBank(el, !!T.noName);
+   const tb = [...el.querySelectorAll(".tabrow button")], tp = [...el.querySelectorAll(".tab")];
+   tb.forEach((b,i)=>b.addEventListener("click",()=>{ tb.forEach((x,j)=>x.setAttribute("aria-expanded", j===i)); tp.forEach((x,j)=>{ x.hidden = j!==i; }); sfx("reveal"); }));
    el.querySelectorAll(".pr button").forEach(b=>b.addEventListener("click",()=>{ const r=T.reality[+b.dataset.i]; const h=b.classList.toggle("hid"); b.textContent = h? "Tap" : r[1]; sfx("reveal"); }));
  },
 
