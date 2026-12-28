@@ -832,6 +832,60 @@ body.portrait .genre,body.portrait .taskcard{position:static;grid-template-colum
 .genre .gl{gap:22px}
 .genre h2{font-size:54px}
 .gclue .q{font-size:27px}.gclue .a{font-size:26px}
+/* ---------- cognitive load: one thing at a time ---------- */
+/* data-at="n" parts arrive on the nth press of Next; showTo() switches them */
+.later{visibility:hidden}
+.gone{display:none!important}
+.arrive{animation:rise .4s ease both}
+.track ol{flex:0 1 auto;gap:2px}
+.track li,.track li.now{flex:none}
+.track li:not(:last-child)::after,.track li.now:not(:last-child)::after{display:none}
+.node{padding:8px 5px}
+.node .dot{width:14px;height:14px;border-width:2px}
+.track li.now .node .lbl{margin:0 8px 0 4px;font-size:20px}
+.warm .fhead h2{transition:font-size .2s}
+.warm:not(.show) .slots{display:none}
+.warm:not(.show) .bs{justify-content:center;gap:44px}
+.warm:not(.show) .fhead{flex-direction:column;align-items:flex-start;gap:36px}
+.warm:not(.show) .bs h2{font-size:68px}
+.warm .wl{gap:14px 24px!important}
+.radio .listen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.radio .listen b{font-family:var(--display);font-weight:400;font-size:76px;line-height:1;color:var(--yellow)}
+.radio .listen span{font-size:32px;font-weight:800;color:var(--paper)}
+.radio .wordsbtn,.hintbtn{align-self:flex-start;font:inherit;font-weight:900;font-size:20px;border:2px solid #55608a;background:transparent;color:var(--paper);border-radius:14px;padding:10px 20px;cursor:pointer}
+.radio.reading{grid-template-columns:1fr}
+.radio.reading .tgr{display:none}
+.radio .transcript,.radio.long .transcript{font-size:25px;line-height:1.36}
+.radio .transcript p{margin-bottom:10px}
+.radio .reveal{min-height:190px}
+.radio .reveal .q{font-size:26px;line-height:1.25;color:var(--ink)}
+.read .story{font-size:31px;line-height:1.5}
+.read .stop.later{display:none}
+.tension{flex-wrap:nowrap}
+.tension i{width:30px}
+.read .stop .ask,.read.ep .stop .ask{font-size:30px}
+.read .stop p,.read.ep .stop p{font-size:24px}
+.read .wordnotes,.read.ep .wordnotes{padding:20px 24px;gap:12px}
+.read .wn,.read.ep .wn{display:block;font-size:23px;padding-top:10px}
+.read .wn b{display:block;font-size:25px}
+.tension .now{font-size:22px;font-weight:900;color:var(--yellow);margin-left:auto}
+.cards .stop{gap:12px}
+.cards .stop .ask{font-size:30px}
+.cards .stop p{font-size:23px}
+.concept .mrow{font-size:23px}
+.taskcard .what{font-size:27px}
+.taskcard .when div{font-size:21px}
+.taskcard .when b{font-size:18px}
+.taskcard .lrow{font-size:25px}
+.taskcard .ck{font-size:25px}
+.first .head h2{margin:0}
+.first .tip{font-size:28px;font-weight:800;color:var(--apricot)}
+.built .moves .mv{font-size:23px}
+#notes .keys{margin-top:10px;font-size:16px;color:#9aa3c4}
+body.portrait .later{display:none}
+body.portrait .warm{grid-template-columns:1fr}
+body.portrait .warm .wcol .book{flex:none}
+body.portrait .warm:not(.show) .bs h2{font-size:56px}
 </style>
 
 <div id="viewport">
@@ -859,7 +913,7 @@ body.portrait .genre,body.portrait .taskcard{position:static;grid-template-colum
       <button class="ctl" id="timerBtn" aria-pressed="false" title="Timer (T)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer</button>
       <button class="ctl mute" id="muteBtn" aria-pressed="false" title="Sound on or off (M)"></button>
-      <span class="keyhint">← → or clicker · N notes · T timer · M sound · H base</span>
+      
       <span class="spacer"></span>
       <button class="navbtn back" id="prevBtn">◀ Back</button>
       <button class="navbtn" id="nextBtn">Next ▶</button>
@@ -980,15 +1034,15 @@ const LESSONS = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>3 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 3-minute timer. Use the time to hand out Book 1 and get the briefing ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Push for words that make you <b>want</b> to go there."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention and point to the three \"I can\" lines. Hand out Book 1. Students already know their route group, so there is no choosing today."},
-    {type:"radio", label:"Briefing", notes:"<b>4 min. Story moment.</b> Play the briefing (browser voice for now; Dr Okafor's recorded voice later). Ask: <b>What is the threat? The goal? The one rule?</b> Tap each card after students answer. Then: \"Nothing will go wrong. Probably.\" What is Dr Okafor really saying?"},
+    {type:"radio", label:"Briefing", notes:"<b>4 min. Story moment.</b> Play the briefing (browser voice for now; Dr Okafor's recorded voice later). Ask: <b>What is the threat? The goal? The one rule?</b> Tap each card after students answer. Then: \"Nothing will go wrong. Probably.\" What is Dr Okafor really saying? <b>Students listen first.</b> Tap <b>Show the words</b> if they need to read along."},
     {type:"brochure", label:"Brochure", notes:"<b>3 min.</b> Read the brochure aloud (button or you). Quick show of hands: which promise sounds the best? Which sounds too good to be true? Today we <b>write</b> like the brochure."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Before any teaching, students pick their place and write 2 sentences in the Draft Writing book (Dome: one sentence in Book 1, page 4). Don't help yet: this is the \"before\". They come back to it in Your turn and make it better."},
-    {type:"words", label:"Word parts", notes:"<b>2 min. Vocabulary.</b> Tap two or three big words to break them up. The rest are in Book 1, page 2 for students to use later."},
+    {type:"words", label:"Word parts", notes:"<b>2 min. Vocabulary.</b> Tap two or three big words to break them up. The rest are in Book 1, page 2 for students to use later. <b>Press Next</b> for the word parts."},
     {type:"move", key:"m1", label:"Writer's move", notes:"<b>4 min. Writer's move: make a place sound perfect.</b> Read the weak sentence first and ask: <b>why is it weak?</b> (It could be anywhere. There is nothing to see.) Then the strong one. Tap each move to light it up. Ask: which words make you want to go there? Point out the comma between the two describing words in <b>round, glowing window</b>. Students write in their English book: <b>a noun group is a noun with describing words around it.</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"pod", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Press Next to add each sentence. Before each press, ask: <b>what should come next?</b> Think aloud: \"Pod, not room. Small, silver: two describing words before the noun, with a comma between them.\" The last move plants a hint: our unit is about surprising the reader."},
     {type:"together", key:"t1", label:"Together", notes:"<b>9 min. Together (the whole class: the We do).</b> Shared writing: the class describes the greenhouse. Type their sentences into the box; push for one noun group and two senses. It saves on this computer and comes back in Lesson 2."},
     {type:"yourturn", key:"y1", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Students go back to their first lines, fix one sentence with today's move, then keep writing. Surface and Orbit work in the Draft Writing book; Dome works in Book 1, page 4. <b>Guided time today:</b> sit with the Dome group for the first 4 minutes, then roam. Press the WAGOLL to show the model again."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Thumbs on each \"I can\". Quick check: hands up before you reveal. Then Log this lesson: DUST has something to say."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Thumbs on each \"I can\". Quick check: hands up before you reveal. Then Log this lesson: DUST has something to say. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    move:{title:"Make a place sound perfect", idea:"Brochure writers choose every word to make you want to go there.",
      weak:"There is a room with a window.",
@@ -1020,14 +1074,14 @@ const LESSONS = {
     {type:"warmup", label:"Warm-up", notes:"<b>3 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 3-minute timer while you get the launch ready. Tap <b>Show ideas</b> at the end. These words feed straight into today's reality writing."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today is launch day."},
     {type:"countdown", label:"Launch", notes:"<b>2 min. Story moment.</b> Press Launch and let the class count down with you. (Sound on for the rumble.)"},
-    {type:"read", label:"Episode 1", notes:"<b>7 min.</b> Read Episode 1 aloud yourself (or use the button). Next reveals the next part. At each pause, ask the question: they are about <b>what we expected and what happened instead</b>, which is today's writer's move. Keep pauses short. <b>Then a 1-minute turn-and-talk:</b> when has something not been as good as it promised? (a holiday, a toy, a movie)"},
-    {type:"genre", label:"Genre", notes:"<b>2 min. Name the genre.</b> Read what science fiction is. Then ask each question and take answers before you tap: how do we know Episode 1 is science fiction? Finish on purpose and audience: we write to entertain readers our age and make them wonder \"what if?\""},
+    {type:"read", label:"Episode 1", notes:"<b>7 min.</b> Read Episode 1 aloud yourself (or use the button). At each pause, ask the question: they are about <b>what we expected and what happened instead</b>, which is today's writer's move. Keep pauses short. <b>Then a 1-minute turn-and-talk:</b> when has something not been as good as it promised? (a holiday, a toy, a movie) <b>Next shows the question</b> when you finish each part, then the next part. Tap Hint if students need it."},
+    {type:"genre", label:"Genre", notes:"<b>2 min. Name the genre.</b> Read what science fiction is. Then ask each question and take answers before you tap: how do we know Episode 1 is science fiction? Finish on purpose and audience: we write to entertain readers our age and make them wonder \"what if?\" <b>Press Next</b> once for each question, then for purpose and audience."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students look at their perfect place from Lesson 1 and write 2 sentences about what it is <b>really</b> like (Dome: one sentence in Book 1, page 5). No teaching yet. They come back to these in Your turn."},
-    {type:"subvert", label:"Writer's move", notes:"<b>5 min. Writer's move: set it up, then knock it down.</b> Read each set-up, ask what students expect, then tap to reveal the twist. Read the weak and strong sentences at the bottom: <b>why is the weak one weak?</b> (It tells us it was bad but never sets up a promise.) Students write in their English book: <b>a twist sets up what the reader expects, then knocks it down with but.</b> Orbit can learn the grown-up word for it: <b>subvert</b>."},
+    {type:"subvert", label:"Writer's move", notes:"<b>5 min. Writer's move: set it up, then knock it down.</b> Read each set-up, ask what students expect, then tap to reveal the twist. Read the weak and strong sentences at the bottom: <b>why is the weak one weak?</b> (It tells us it was bad but never sets up a promise.) Students write in their English book: <b>a twist sets up what the reader expects, then knocks it down with but.</b> Orbit can learn the grown-up word for it: <b>subvert</b>. <b>Press Next</b> once for each example, then for weak, then strong."},
     {type:"built", key:"podReal", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Yesterday's sleeping pod, rewritten as the reality. Press Next for each move and ask what should come next. Point out the pattern: promise, but, detail, detail, reaction. <b>Think aloud:</b> \"The reader has to believe the promise first, so I tell them what the brochure said. Then but: that's where I knock it down.\""},
     {type:"together", key:"t2", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Bring back the class greenhouse from Lesson 1. Rewrite it as the reality: the promise, then but, then what was real. Tap the reality cards if the class needs ideas."},
     {type:"yourturn", key:"y2", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Students go back to their first lines and add the twist, two details and a reaction. Surface and Orbit work in the Draft Writing book. Dome works in Book 1, page 5. <b>Guided time today:</b> pull a small group of Surface students and write the promise and the twist with them, then let them carry on."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. Logging Lesson 2 sets off the water alarm on the base screen and starts the sol clock: 9 sols of water left by next lesson."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. Logging Lesson 2 sets off the water alarm on the base screen and starts the sol clock: 9 sols of water left by next lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    subvert:{word:"the twist", say:"Orbit word: subvert", mean:"<u>Set up what the reader expects</u>, then knock it down with <b>but</b>.", pattern:["Promise","but","Show it","Reaction"], weak:"The pod was not very good.", strong:"The brochure promised a big, round window, <b>but</b> there was only a grey wall.", egs:[
      {src:"Dr Okafor's briefing", exp:"“Every system has been tested a thousand times. Nothing will go wrong.”", tw:"“Probably.”"},
@@ -1063,7 +1117,7 @@ const LESSONS = {
     {type:"built", key:"remy", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy is your own invented crew member. Show the profile card first, then build each sentence. Before each press, ask: how could I show that without saying it? <b>Think aloud:</b> \"Afraid of the dark. If I write 'Remy was scared', you can't see it. What would he DO? Press his back against the wall.\""},
     {type:"together", key:"t3", label:"Together", notes:"<b>10 min. Together (the whole class: the We do).</b> Invent a class crew member: fill in the five boxes, then write two show sentences together. Remind students to use a made-up name, not anyone in the class."},
     {type:"yourturn", key:"y3", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Everyone fills in the profile card in Book 1, page 6. Then students go back to their first lines: find a telling word and change it into showing, then keep writing in the Draft Writing book. <b>Guided time today:</b> extend a small Orbit group: give their character a hidden side that breaks their type (the brave one who hates the dark)."},
-    {type:"check", label:"Check", notes:"<b>3 min.</b> Quick check, then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>3 min.</b> Quick check, then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    files:[
      {n:"Priya", c:"#E8A36C", tell:"ROLE: COMMANDER.\nTRAIT: ORGANISED.", show:"She \"gripped her checklist so tightly that the paper crumpled\" and counted down \"loud enough for the whole capsule to hear\"."},
@@ -1121,9 +1175,9 @@ const VOTE_BRIEF = {
     {t:"ATTENTION, CREW. DAYLIGHT REMAINING: 4 HOURS 12 MINUTES. WATER REMAINING: 7 SOLS. EVA SUITS: CHARGED. JOKES TOLD TODAY BY TAMA: 11. JOKES THAT WERE FUNNY: 2. DUST RECOMMENDS: MAKING A DECISION.", dust:true}
   ],
   reveals:[
-    {cls:"k-goal", k:"Option 1", q:"Where is it? What is strange about it? Tap to reveal.", a:"The Teacup: a crater 1 km north, with a strange glow at the bottom."},
-    {cls:"k-threat", k:"Option 2", q:"What is it? Why might it help? Tap to reveal.", a:"PIP: an old rover on the east ridge. Its parts may still work."},
-    {cls:"k-rule", k:"The catch", q:"Why can't the crew do both? Tap to reveal.", a:"There is only enough air and daylight for one trip."}
+    {cls:"k-goal", k:"Option 1", q:"Where is it? What is strange about it?", a:"The Teacup: a crater 1 km north, with a strange glow at the bottom."},
+    {cls:"k-threat", k:"Option 2", q:"What is it? Why might it help?", a:"PIP: an old rover on the east ridge. Its parts may still work."},
+    {cls:"k-rule", k:"The catch", q:"Why can't the crew do both?", a:"There is only enough air and daylight for one trip."}
   ]
 };
 const CREW_CHAT = [
@@ -1225,7 +1279,7 @@ const LESSONS_456 = {
     {type:"built", key:"leoFix", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> This is Leo's Sol 2 log rewritten as a story paragraph. Before each press, ask: <b>which lazy verb are we swapping now?</b> Think aloud: \"Went is lazy. Did he run? No, the crew is asleep. Crept.\""},
     {type:"together", key:"t4", label:"Together", notes:"<b>10 min. Together (the whole class: the We do).</b> Rewrite Leo's 15:30 entry as 3 story sentences. Every word from the banks lights up when the class uses it. Push for one saying verb that shows a feeling (groaned, muttered)."},
     {type:"yourturn", key:"y4", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Students go back to their first lines, circle every went, got, did and said, swap them, then keep writing the job. Surface and Orbit work in the Draft Writing book; Dome works in Book 1, page 7. <b>Guided time today: the Dome group.</b> Act out three verbs together (creep, grab, push), then write one sentence each."},
-    {type:"check", label:"Check", notes:"<b>3 min.</b> Thumbs on each \"I can\". Quick check, hands up first. Then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>3 min.</b> Thumbs on each \"I can\". Quick check, hands up first. Then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    move:{title:"Choose precise verbs", idea:"Lazy verbs like went, did and said tell us almost nothing. A precise verb lets the reader see and hear exactly what happened.",
      weak:"Leo went to the recycler and did some things to it. \"It's broken,\" he said.",
@@ -1258,15 +1312,15 @@ const LESSONS_456 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Talk about which words you would never send to Mission Control (lol, gonna). These feed today's message."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today the class decides what happens next in the story."},
-    {type:"radio", key:"vote", label:"Briefing", notes:"<b>4 min. Story moment.</b> Play Dr Okafor's briefing, then DUST. Tap each card after students answer. Keep it neutral: don't hint which way you'd vote."},
-    {type:"chat", label:"Crew chat", notes:"<b>3 min.</b> Four students read the crew chat aloud in parts. Then tap the table rows: <b>how does each speaker sound, and why?</b> Point at Priya's row: that's what we write today."},
+    {type:"radio", key:"vote", label:"Briefing", notes:"<b>4 min. Story moment.</b> Play Dr Okafor's briefing, then DUST. Tap each card after students answer. Keep it neutral: don't hint which way you'd vote. <b>Students listen first.</b> Tap <b>Show the words</b> if they need to read along."},
+    {type:"chat", label:"Crew chat", notes:"<b>3 min.</b> Four students read the crew chat aloud in parts. Then tap the table rows: <b>how does each speaker sound, and why?</b> Point at Priya's row: that's what we write today. <b>Press Next</b> to bring in the table."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Before any talk, students write which they'd choose and why (Dome: one sentence plus a quick drawing of what the crew will find, in Book 1, page 8). Tap the timer: 3 minutes. Most will write it casually. That's fine: they turn it into a polite message in Your turn."},
     {type:"move", key:"m5", label:"Writer's move", notes:"<b>4 min. Writer's move: write a polite message.</b> Read the weak line (the crew chat way), then the strong one. <b>Why would Mission Control prefer the strong one?</b> Tap each card to light up the greeting, the two choices compared with <b>but</b>, and the sign-off. Name it: each sentence in a message is a <b>statement</b>. It gives a fact or a view and ends with a full stop. The example is about jam on purpose, so it doesn't sway the vote. <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"nursery", label:"Watch it built", notes:"<b>3 min. Watch it built.</b> A message about a different decision. Before each press, ask: <b>what does Mission Control need to know next?</b> <b>Think aloud:</b> \"Who is reading this? Dr Okafor. So no lol. I start with Dear, say what we chose, compare the two with but, then sign off.\""},
     {type:"vote", label:"The vote", notes:"<b>8 min. The vote.</b> 5 minutes: partners, then fours, talk it over using a stem from the board. Then a show of hands for each option; tap + to count. Press Lock in the vote. Read the result in role, as Commander Priya. Once it's locked, the board takes the class down that path. Only download or print the winning Book 2."},
     {type:"together", key:"t5", label:"Together", notes:"<b>5 min. Together (the whole class: the We do).</b> Write a short class message for the winning choice: a greeting, our vote, both choices compared with but, and a sign-off. Keep it quick: the vote and the talk are today's main event. Bank words light up when used."},
     {type:"yourturn", key:"y5", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Everyone writes a short polite message: a greeting, their vote, both choices compared with but, and a sign-off. Then, back to the story: 2 sentences about their crew member packing for the trip, which feeds Lesson 6. Orbit adds a reason with and, then says the same idea as a quick line to a friend. Dome works in Book 1, page 8. <b>Guided time today: the Surface group.</b> Co-write the greeting and the but sentence with them using the frame, then let them carry on with their own story lines."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. DUST announces the result."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. DUST announces the result. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    move:{title:"Write a polite message", idea:"The crew chat is casual. Mission Control needs a polite message: a greeting, your choice, and a sign-off.",
      weak:"jam. now. trust us lol",
@@ -1299,14 +1353,14 @@ const LESSONS_456 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>3 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 3-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. These become the describing words in today's noun groups: a cold, silent ridge."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Hand out Book 2 (the winning path only). Today we find out what the crew found."},
-    {type:"read", label:"Episode 2", notes:"<b>9 min. Story moment.</b> Before you start: <b>listen for key words and picture the place.</b> Read the episode aloud. Each part ends at a stage: <b>beginning, build-up, twist, ending</b>. Watch the tension meter climb, then drop. Ask the question before you press Next. At the end, students sketch the place for 30 seconds in their Draft Writing book."},
-    {type:"genre", label:"Genre", notes:"<b>2 min. Name the genre again.</b> Is Episode 2 science fiction too? Take answers before you tap each card. The third card names the three parts: beginning, problem and twist, ending. That is the shape of our own stories. Ask the last question and keep the answers for Lesson 12."},
+    {type:"read", label:"Episode 2", notes:"<b>9 min. Story moment.</b> Before you start: <b>listen for key words and picture the place.</b> Read the episode aloud. Each part ends at a stage: <b>beginning, build-up, twist, ending</b>. Watch the tension meter climb, then drop. At the end, students sketch the place for 30 seconds in their Draft Writing book. <b>Next shows the question</b> when you finish each part, then the next part. Tap Hint if students need it."},
+    {type:"genre", label:"Genre", notes:"<b>2 min. Name the genre again.</b> Is Episode 2 science fiction too? Take answers before you tap each card. The third card names the three parts: beginning, problem and twist, ending. That is the shape of our own stories. Ask the last question and keep the answers for Lesson 12. <b>Press Next</b> once for each question, then for purpose and audience."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students start their own crew member's solo task (Dome: one sentence in Book 2, page 5). They come back and add noun groups and a list in Your turn."},
     {type:"move", key:"m6", label:"Writer's move", notes:"<b>5 min. Writer's move: paint the new place.</b> Read the weak sentence, then the strong one from today's episode. Tap each card: the noun group, the list of three, then the commas in the list. Recap Lesson 1: a comma goes between two describing words too (a battered, dented box). Students write in their English book: <b>in a list, put a comma between each thing, but not before and.</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"remySolo", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy from Lesson 3 starts his solo task. Before each press, ask: <b>what does the reader need to know next?</b> Point at the list and its commas. <b>Think aloud:</b> \"I want you to see the place. I pick three things and list them: tall vines, glass walls and tiny seedlings. A comma between them, and no comma before and.\""},
     {type:"together", key:"t6", label:"Together", notes:"<b>6 min. Together (the whole class: the We do).</b> Send the class crew member from Lesson 3 on a solo task. Write 3 sentences with noun groups and one list of three. Bank phrases light up when used."},
     {type:"yourturn", key:"y6", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Students add noun groups and a list to their first lines, then keep writing until the moment something changes. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 5. <b>Guided time today: the Orbit group.</b> Challenge them to hide a clue for their twist inside their list, and check the commas."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    moveBy:{
      crater:{weak:"Zara saw a box.", strong:'On top of the ice sat <span data-k="n">a battered, dented box</span> with <span data-k="d">a blinking light<span data-k="c">,</span> a snapped aerial and a cracked door.</span>'},
@@ -1373,14 +1427,14 @@ const LESSONS_789 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>4 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 4-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Sort them quickly: which would the reader EXPECT, and which would be a twist? Today's plans need both."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we plan a story with a twist, before we write it."},
-    {type:"taskcard", label:"The task", notes:"<b>2 min. The task.</b> Show the whole task before anyone plans: what the story is, when each part happens, and how long it is for each route. Read the four checklist points aloud. Students will see them on every Your turn screen until Lesson 11, and on Book 2, page 10."},
-    {type:"cards", label:"Tama's story", notes:"<b>4 min. Story moment.</b> Read the scene, then Tama's story in your best dramatic voice. Tap each crew member to hear their reaction. Ask: <b>what did we expect? What did we get?</b> Nothing surprised us, so there was no twist."},
+    {type:"taskcard", label:"The task", notes:"<b>2 min. The task.</b> Show the whole task before anyone plans: what the story is, when each part happens, and how long it is for each route. Read the four checklist points aloud. Students will see them on every Your turn screen until Lesson 11, and on Book 2, page 10. <b>Press Next</b> for the dates, the lengths, then the checklist."},
+    {type:"cards", label:"Tama's story", notes:"<b>4 min. Story moment.</b> Read the scene, then Tama's story in your best dramatic voice. Tap each crew member to hear their reaction. Ask: <b>what did we expect? What did we get?</b> Nothing surprised us, so there was no twist. <b>Press Next</b> once for each card, then for the question, then for the main point."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students think about their crew member's solo task from Lesson 6 and write their twist idea: what the reader will think, and what is really going on (Dome: one sentence in Book 2, page 7, then a drawing in box 2). Expect obvious ideas. They test them in Your turn."},
     {type:"move", key:"m7", label:"Writer's move", notes:"<b>5 min. Writer's move: plan a twist in three parts.</b> Read the weak plan: <b>where is the surprise?</b> Read the strong one. Tap each card to light up that part. Then turn to Book 2, page 6: find the beginning, the problem and twist, and the ending in Episode 2. Students write in their English book: <b>a story has a beginning, a problem and an ending. Time words start each part.</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"remyPlan", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's plan, one part at a time. Before each press, ask: <b>what should the reader think now?</b> Point out the false clue: it is the Orbit challenge. <b>Think aloud:</b> \"If the reader guesses the ending, it isn't a twist. What will they think it is? A monster. What is it really? Something ordinary: Sprout.\""},
     {type:"together", key:"t7", label:"Together", notes:"<b>10 min. Together (the whole class: the We do).</b> Plan the twist for our class crew member's solo task from Lesson 6. Fill in the three boxes, then write the twist in one sentence: the reader thinks..., but really...."},
     {type:"yourturn", key:"y7", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Students test their first lines: is it really a surprise? Then they plan. Orbit plans four parts in the Draft Writing book. Surface uses boxes 1 to 3 in Book 2, page 7. Dome draws three pictures in Book 2, page 7. <b>Guided time today: the Surface group.</b> Plan the first box with them, then check each box starts with a time word. Orbit plans four parts on their own."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    cards:{eyebrow:"Story moment · Crew storytime", title:"The Noise, by Tama",
      lead:["Sol 7. The power was low, so the crew sat around the one working lamp. Tama cleared his throat. \"I've written a story,\" he said. \"It's terrifying.\""],
@@ -1421,13 +1475,13 @@ const LESSONS_789 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>4 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 4-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. These start today's openings."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we write the opening of our stories, using our plans from Lesson 7."},
-    {type:"cards", label:"Three openings", notes:"<b>4 min. Story moment.</b> Read the three openings aloud. Before you reveal anything, take a vote: <b>which one makes you want to read on?</b> Then tap each to hear what DUST thought. Ask: what does Priya's opening tell us that Tama's doesn't? As you read Zara's, point to the speech marks: <b>who is talking?</b> (30 seconds, nothing written.)"},
+    {type:"cards", label:"Three openings", notes:"<b>4 min. Story moment.</b> Read the three openings aloud. Before you reveal anything, take a vote: <b>which one makes you want to read on?</b> Then tap each to hear what DUST thought. Ask: what does Priya's opening tell us that Tama's doesn't? As you read Zara's, point to the speech marks: <b>who is talking?</b> (30 seconds, nothing written.) <b>Press Next</b> once for each card, then for the question, then for the main point."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the first two sentences of their story from their plan (Dome: one sentence in Book 2, page 8, then draw where their crew member is). Don't help yet: they improve it in Your turn."},
     {type:"move", key:"m8", label:"Writer's move", notes:"<b>5 min. Writer's move: hook the reader.</b> Read the weak opening: <b>when? where? who?</b> We can't tell. Read the strong one. Tap each card to light up the time, the place and the character. Students write in their English book: <b>an opening tells the reader when, where and who.</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"remyOpen", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's opening paragraph, from his plan. Before each press, ask: <b>what does the reader need next?</b> The last sentence sets up what the reader expects: that is the first part of the plan. <b>Think aloud:</b> \"The reader needs when, where and who. At midnight tells them when. Now where, with one sense. Then who.\""},
     {type:"together", key:"t8", label:"Together", notes:"<b>12 min. Together (the whole class: the We do).</b> Write the opening paragraph of our class story from the class plan (shown on the right). Push for a time, a place with one sense, and who is there."},
     {type:"yourturn", key:"y8", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Students go back to their first lines, add a time, a place and who is there, then finish the opening paragraph. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 8. <b>Guided time today: the Dome group.</b> Say the frame together, then each student says theirs aloud before writing it."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    cards:{eyebrow:"Story moment · Storm night", title:"Three ways to start",
      lead:["Last night a dust storm shook the dome until morning. DUST asked each crew member to write the first lines of a story about it.","Read all three. Which one makes you want to read on?"],
@@ -1466,13 +1520,13 @@ const LESSONS_789 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>4 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 4-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Say a few aloud, slowly. Sound words and setting details are today's tools for making readers nervous."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we write the scariest part of the story: the build-up and the twist."},
-    {type:"cards", label:"Night sounds", notes:"<b>4 min. Story moment.</b> First, a 1-minute turn-and-talk: <b>have you ever heard a noise at night and imagined the worst?</b> Lights down if you can. Play each sound and ask: <b>what could it be?</b> Take three guesses before you tap to reveal. Then ask: before you knew, how did the sound make you feel? Sounds you can't see build tension."},
+    {type:"cards", label:"Night sounds", notes:"<b>4 min. Story moment.</b> First, a 1-minute turn-and-talk: <b>have you ever heard a noise at night and imagined the worst?</b> Lights down if you can. Play each sound and ask: <b>what could it be?</b> Take three guesses before you tap to reveal. Then ask: before you knew, how did the sound make you feel? Sounds you can't see build tension. <b>Press Next</b> once for each card, then for the question, then for the main point."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the moment their crew member hears or sees something strange, without saying what it really is (Dome: one sentence in Book 2, page 9). They slow it down in Your turn."},
     {type:"move", key:"m9", label:"Writer's move", notes:"<b>5 min. Writer's move: make readers nervous.</b> Read the weak sentence: <b>does it make your heart beat faster?</b> Read the strong one slowly, pausing at each full stop. Tap each card: setting details, sound words, hold it back. These are in the Writer's toolkit, Book 2, page 2. Students write in their English book: <b>a build-up uses setting details and sound words, and waits to show the surprise.</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"remyTwist", label:"Watch it built", notes:"<b>4 min. Watch it built.</b> Remy's build-up and twist. Before each press, ask: <b>what do you think it is now?</b> The red eye is the false clue: it points the reader the wrong way. <b>Think aloud:</b> \"I don't want to say what it is yet. First a setting detail: a leaf. Then a sound. The reader has to wait.\""},
     {type:"together", key:"t9", label:"Together", notes:"<b>12 min. Together (the whole class: the We do).</b> Write the build-up and twist of our class story, following on from our opening (shown on the right). Bank words light up when used."},
     {type:"yourturn", key:"y9", label:"Your turn", notes:"<b>10 min. Your turn.</b> <b>Tap the 10-minute timer (top right) as students start writing.</b> Students slow down their first lines with a setting detail and a sound word, then write the surprise. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 9. <b>Guided time today: the Orbit group.</b> Read their false clues together: does each one really point the wrong way?"},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    cards:{eyebrow:"Story moment · Night recorder", title:"Sol 9, 3:00 am",
      lead:["Zara couldn't sleep. She switched on DUST's night recorder and lay very still in the dark.","Three sounds. Play each one. What do you think it is?"],
@@ -1543,9 +1597,9 @@ const TEXT7 = {
     {t:"DUST HAS WRITTEN A SURVIVAL MANUAL FOR THE NEWCOMERS. IT IS 900 PAGES LONG. CHAPTER 1 IS ABOUT DOORS.", dust:true}
   ],
   reveals:[
-    {cls:"k-goal", k:"The rule", q:"Did the crew keep the one rule? Tap to reveal.", a:"Yes. The water recycler is fixed before the end of the unit, so nothing else breaks. Rule status: safe."},
-    {cls:"k-threat", k:"What's next", q:"Who is coming to Waratah Base? Tap to reveal.", a:"Four new juniors, in three weeks. They have read the same brochure."},
-    {cls:"k-rule", k:"Unit 2", q:"What will the newcomers need? Tap to reveal.", a:"A better guide than the brochure. And shorter than DUST's 900 pages."}
+    {cls:"k-goal", k:"The rule", q:"Did the crew keep the one rule?", a:"Yes. The water recycler is fixed before the end of the unit, so nothing else breaks. Rule status: safe."},
+    {cls:"k-threat", k:"What's next", q:"Who is coming to Waratah Base?", a:"Four new juniors, in three weeks. They have read the same brochure."},
+    {cls:"k-rule", k:"Unit 2", q:"What will the newcomers need?", a:"A better guide than the brochure. And shorter than DUST's 900 pages."}
   ]
 };
 
@@ -1560,13 +1614,13 @@ const LESSONS_1012 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Ask: what would a relieved or proud character DO? Show the feeling, don't name it (Lesson 3). The ending shows how they have changed."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we finish our stories, then check them with the story checklist."},
-    {type:"cards", label:"Three endings", notes:"<b>2 min. Story moment.</b> Read the three endings to Remy's story and take a quick vote: <b>which ending is best?</b> Tap the winner to hear what DUST thought. Ask: in Priya's ending, is the problem solved? How does Remy feel?"},
+    {type:"cards", label:"Three endings", notes:"<b>2 min. Story moment.</b> Read the three endings to Remy's story and take a quick vote: <b>which ending is best?</b> Tap the winner to hear what DUST thought. Ask: in Priya's ending, is the problem solved? How does Remy feel? <b>Press Next</b> once for each card, then for the question, then for the main point."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students write the last lines of their story: how is the problem fixed, and how does their crew member feel now? (Dome: one sentence in Book 2, page 10.) They improve it in Your turn."},
     {type:"move", key:"m10", label:"Writer's move", notes:"<b>5 min. Writer's move: end it well.</b> Read the weak ending: <b>is the problem solved? How does Remy feel?</b> Read the strong one. Tap each card to light up that part. The third card (link back) is the Orbit extra. Students write in their English book: <b>a good ending solves the problem and shows how the character feels.</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"remyEnd", label:"Watch it built", notes:"<b>3 min. Watch it built.</b> Remy's ending, one move at a time. Before each press, ask: <b>what does the reader still need to know?</b> The last line links back to the opening: Remy hated the dark. <b>Think aloud:</b> \"The problem was Sprout stuck in the vines, so first I solve that. Then I show how Remy feels: he grins and switches off his torch.\""},
     {type:"together", key:"t10", label:"Together", notes:"<b>5 min. Together (the whole class: the We do).</b> Write the ending of our class story, following on from our twist (shown on the right). Keep it short: solve the problem and show how our character feels with an action."},
     {type:"yourturn", key:"y10", label:"Your turn", notes:"<b>22 min. Your turn: the main writing time.</b> <b>Tap the 22-minute timer (top right) as students start writing.</b> Students go back to their first lines, finish the ending, then tick the story checklist in Book 2, page 10. Surface and Orbit work in the Draft Writing book; Dome works in Book 2, page 10. Last 5 minutes: partners read each other's story aloud and the writer listens for any part that doesn't make sense. <b>Guided time today: the Surface group, twice.</b> First, check each student's ending solves the problem. Later, tick the story checklist with them on one paragraph each and help them make two changes."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    cards:{eyebrow:"Story moment · Endings", title:"How should Remy's story end?",
      lead:["DUST read Remy's story up to the twist, then asked three crew members to write the ending.","Read all three. Which ending works best?"],
@@ -1605,13 +1659,13 @@ const LESSONS_1012 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. Name the rule for each: names, places, DUST and titles. Today is editing, so capitals matter."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today we edit like authors, then publish a good copy. These are the stories you will read at the Launch Broadcast."},
-    {type:"cards", label:"Tama's message", notes:"<b>2 min. Story moment.</b> Read Tama's message aloud exactly as written, with no pauses (it should feel breathless). Ask: <b>what would Dr Okafor think?</b> Tap one crew member to hear what they would fix."},
+    {type:"cards", label:"Tama's message", notes:"<b>2 min. Story moment.</b> Read Tama's message aloud exactly as written, with no pauses (it should feel breathless). Ask: <b>what would Dr Okafor think?</b> Tap one crew member to hear what they would fix. <b>Press Next</b> once for each card, then for the question, then for the main point."},
     {type:"first", label:"First lines", notes:"<b>3 min. First lines.</b> Students start their good copy: a title, then their first sentence in their neatest handwriting, with every capital and full stop right (Dome: title and one sentence in Book 2, page 11). They keep going in Your turn."},
     {type:"move", key:"m11", label:"Writer's move", notes:"<b>5 min. Writer's move: edit like an author.</b> Read the weak sentence aloud with no pauses. <b>Where does it go wrong?</b> Read the strong one. Tap each card to light up the fix. The checklist is in Book 2, page 11. Students write in their English book: <b>capitals start sentences, names, places and titles.</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"remyEdit", label:"Watch it built", notes:"<b>3 min. Watch it built.</b> Remy's draft gets edited, one fix at a time. Before each press, ask: <b>what else needs fixing?</b> The last move is the title and teaser: the Orbit extra. <b>Think aloud:</b> \"I read it aloud first. Where do I run out of breath? That's where a full stop or a comma is missing.\""},
     {type:"together", key:"t11", label:"Together", notes:"<b>5 min. Together (the whole class: the We do).</b> Edit two or three sentences of our class opening (shown on the right) with the checklist: capitals, full stops and list commas. Then agree on a title."},
     {type:"yourturn", key:"y11", label:"Your turn", notes:"<b>22 min. Your turn: the main writing time.</b> <b>Tap the 22-minute timer (top right) as students start writing.</b> Students edit with the checklist, then publish a good copy in their neatest handwriting in the Draft Writing book: letters sitting on the line, even spaces between words. Beginning EAL/D students can publish a shorter illustrated version. Dome works with a helper in Book 2, page 11. <b>Guided time today: the Dome group, then Surface.</b> Edit one sentence with Dome, then each student checks their own capitals and full stops. Later, check list commas with Surface. <b>After the lesson:</b> collect the published stories for assessment."},
-    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson."}
+    {type:"check", label:"Check", notes:"<b>2 min.</b> Quick check, then log the lesson. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    cards:{eyebrow:"Story moment · Message to Earth", title:"Tama hit Send",
      lead:["Last night, Tama sent a message to Mission Control. He didn't check it first.","Read it aloud exactly as it is written. No pauses allowed."],
@@ -1651,14 +1705,14 @@ const LESSONS_1012 = {
    steps:[
     {type:"warmup", label:"Warm-up", notes:"<b>2 min, as students come in.</b> Students write the heading, the date (on the right) and the Brainstorm subheading in their Draft Writing book, then brainstorm 8 words under <b>Brainstorm</b>. Tap the 2-minute timer and use the time to get the lesson ready. Tap <b>Show ideas</b> at the end and let students add any they missed. These become today's feedback words. Push past good and nice."},
     {type:"start", label:"Mission", notes:"<b>1 min.</b> Read the learning intention. Today is the Launch Broadcast: every story is read aloud, and Earth is listening."},
-    {type:"cards", label:"Sound check", notes:"<b>3 min. Story moment.</b> Read Remy's twist aloud. Then tap each crew member to hear how their sound check went. Ask: <b>what makes a story easy to listen to?</b> Then read the broadcast rules on the card: take turns, face the audience, listen without interrupting, give one helpful comment."},
+    {type:"cards", label:"Sound check", notes:"<b>3 min. Story moment.</b> Read Remy's twist aloud. Then tap each crew member to hear how their sound check went. Ask: <b>what makes a story easy to listen to?</b> Then read the broadcast rules on the card: take turns, face the audience, listen without interrupting, give one helpful comment. <b>Press Next</b> once for each card, then for the question, then for the main point."},
     {type:"first", label:"First lines", notes:"<b>2 min. First lines.</b> Students write how they will introduce their story to the audience (Dome: one sentence in Book 2, page 12). This is what they say before they start reading."},
     {type:"move", key:"m12", label:"Speaker's move", notes:"<b>4 min. Speaker's move: read it like a broadcaster.</b> Read the weak version aloud in one breath. Then read the strong one with the pauses. Tap each card. <b>Where did you slow down? Where did you look up?</b> <b>Press Next</b> for the strong example, then once for each card."},
     {type:"built", key:"remyRead", label:"Watch it read", notes:"<b>3 min. Watch it read.</b> Remy's surprise, marked up for reading aloud. Read each line as it appears, doing what the mark says. Students mark their own twist the same way in Your turn. <b>Think aloud:</b> \"Full stop: I take a breath. Before the twist I stop, look up, then say it.\""},
     {type:"together", key:"t12", label:"Together", notes:"<b>6 min. Together (practice broadcast).</b> The class reads our class story aloud together (shown on the right), with the marks. Then a volunteer reads one paragraph and the class says one thing they liked and gives one helpful comment. Type them in as the class suggests."},
     {type:"yourturn", key:"y12", label:"Your turn", notes:"<b>18 min. Your turn: the broadcast.</b> Crews take turns reading to each other, so everyone presents. Listeners fill in a feedback slip in Book 2, page 12 for each speaker (Dome fills in \"I liked\"; Orbit adds one helpful comment). Each Orbit writer replies to one comment. Finish with three or four volunteers reading to the whole class. <b>Guided time today: the Orbit group.</b> They host: read their teaser, introduce each volunteer, and ask each one a question about their twist."},
-    {type:"radio", key:"text7", label:"Text 7", notes:"<b>3 min. Text 7.</b> Play the message. Tap each card. Ask: <b>did we keep the one rule?</b> Then: why will the newcomers need a better guide than the brochure? That is Unit 2."},
-    {type:"check", label:"Reflect", notes:"<b>3 min.</b> Students answer in their English book: <b>How did I trick my reader? What makes my story science fiction? What will I try next time?</b> Then log the lesson: the water recycler comes back online and the last dome light switches on. <b>After the lesson:</b> mark the published stories against the success criteria, then set the Unit 1 points to Taught or Assessed in the scope and sequence."}
+    {type:"radio", key:"text7", label:"Text 7", notes:"<b>3 min. Text 7.</b> Play the message. Tap each card. Ask: <b>did we keep the one rule?</b> Then: why will the newcomers need a better guide than the brochure? That is Unit 2. <b>Students listen first.</b> Tap <b>Show the words</b> if they need to read along."},
+    {type:"check", label:"Reflect", notes:"<b>3 min.</b> Students answer in their English book: <b>How did I trick my reader? What makes my story science fiction? What will I try next time?</b> Then log the lesson: the water recycler comes back online and the last dome light switches on. <b>After the lesson:</b> mark the published stories against the success criteria, then set the Unit 1 points to Taught or Assessed in the scope and sequence. <b>Press Next</b> for the quick check, then for the Log button."}
    ],
    cards:{eyebrow:"Story moment · Sound check", title:"Testing, testing",
      lead:["One hour until the Launch Broadcast. DUST ran a sound check. Each crew member read the same lines into the microphone."],
@@ -2065,34 +2119,47 @@ function renderLesson(){
   $("#topbar").hidden = false; $("#bottombar").hidden = false;
   screen.style.left="28px"; screen.style.right="28px"; screen.style.top="96px"; screen.style.bottom="92px";
   $("#lessonTag").textContent = L.tag;
-  $("#track").innerHTML = L.steps.map((s,i)=>`<li class="${i<view.step?"done":i===view.step?"now":""}"><button class="node" data-step="${i}" aria-current="${i===view.step?"step":"false"}"><span class="dot">${i+1}</span><span class="lbl">${s.label}</span></button></li>`).join("");
+  $("#track").innerHTML = L.steps.map((s,i)=>`<li class="${i<view.step?"done":i===view.step?"now":""}"><button class="node" data-step="${i}" aria-current="${i===view.step?"step":"false"}" aria-label="${s.label}" title="${s.label}"><span class="dot"></span><span class="lbl">${s.label}</span></button></li>`).join("");
   $("#track").querySelectorAll(".node").forEach(b=>b.addEventListener("click",()=>{view.step=+b.dataset.step; view.sub=0; sfx("next"); renderLesson();}));
   const step = L.steps[view.step];
   const notes = $("#notes");
-  notes.innerHTML = `<div class="nh">Teacher notes · ${step.label}</div>${step.notes||""}`;
+  notes.innerHTML = `<div class="nh">Teacher notes · ${step.label}</div>${step.notes||""}<div class="keys">Keys: ← → or clicker · N notes · T timer · M sound · H base</div>`;
   notes.hidden = $("#notesBtn").getAttribute("aria-pressed")!=="true";
   screen.innerHTML = "";
   const wrap = document.createElement("div"); wrap.className="fade"; wrap.style.position="absolute"; wrap.style.inset="0";
   screen.appendChild(wrap);
   RENDER[step.type](wrap, L, step);
-  $("#prevBtn").disabled = view.step===0 && view.sub===0;
-  $("#nextBtn").innerHTML = view.step===L.steps.length-1 ? "Base ▶" : "Next ▶";
+  showTo(wrap, step);
 }
-function subCount(step){ if(step.type==="read"){ const E=epFor(LESSONS[view.lesson]); return (E?E.chunks:EP1).length; } if(step.type==="built") return BUILT[step.key].moves.length+1; if(step.type==="move") return moveOf(LESSONS[view.lesson]).ways.length+2; return 1; }
+/* Shows the parts of the screen that have arrived so far, without redrawing it, so opened cards stay open. */
+function showTo(el, step){
+  const k = step.type==="read" ? view.sub%2 : view.sub;
+  el.querySelectorAll("[data-at]").forEach(x=>{ const at=+x.dataset.at; x.classList.toggle("later", at>k); x.classList.toggle("arrive", at===k); });
+  el.querySelectorAll("[data-until]").forEach(x=>x.classList.toggle("gone", k>=+x.dataset.until));
+  const L = LESSONS[view.lesson];
+  $("#prevBtn").disabled = view.step===0 && view.sub===0;
+  $("#nextBtn").innerHTML = view.step===L.steps.length-1 && view.sub===subCount(step)-1 ? "Base ▶" : "Next ▶";
+}
+/* True when moving between presses a and b only shows or hides parts already on the screen. */
+function sameDrawing(step, a, b){ return step.type==="read" ? a>>1===b>>1 : step.type in PRESSES; }
+/* How many presses of Next each of these screens takes, counting the first view. */
+const PRESSES = {words:2, genre:6, chat:2, taskcard:4, cards:6, subvert:6, check:3};
+function subCount(step){ if(step.type==="read"){ const E=epFor(LESSONS[view.lesson]); return (E?E.chunks:EP1).length*2; } if(step.type==="built") return BUILT[step.key].moves.length+1; if(step.type==="move") return moveOf(LESSONS[view.lesson]).ways.length+2; return PRESSES[step.type]||1; }
 /* A lesson's writer's move; Lesson 6 differs by vote branch. */
 function moveOf(L){ return Object.assign({}, L.move, L.moveBy ? L.moveBy[branch()||"crater"] : {}); }
+function redraw(step, was){ if(sameDrawing(step, was, view.sub)) showTo(screen, step); else renderLesson(); }
 function next(){
   if(view.screen!=="lesson") return;
   if(!$("#dustbox").hidden){ closeDust(); return; }
   const L = LESSONS[view.lesson], step = L.steps[view.step];
-  if(view.sub < subCount(step)-1){ view.sub++; sfx("reveal"); renderLesson(); return; }
+  if(view.sub < subCount(step)-1){ view.sub++; sfx("reveal"); redraw(step, view.sub-1); return; }
   if(view.step < L.steps.length-1){ view.step++; view.sub=0; sfx("next"); renderLesson(); }
   else goBase();
 }
 function prev(){
   if(view.screen!=="lesson") return;
   const L = LESSONS[view.lesson], step = L.steps[view.step];
-  if(view.sub>0){ view.sub--; sfx("back"); renderLesson(); return; }
+  if(view.sub>0){ view.sub--; sfx("back"); redraw(step, view.sub+1); return; }
   if(view.step>0){ view.step--; view.sub = subCount(L.steps[view.step])-1; sfx("back"); renderLesson(); }
 }
 function icans(L){
@@ -2159,6 +2226,9 @@ function pageCard(n){ const b = BOOK_PAGES[n]; if(!b) return "";
   return `<div class="pgcard">${OPEN_BOOK}<div><div class="pk">Crew Book ${b.book}</div><div class="pg">Open to <b>${b.pg}</b></div>${b.sub?`<div class="ps">${b.sub}</div>`:""}</div></div>`; }
 
 /* ================= step renderers ================= */
+/* Radio screens: listen first, then the words on a tap. */
+function wordsToggle(el){ const b=el.querySelector(".wordsbtn"), t=el.querySelector(".transcript"), l=el.querySelector(".listen");
+  b.addEventListener("click",()=>{ t.hidden=!t.hidden; l.hidden=!t.hidden; el.querySelector(".radio").classList.toggle("reading",!t.hidden); b.textContent=t.hidden?"Show the words":"Hide the words"; sfx("reveal"); }); }
 const RENDER = {
  warmup(el, L){
    const W = L.warm;
@@ -2167,12 +2237,12 @@ const RENDER = {
        <div class="fhead"><div><span class="eyebrow">Warm-up · as you come in</span><h2>Brainstorm <b>8 words</b> ${W.that}</h2></div>
          <button class="ftimer" type="button" title="Timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">${(W.secs||120)/60}:00</span><span class="fl">Start</span></button></div>
        <div class="slots">${W.ideas.slice(0,8).map((w,i)=>`<div class="slot"><span class="no">${i+1}</span><span class="w">${w}</span></div>`).join("")}</div>
-       <div class="brow"><button type="button" class="wreveal">Show ideas</button><span>Write your 8 words under <b style="color:var(--paper)">Brainstorm</b> in your Draft Writing Book.</span></div>
+       <div class="brow"><button type="button" class="wreveal">Show ideas</button></div>
      </div>
      <div class="wcol">${pageCard(view.lesson)}<div class="book panel">
        <div class="bh">${BOOK_ICON}Draft Writing Book</div>
        <div class="hrow"><div class="h1">${W.heading}</div><div class="date">Date: ______</div></div>
-       <ol>${W.subs.slice(0,1).map(x=>`<li>${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</li>`).join("")}</ol>
+       <ol>${W.subs.slice(0,1).map(x=>`<li>${x[0]}</li>`).join("")}</ol>
        <ol class="wl">${[1,2,3,4,5,6,7,8].map(n=>`<li>${n}.</li>`).join("")}</ol>
      </div></div></div>`;
    firstTimer(el.querySelector(".ftimer"), W.secs||120);
@@ -2204,14 +2274,16 @@ const RENDER = {
          <div><div class="who">Incoming: Dr Okafor</div><div class="where">Mission Control, Campbelltown</div></div>
          <div class="wave" aria-hidden="true">${"<i></i>".repeat(14)}</div>
          <span class="spacer" style="flex:1"></span>${speakBtn("playBrief","Play briefing")}</div>
-       <div class="transcript">${BRIEFING.map(p=>`<p class="${p.cue?"cue":""}">${p.t.replace("Here is your one rule","<mark>Here is your one rule</mark>")}</p>`).join("")}</div>
+       <div class="listen"><b>Listen first</b><span>Listen for the answers to these questions.</span></div><div class="transcript" hidden>${BRIEFING.map(p=>`<p class="${p.cue?"cue":""}">${p.t.replace("Here is your one rule","<mark>Here is your one rule</mark>")}</p>`).join("")}</div>
+       <button class="wordsbtn" type="button">Show the words</button>
      </div>
      <div class="tgr">
-       <button class="reveal k-threat"><span class="k">Threat</span><span class="q">What could go wrong? Tap to reveal.</span><span class="a">Systems break, and one problem invites its friends.</span></button>
-       <button class="reveal k-goal"><span class="k">Goal</span><span class="q">What must the crew do? Tap to reveal.</span><span class="a">Keep the base running for nine weeks, until the supply ship arrives.</span></button>
-       <button class="reveal k-rule"><span class="k">Rule</span><span class="q">What is the one rule? Tap to reveal.</span><span class="a">${RULE}</span></button>
+       <button class="reveal k-threat"><span class="k">Threat</span><span class="q">What could go wrong?</span><span class="a">Systems break, and one problem invites its friends.</span></button>
+       <button class="reveal k-goal"><span class="k">Goal</span><span class="q">What must the crew do?</span><span class="a">Keep the base running for nine weeks, until the supply ship arrives.</span></button>
+       <button class="reveal k-rule"><span class="k">Rule</span><span class="q">What is the one rule?</span><span class="a">${RULE}</span></button>
      </div></div>`;
    el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
+   wordsToggle(el);
    const pb = el.querySelector("#playBrief");
    pb.addEventListener("click",()=>playVO(["crackle","u1-okafor-briefing1","u1-okafor-briefing2"], pb, ()=>speak(BRIEFING.map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9})));
  },
@@ -2223,10 +2295,12 @@ const RENDER = {
          <div><div class="who">${V.who}</div><div class="where">${V.where}</div></div>
          <div class="wave" aria-hidden="true">${"<i></i>".repeat(14)}</div>
          <span class="spacer" style="flex:1"></span>${speakBtn("playBrief",V.btn)}</div>
-       <div class="transcript">${V.lines.map(p=>`<p class="${p.cue?"cue":""}${p.dust?" dustl":""}">${p.dust?"<span class=\"dk\">DUST:</span> ":""}${p.t}</p>`).join("")}</div>
+       <div class="listen"><b>Listen first</b><span>Listen for the answers to these questions.</span></div><div class="transcript" hidden>${V.lines.map(p=>`<p class="${p.cue?"cue":""}${p.dust?" dustl":""}">${p.dust?"<span class=\"dk\">DUST:</span> ":""}${p.t}</p>`).join("")}</div>
+       <button class="wordsbtn" type="button">Show the words</button>
      </div>
      <div class="tgr">${V.reveals.map(r=>`<button class="reveal ${r.cls}"><span class="k">${r.k}</span><span class="q">${r.q}</span><span class="a">${r.a}</span></button>`).join("")}</div></div>`;
    el.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("open"); sfx("reveal"); }));
+   wordsToggle(el);
    const pb = el.querySelector("#playBrief");
    pb.addEventListener("click",()=>playVO(V.clips, pb, ()=>speak(V.lines.filter(p=>V.all||!p.dust).map(p=>p.t).join(" "), pb, {rate:.92, pitch:.9})));
  },
@@ -2252,7 +2326,7 @@ const RENDER = {
    el.innerHTML = `<div class="chat">
      <div class="chatlog"><span class="eyebrow">Crew chat · Waratah Base</span>
        ${CREW_CHAT.map((c,i)=>`<div class="bub ${i%2?"r":""}"><span class="av" style="background-image:url(${ART}crew-${c.n.toLowerCase()}.jpg)" aria-hidden="true"></span><div><b>${c.n}</b><p>${c.t}</p></div></div>`).join("")}</div>
-     <div class="panel whohow"><span class="eyebrow">Who is talking to who?</span><h3>How does each one sound? Tap a row.</h3>
+     <div class="panel whohow" data-at="1"><span class="eyebrow">Who is talking to who?</span><h3>How does each one sound? Tap a row.</h3>
        <div class="wh head"><span>Speaker</span><span>Talking to</span><span>How it sounds</span></div>
        ${WHO_HOW.map((r,i)=>`<button class="wh ${i===3?"star":""}"><span><b>${r[0]}</b></span><span>${r[1]}</span><span class="how"><i>Tap</i><em>${r[2]}</em></span></button>`).join("")}
        <p class="small">Priya's message is the one we write today.</p></div></div>`;
@@ -2304,7 +2378,7 @@ const RENDER = {
  words(el){
    el.innerHTML = `<div class="words">
      <div class="bigwords">${BIGWORDS.map((w,i)=>`<button class="bw" data-i="${i}"><span class="w">${w.map(s=>`<span>${s}</span>`).join("")}</span><span class="hint">Tap to break it up</span></button>`).join("")}</div>
-     <div class="wall"><h3>Mars word parts</h3>
+     <div class="wall" data-at="1"><h3>Mars word parts</h3>
        <div class="parts">${PARTS.map(p=>`<button class="part"><span class="p">${p[0]}</span><span class="m">${p[1]}</span><span class="e">${p[2]}</span></button>`).join("")}</div></div></div>`;
    el.querySelectorAll(".bw").forEach(b=>b.addEventListener("click",()=>{
      b.classList.toggle("split");
@@ -2335,14 +2409,14 @@ const RENDER = {
    const F = L.first, A = L.audit||{}, DF = A.dfirst||{};
    const dstart = DF.starter || F.dstarter;
    el.innerHTML = `<div class="first">
-     <div class="head fhead"><div><span class="eyebrow">First lines</span><h2>Start your writing</h2></div>
+     <div class="head fhead"><div><h2>First lines</h2></div>
        <button class="ftimer" type="button" title="Timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc"/></svg><span class="ft">3:00</span><span class="fl">Start</span></button></div>
      <div class="prompt panel">${F.prompt}</div>
      <div class="fcols">
        <div class="fc panel"><div class="ch"><span class="route-mark rm-dome"></span><b>Dome</b></div><div class="do">${F.dome}</div>${DF.bank?`<div class="dbank">${DF.bank.map(w=>`<span class="chip">${w}</span>`).join("")}</div>`:""}<div class="starter">${dstart}</div>${DF.ex?`<div class="dex"><b>Like this:</b> ${DF.ex}</div>`:""}${F.ddraw?`<div class="ddraw">${PENCIL}${F.ddraw}</div>`:""}<div class="where">${BOOK_ICON}${F.dwhere}</div></div>
        <div class="fc panel"><div class="ch"><span class="route-mark rm-surface"></span><span class="route-mark rm-orbit"></span><b>Surface and Orbit</b></div><div class="do">${F.orbit}</div><div class="starter">${F.ostarter}</div><div class="where">${BOOK_ICON}Draft Writing book</div></div>
      </div>
-     <div class="later">Just start. <span class="bs">Use a word from your brainstorm.</span> You will come back to these lines later and make them better.</div></div>`;
+     <div class="tip">Use a word from your brainstorm.</div></div>`;
    firstTimer(el.querySelector(".ftimer"), F.secs||180);
  },
 
@@ -2351,10 +2425,10 @@ const RENDER = {
    el.innerHTML = `<div class="genre">
      <div class="gl panel"><span class="eyebrow">${G.eyebrow}</span><h2>${G.title}</h2>
        <div class="grow"><span class="lab">What it is</span><div>${G.what}</div></div>
-       <div class="grow two"><div><span class="lab">Purpose</span><div>${G.purpose}</div></div><div><span class="lab">Audience</span><div>${G.audience}</div></div></div>
-       <div class="gask">${G.ask}</div></div>
-     <div class="gr"><span class="eyebrow" style="color:var(--apricot)">How we know: evidence from ${G.from}</span>
-       ${G.clues.map((c,i)=>`<button class="gclue panel hid" data-i="${i}"><span class="q">${c[0]}</span><span class="a">${c[1]}</span><span class="tap">Tap to reveal</span></button>`).join("")}</div></div>`;
+       <div class="grow two" data-at="5"><div><span class="lab">Purpose</span><div>${G.purpose}</div></div><div><span class="lab">Audience</span><div>${G.audience}</div></div></div>
+       <div class="gask" data-at="5">${G.ask}</div></div>
+     <div class="gr"><span class="eyebrow" data-at="1" style="color:var(--apricot)">How we know: evidence from ${G.from}</span>
+       ${G.clues.map((c,i)=>`<button class="gclue panel hid" data-i="${i}" data-at="${i+1}"><span class="q">${c[0]}</span><span class="a">${c[1]}</span><span class="tap">Tap to reveal</span></button>`).join("")}</div></div>`;
    el.querySelectorAll(".gclue").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("hid"); sfx("reveal"); }));
  },
 
@@ -2362,9 +2436,9 @@ const RENDER = {
    const T = TASK_CARD;
    el.innerHTML = `<div class="taskcard">
      <div class="tl panel"><span class="eyebrow">The task</span><h2>${T.title}</h2><p class="what">${T.what}</p>
-       <div class="when">${T.when.map(w=>`<div><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</div>
-       <div class="len"><div class="lab">How long?</div>${T.length.map(l=>`<div class="lrow"><span class="route-mark rm-${l[0]}"></span><b>${l[1]}</b><span>${l[2]}</span></div>`).join("")}</div></div>
-     <div class="tr panel"><span class="eyebrow">My story checklist</span><h3>My story has...</h3>
+       <div class="when" data-at="1">${T.when.map(w=>`<div><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</div>
+       <div class="len" data-at="2"><div class="lab">How long?</div>${T.length.map(l=>`<div class="lrow"><span class="route-mark rm-${l[0]}"></span><b>${l[1]}</b><span>${l[2]}</span></div>`).join("")}</div></div>
+     <div class="tr panel" data-at="3"><span class="eyebrow">My story checklist</span><h3>My story has...</h3>
        ${CHECKLIST.map((c,i)=>`<div class="ck"><span class="box"></span><span>${i+1}. ${c}</span></div>`).join("")}
        <p class="note">This checklist is on the Your turn screen in Lessons 7 to 11, and in Book 2.</p></div></div>`;
  },
@@ -2374,8 +2448,8 @@ const RENDER = {
      <div class="def panel"><span class="eyebrow">Writer's move</span><div class="word">${L.subvert.word||"subvert"}</div><div class="say">${L.subvert.say||"sub · vert"}</div>
        <div class="mean">${L.subvert.mean||'To <u>set up what the reader expects</u>, then do something different.'}</div>
        <div class="pattern">${(L.subvert.pattern||["Set up","Twist","Show it","Reaction"]).map(x=>`<span>${x}</span>`).join("<b>→</b>")}</div>
-       ${L.subvert.weak?`<div class="mini"><div class="mrow weak"><span class="lab">Weak</span>${L.subvert.weak}</div><div class="mrow strong"><span class="lab">Strong</span>${L.subvert.strong}</div></div>`:`<p class="small" style="font-size:20px;margin:0">That is our whole unit: science fiction that surprises the reader.</p>`}</div>
-     <div class="egs">${L.subvert.egs.map((e,i)=>`<div class="eg panel"><span class="src">${e.src}</span>
+       ${L.subvert.weak?`<div class="mini"><div class="mrow weak" data-at="4"><span class="lab">Weak</span>${L.subvert.weak}</div><div class="mrow strong" data-at="5"><span class="lab">Strong</span>${L.subvert.strong}</div></div>`:`<p class="small" style="font-size:20px;margin:0">That is our whole unit: science fiction that surprises the reader.</p>`}</div>
+     <div class="egs">${L.subvert.egs.map((e,i)=>`<div class="eg panel" data-at="${i+1}"><span class="src">${e.src}</span>
         <div class="half exp"><span class="lab">Sets up</span>${e.exp}</div>
         <button class="half tw hidden-tw" data-i="${i}"><span class="lab">Then</span><span class="txt">${e.tw}</span></button></div>`).join("")}</div></div>`;
    el.querySelectorAll("button.tw").forEach(b=>b.addEventListener("click",()=>{ b.classList.toggle("hidden-tw"); sfx("reveal"); }));
@@ -2383,16 +2457,16 @@ const RENDER = {
 
  built(el, L, step){
    const B = BUILT[step.key], k = view.sub; /* k = number of moves shown */
-   const mv = B.moves.map((m,i)=>`<div class="mv ${i<k-1?"done":i===k-1?"now":""}"><span class="d">${i+1}</span><span>${m[0]}</span></div>`).join("");
+   const mv = B.moves.map((m,i)=> i>=k ? "" : `<div class="mv ${i<k-1?"done":i===k-1?"now":""}"><span class="d">${i+1}</span><span>${m[0]}</span></div>`).join("");
    const sentences = B.list ? B.moves.map((m,i)=> i>=k ? "" : `<div class="prow ${i===k-1?"now":""}"><b>${m[0]}</b><span>${m[1]}</span></div>`).join("")
      : B.moves.map((m,i)=>{ if(m[1]==="(profile)") return ""; if(i>=k) return ""; return `<span class="${i===k-1?"now":""}">${m[1]}</span>`; }).join(" ");
    const showCard = B.card && k>=1;
    el.innerHTML = `<div class="built${B.list?" wide":""}">
-     ${B.list?"":`<div class="moves"><span class="eyebrow">Watch it built</span><h2>${B.title}</h2><span class="sub">${B.sub}</span>${mv}</div>`}
-     <div class="para panel"><div class="ph"><div><span class="eyebrow">${B.list?`Watch it built · ${B.sub}`:"Model"}</span><h3>${B.title}</h3></div>${speakBtn("readModel","Read the model")}</div>
+     ${B.list?"":`<div class="moves"><span class="eyebrow">Watch it built</span>${mv}</div>`}
+     <div class="para panel"><div class="ph"><div><span class="eyebrow">${B.list?`Watch it built · ${B.sub}`:B.sub}</span><h3>${B.title}</h3></div>${speakBtn("readModel","Read the model")}</div>
        ${showCard?`<div class="card">${B.card}</div>`:""}
        <div class="pt${B.list?" list":""}">${k===0?`<span class="ghost">Press Next to watch it being built, one move at a time.</span>`:sentences}</div>
-       <div class="ask">${k<B.moves.length?`<span>▶ Before the next press, ask: what should come next?</span>`:`<span>✓ Built. Read it aloud together.</span>`}</div></div></div>`;
+       <div class="ask">${k<B.moves.length?`<span>What should come next?</span>`:`<span>✓ Built. Read it aloud together.</span>`}</div></div></div>`;
    const rb = el.querySelector("#readModel");
    rb.addEventListener("click",()=>speak(B.moves.filter(m=>m[1]!=="(profile)").slice(0,Math.max(k,0)).map(m=>m[1]).join(" ")||B.title, rb));
  },
@@ -2513,23 +2587,26 @@ const RENDER = {
  },
 
  read(el, L){
-   const k = view.sub; const E = epFor(L);
+   const k = view.sub>>1; const E = epFor(L); /* two presses a part: the text, then the question */
    const CH = E ? E.chunks : EP1, ST = E ? E.stops : EP1_STOPS;
-   const story = CH.slice(0,k+1).map((chunk,ci)=>chunk.map(p=>`<p class="${ci===k?"new":""}">${p}</p>`).join("")).join("");
+   const story = CH[k].map(p=>`<p class="new">${p}</p>`).join("");
    const s = ST[k]; const TENSION=[2,4,5,1];
    const words = E ? E.words : [["capsule","the small part of a rocket where people sit"],["gauge","a dial that measures something"],["cramped","too small, not enough room"],["sol","one day on Mars"],["gone pear-shaped","gone wrong (a saying)"]];
+   const said = CH[k].join(" ").replace(/<[^>]+>/g,""), here = words.filter(w=>new RegExp("\\b"+w[0]+"s?\\b","i").test(said));
    el.innerHTML = `<div class="read ${E?"ep":""}">
      <div class="page panel">
        <div class="ph"><div><span class="eyebrow">${E?"Text 6 · "+E.eyebrow:"Text 3 · Episode 1"}</span><h2>${E?E.title:"Nothing Like the Brochure"}</h2></div>${speakBtn("readEp","Read this part")}</div>
        <div class="story" id="story">${story}</div>
-       <div class="pager"><span class="pips">${CH.map((_,i)=>`<i class="${i<=k?"on":""}"></i>`).join("")}</span><span>${k<CH.length-1?"Next ▶ reads on":"End of the episode"}</span></div>
+       <div class="pager"><span class="pips">${CH.map((_,i)=>`<i class="${i<=k?"on":""}"></i>`).join("")}</span><span>${k<CH.length-1?`Part ${k+1} of ${CH.length}`:"The last part"}</span></div>
      </div>
-     <div class="side">${E?`<div class="tension" aria-label="Tension level ${TENSION[k]} of 5"><span class="tl">Tension</span>${[1,2,3,4,5].map(i=>`<i class="${i<=TENSION[k]?"on":""}"></i>`).join("")}<span class="stg">${["Beginning","Build-up","Twist","Ending"].map((x,i)=>`<b class="${i===k?"now":""}">${x}</b>`).join("")}</span></div>`:""}<div class="stop"><span class="sk">${s.k}</span><div class="ask">${s.ask}</div><p>${s.hint}</p></div>
-       ${!E&&k===CH.length-1?`<div class="realpic">${pic("l2-real-base","Inside the real Waratah Base: cramped and dusty")}</div>`:""}<div class="panel wordnotes" ${!E&&k===CH.length-1?'hidden':""}><h3>Word help</h3>
-         ${words.map(w=>`<div class="wn"><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</div></div></div>`;
+     <div class="side">${E?`<div class="tension" aria-label="Tension level ${TENSION[k]} of 5"><span class="tl">Tension</span>${[1,2,3,4,5].map(i=>`<i class="${i<=TENSION[k]?"on":""}"></i>`).join("")}<span class="now">${["Beginning","Build-up","Twist","Ending"][k]}</span></div>`:""}<div class="stop" data-at="1"><span class="sk">${E?"Think":s.k}</span><div class="ask">${s.ask}</div><button class="hintbtn" type="button">Hint</button><p hidden>${s.hint}</p></div>
+       ${!E&&k===CH.length-1?`<div class="realpic">${pic("l2-real-base","Inside the real Waratah Base: cramped and dusty")}</div>`:""}<div class="panel wordnotes" data-until="1" ${here.length&&(E||k<CH.length-1)?"":"hidden"}><h3>Word help</h3>
+         ${here.map(w=>`<div class="wn"><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</div></div></div>`;
+   const hb = el.querySelector(".hintbtn"); hb.addEventListener("click",()=>{ hb.hidden=true; hb.nextElementSibling.hidden=false; sfx("reveal"); });
    const rb = el.querySelector("#readEp");
    rb.addEventListener("click",()=>speak(CH[k].join(" "), rb, {rate:.92}));
-   const st = el.querySelector("#story"); const nw = st.querySelector("p.new"); if(nw) st.scrollTop = nw.offsetTop - 20;
+   const st = el.querySelector("#story"); /* a long part gets slightly smaller type, so nothing scrolls */
+   for(let z=31; z>25 && st.scrollHeight>st.clientHeight+1; z--) st.style.fontSize = (z-1)+"px";
  },
 
  cards(el, L){
@@ -2538,8 +2615,8 @@ const RENDER = {
      <div class="cl panel"><span class="eyebrow">${C.eyebrow}</span><h2>${C.title}</h2>
        ${C.lead.map(p=>`<p class="lead">${p}</p>`).join("")}
        ${C.quote?`<div class="cquote"><div class="qh"><span class="lab">${C.quote.label}</span>${speakBtn("readQuote","Read it")}</div>${C.quote.text}</div>`:""}
-       <div class="stop"><div class="ask">${C.q}</div><p>${C.hint}</p></div></div>
-     <div class="citems">${C.items.map((it,i)=>`<div class="citem panel" data-i="${i}">
+       <div class="stop" data-at="4"><div class="ask">${C.q}</div><p data-at="5">${C.hint}</p></div></div>
+     <div class="citems">${C.items.map((it,i)=>`<div class="citem panel" data-i="${i}" data-at="${i+1}">
        ${it.av?`<span class="av" style="background-image:url(${ART}crew-${it.av.toLowerCase()}.jpg)" aria-hidden="true"></span>`:`<span class="num">${i+1}</span>`}
        <div class="cbody"><b class="nm">${it.h}</b>${it.t?`<p class="ct">${it.t}</p>`:""}
          ${it.snd?`<button class="play" data-s="${it.snd}" type="button">▶ Play the sound</button>`:""}
@@ -2556,8 +2633,8 @@ const RENDER = {
      <div class="self panel"><span class="eyebrow">Check in</span><h2>How did you go?</h2>
        <div class="icans">${icans(L)}</div>
        <div class="thumbs"><span>👍 I can</span><span>👋 Nearly</span><span>👎 Not yet</span></div>
-       <button class="logbtn ${isDone?"done":""}" id="logBtn">${isDone?"Lesson logged ✓ (hear DUST again)":"Log this lesson"}</button></div>
-     <div class="quiz panel"><span class="eyebrow">Quick check · hands up first</span>
+       <button class="logbtn ${isDone?"done":""}" id="logBtn" data-at="2">${isDone?"Lesson logged ✓ (hear DUST again)":"Log this lesson"}</button></div>
+     <div class="quiz panel" data-at="1"><span class="eyebrow">Quick check · hands up first</span>
        <div class="qq">${Q.q}</div>
        ${Q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="l">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}
      </div></div>`;

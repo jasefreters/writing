@@ -32,6 +32,7 @@ Warm-up "8 words that…" (2 to 4 min) · story moment, different every lesson �
 - Student pages have no grammar-program labels, no spoilers, no teacher talk, and never the words support, core or stretch.
 - The Your turn screen shows only what students need while they write: I can lines, one task line, 2 to 4 short numbered steps, the Orbit extra, the starter and the Dome word bank. The WAGOLL, writer's move and checklist open on a tap.
 - Nothing on a screen is cut off at board size. Together keeps the task and frame in view, with word banks and the example on tabs. The writer's move shows the weak example, the strong one, then one move per press of Next.
+- One new thing at a time. A screen opens with only what students need first, and each press of Next adds one part (`data-at` in the renderer, counts in `PRESSES`). Text that is read aloud or played is not competing with a question or a word list. The point of a discussion never shows before the discussion.
 - Name the genre in two lessons: what it is, how we know, why writers use it.
 - Check invented names against the class list, on Jason's side. Never put class data in this repository.
 - Rubrics are A to E for Year 5 and Year 6 on the same criteria. A sound Year 5 is a Year 5 C and a Year 6 D. Anchor them in the ACARA work samples.

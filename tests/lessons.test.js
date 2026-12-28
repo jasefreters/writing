@@ -154,3 +154,54 @@ for (const unit of ['unit-1', 'unit-1-stage-2']) {
     await page.close();
   });
 }
+
+// Every other lesson screen, on both vote paths: with each card, hint and word list opened, nothing is cut off,
+// every part has arrived by the last press, and a card opened on one press is still open on the next.
+for (const unit of ['unit-1', 'unit-1-stage-2']) {
+  for (const path of ['crater', 'rover']) {
+    test(`${unit}: story, check and first lines screens fit and arrive in order (${path} path)`, async () => {
+      const page = await open(unit);
+      await page.addStyleTag({ content: '*{animation:none!important;transition:none!important}' });
+      const bad = await page.evaluate((path) => {
+        store.set('vote', path);
+        const bad = [];
+        const types = /^(warmup|start|radio|read|subvert|cards|genre|chat|taskcard|first|words|check)$/;
+        const taps = '.reveal:not(.open), .gclue.hid, .citem .flip:not(.open), .hidden-tw, button.wh:not(.open), .hintbtn:not([hidden]), .wordsbtn, .wreveal';
+        const shown = (e) => e.offsetParent && getComputedStyle(e).visibility !== 'hidden';
+        for (let n = 1; n <= 12; n++) LESSONS[n].steps.forEach((s, i) => {
+          if (!types.test(s.type)) return;
+          view.screen = 'lesson'; view.lesson = n; view.step = i; view.sub = 0;
+          renderLesson();
+          const words = new Set();
+          for (let q = 0; ; q++) {
+            const at = `lesson ${n} ${s.type} press ${q}`, el = document.querySelector('#screen');
+            const fits = (how) => {
+              const floor = el.getBoundingClientRect().bottom + 2;
+              el.querySelectorAll('*').forEach((e) => {
+                if (!shown(e)) return;
+                if (/auto|scroll|hidden/.test(getComputedStyle(e).overflowY) && e.clientHeight && e.scrollHeight > e.clientHeight + 3) bad.push(`${at} (${how}): ${e.className} is cut off by ${e.scrollHeight - e.clientHeight}`);
+                if (e.getBoundingClientRect().bottom > floor && e.innerText && e.innerText.trim()) bad.push(`${at} (${how}): ${e.className} runs off the bottom`);
+              });
+            };
+            fits('closed');
+            [...el.querySelectorAll(taps)].filter(shown).forEach((b) => b.click());
+            fits('opened');
+            el.querySelectorAll('.wn b').forEach((w) => words.add(w.textContent));
+            if (q === subCount(s) - 1) break;
+            const open = el.querySelectorAll('.reveal.open, .gclue:not(.hid), .flip.open, .tw:not(.hidden-tw), .wh.open').length;
+            next();
+            if (view.step !== i || view.sub !== q + 1) { bad.push(at + ': Next skipped a press'); break; }
+            if (el.querySelectorAll('.reveal.open, .gclue:not(.hid), .flip.open, .tw:not(.hidden-tw), .wh.open').length < open) bad.push(at + ': an opened card closed again');
+          }
+          const left = [...document.querySelectorAll('#screen [data-at]')].filter((e) => !shown(e));
+          if (left.length) bad.push(`lesson ${n} ${s.type}: ${left.length} parts never appear`);
+          if (s.type === 'read' && words.size !== 5) bad.push(`lesson ${n}: word help shows ${words.size} of 5 words`);
+        });
+        return bad;
+      }, path);
+      assert.deepStrictEqual(bad, []);
+      assert.deepStrictEqual(page.errors, []);
+      await page.close();
+    });
+  }
+}
