@@ -125,3 +125,32 @@ for (const unit of ['unit-1', 'unit-1-stage-2']) {
     await page.close();
   });
 }
+
+// Together, Writer's move, Watch it built and the brochure: nothing is cut off, on any press of Next or any tab.
+for (const unit of ['unit-1', 'unit-1-stage-2']) {
+  test(`${unit}: teaching screens fit the board on every press`, async () => {
+    const page = await open(unit);
+    const bad = await page.evaluate(() => {
+      const bad = [];
+      for (let n = 1; n <= 12; n++) LESSONS[n].steps.forEach((s, i) => {
+        if (!/^(move|built|together|brochure)$/.test(s.type)) return;
+        view.screen = 'lesson'; view.lesson = n; view.step = i;
+        for (let q = 0; q < subCount(s); q++) {
+          view.sub = q; renderLesson();
+          const tabs = [...document.querySelectorAll('.tabrow button')];
+          for (const t of tabs.length ? tabs : [null]) {
+            if (t) t.click();
+            document.querySelectorAll('.tg-left, .pt, .poster .body').forEach((e) => {
+              if (e.scrollHeight > e.clientHeight + 12) bad.push(`lesson ${n} ${s.type} press ${q}: text is cut off`);
+            });
+          }
+        }
+        if (s.type === 'move' && document.querySelector('.move .later')) bad.push(`lesson ${n}: a move never appears`);
+      });
+      return bad;
+    });
+    assert.deepStrictEqual(bad, []);
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}
