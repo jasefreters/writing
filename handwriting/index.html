@@ -292,7 +292,7 @@ function go(d){const s=scr[si];if(d>0){if(pi<s.n-1)pi++;else if(si<scr.length-1)
 function menu(){run++;clearInterval(tick);tick=null;L=null;const T=TYPING[D.stage];
  stage.innerHTML=`<div class="hero"></div><div class="head"><div class="k">Red Planet Juniors · Stage ${D.stage} · Unit 1</div><h1>Handwriting base</h1><p>Two 15-minute handwriting lessons and one typing session a week.</p></div>
  <nav class="wks">${[1,2,3].map(w=>`<div><h2>Week ${w}</h2>${D.lessons.filter(l=>l.wk===w).map(l=>`<a class="tile" href="#${l.n}"><small><span>Lesson ${l.n}</span><span>15 min</span></small><strong>${esc(l.title)}</strong></a>`).join('')}<a class="tile typ" href="#t${w}"><small><span>Typing ${w}</span><span>15 min</span></small><strong>${T[w-1].title}</strong></a></div>`).join('')}</nav>
- <div class="foot"><span>In a lesson: Space or → next · N teacher notes · T timer · B back to this base</span><a class="boards" href="../">← All boards</a></div>`}
+ <div class="foot"><span>In a lesson: Space or → next · N teacher notes · T timer · B back to this base</span><a class="boards" href="../stage-${D.stage}/">← Stage ${D.stage}</a></div>`}
 function open_(){const q=/^y(\d)-?(.*)$/.exec(location.hash.slice(1)),o=q?Y.indexOf('Year '+q[1]):-1;ONLY=o<0?null:o;YS=o<0?[0,1]:[o];
  const h=q?q[2]:location.hash.slice(1),t=/^t([1-3])$/.exec(h);if(t){L={...TYPING[D.stage][t[1]-1],typ:1,i:t[1]-1}}else if(/^[1-6]$/.test(h)){L={...D.lessons[h-1],i:h-1};if(ONLY!==null)L.title=L.y[ONLY].focus}else if(ONLY!==null)return location.replace(yearPage());else return menu();scr=screens(L);si=pi=0;lastS=-1;shell();show()}
 addEventListener('hashchange',open_);

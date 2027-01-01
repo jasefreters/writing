@@ -4,30 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Red Planet Juniors boards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Nunito:wght@800;900&display=swap">
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#0f1a2b;color:#f4f1e8;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-main{max-width:520px;width:100%}
-h1{font-size:1.8rem;margin:0 0 1rem}
-a{display:block;padding:1rem 1.25rem;margin:.5rem 0;border-radius:12px;background:#1d3150;color:#ffd27a;text-decoration:none;font-weight:700;font-size:1.2rem}
-h2{font-size:1.1rem;margin:1.75rem 0 .5rem}
-.years{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.years a{margin:0;text-align:center;font-size:1.5rem;background:#1c6f6c;color:#fff}
-a:hover,.years a:hover{background:#27426b}
+/* The front door: the base at sunset, then six doors into the boards. Same colours and lettering as the boards. */
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;color:#F4EFE6;font-family:"Nunito","Segoe UI",system-ui,sans-serif;
+background:linear-gradient(180deg,rgba(27,36,64,.5) 0,rgba(27,36,64,0) 26%,rgba(27,36,64,.25) 48%,#1B2440 88%),url('unit-1/art/menu-base.jpg') center/cover #1B2440}
+main{width:100%;max-width:1320px;margin:0 auto;padding:clamp(20px,5vh,56px) clamp(14px,3vw,48px) clamp(20px,5vh,48px);flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(120px,24vh,300px)}
+h1{font-family:"Saira Stencil One","Arial Black",Impact,sans-serif;font-weight:400;font-size:clamp(44px,8vw,120px);line-height:.95;margin:0;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+p{font-weight:800;font-size:clamp(17px,2vw,26px);margin:10px 0 0;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px)}
+a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(112px,19vh,190px);padding:clamp(10px,1.4vw,20px);border-radius:18px;border:3px solid #F4EFE6;overflow:hidden;color:#fff;text-decoration:none;background:linear-gradient(180deg,rgba(21,32,58,0) 20%,rgba(21,32,58,.92) 88%),var(--p) center/cover #24305a;box-shadow:0 14px 34px rgba(0,0,0,.45);font-family:"Saira Stencil One","Arial Black",Impact,sans-serif;font-size:clamp(23px,3.4vw,48px);line-height:1;transition:transform .2s,border-color .2s}
+a small{font:800 clamp(13px,1.4vw,20px)/1.2 "Nunito","Segoe UI",sans-serif;color:#F2C230;margin-top:5px}
+a.stage{border-color:#F2C230}
+a:hover,a:focus-visible{transform:translateY(-5px);border-color:#E8A36C;outline:none}a:focus-visible{outline:4px solid #F2C230;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>Red Planet Juniors</h1>
-<h2>One year group</h2>
-<div class="years"><a href="year-3/">Year 3</a><a href="year-4/">Year 4</a><a href="year-5/">Year 5</a><a href="year-6/">Year 6</a></div>
-<h2>Composite class: Stage 2, Years 3 and 4</h2>
-<a href="unit-1-stage-2/">Unit 1: Waratah Base</a>
-<a href="grammar-stage-2/">Grammar and punctuation: Unit 1</a>
-<a href="handwriting-stage-2/">Handwriting and typing: Unit 1</a>
-<h2>Composite class: Stage 3, Years 5 and 6</h2>
-<a href="unit-1/">Unit 1: Waratah Base</a>
-<a href="grammar/">Grammar and punctuation: Unit 1</a>
-<a href="handwriting/">Handwriting and typing: Unit 1</a>
+<div><h1>Red Planet Juniors</h1><p>Choose your class to start today's mission.</p></div>
+<nav>
+<a href="year-3/" style="--p:url('unit-1/art/l1-rocket.jpg')">Year 3</a>
+<a href="year-4/" style="--p:url('unit-1/art/l3-rover.jpg')">Year 4</a>
+<a class="stage" href="stage-2/" style="--p:url('unit-1/art/l2-real-base.jpg')">Stage 2<small>Years 3 and 4</small></a>
+<a href="year-5/" style="--p:url('unit-1/art/l5-crater.jpg')">Year 5</a>
+<a href="year-6/" style="--p:url('unit-1/art/l9-greenhouse.jpg')">Year 6</a>
+<a class="stage" href="stage-3/" style="--p:url('unit-1/art/l8-storm.jpg')">Stage 3<small>Years 5 and 6</small></a>
+</nav>
 </main>
 </body>
 </html>

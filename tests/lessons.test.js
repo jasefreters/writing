@@ -376,31 +376,32 @@ for (const [h, y] of [['handwriting-stage-2', 3], ['handwriting-stage-2', 4], ['
   });
 }
 
-// Year pages: every link opens the right lesson, and the way back is that year's page.
-for (const y of [3, 4, 5, 6]) {
-  test(`year-${y}: every lesson opens and leads back`, async () => {
-    const page = await open('year-' + y);
-    const back = `/year-${y}/`;
+// Year and stage pages: every link opens the right board, writing opens at the base, and the way back is the same page.
+for (const y of ['Year 3', 'Year 4', 'Stage 2', 'Year 5', 'Year 6', 'Stage 3']) {
+  const dir = y.toLowerCase().replace(' ', '-');
+  test(`${dir}: every link opens and leads back`, async () => {
+    const page = await open(dir);
+    const back = `/${dir}/`;
     const links = await page.$$eval('main a', (a) => a.map((e) => ({ href: e.getAttribute('href'), name: e.lastChild.textContent })));
-    assert.strictEqual(links.length, 24);
+    assert.strictEqual(links.length, 15);
     const go = async (href) => { // folders have no index page on disk, so add it
       await page.goto('about:blank');
-      await page.goto(new URL(href.replace('/#', '/index.html#'), url('year-' + y)).href);
+      await page.goto(new URL(href.replace('/#', '/index.html#'), url(dir)).href);
     };
     await page.route((u) => u.protocol === 'file:' && u.pathname.endsWith('/'), (r) => r.fulfill({ contentType: 'text/html', body: 'folder' }));
     for (const { href, name } of links) {
       await go(href);
       if (href.includes('unit-1')) {
-        const st = await page.evaluate(() => ({ n: view.lesson, t: LESSONS[view.lesson].title }));
-        assert.ok(href.endsWith('-l' + st.n)); assert.strictEqual(st.t, name);
-        await page.evaluate(() => goBase());
-        assert.strictEqual(await page.locator('a.allboards').innerText(), '← Year ' + y);
+        assert.strictEqual(await page.evaluate(() => view.screen), 'menu');
+        assert.strictEqual(await page.locator('#screen .tile').count(), 12);
+        assert.strictEqual(await page.locator('a.allboards').innerText(), '← ' + y);
         await page.locator('a.allboards').click();
       } else {
         assert.ok((await page.locator('#stage').innerText()).length > 20, href);
         if (href.includes('grammar')) assert.ok((await page.locator('#stage').innerText()).toLowerCase().includes(name.toLowerCase()), href + ' is not ' + name);
         else if (/-t\d$/.test(href)) assert.strictEqual(await page.evaluate(() => L.title), name);
         await page.evaluate(() => document.querySelector('#home').click());
+        if (y.startsWith('Stage') && href.includes('handwriting')) await page.locator('a.boards').click();
       }
       await page.waitForURL((u) => u.pathname.endsWith(back), { timeout: 5000 });
     }
@@ -408,3 +409,16 @@ for (const y of [3, 4, 5, 6]) {
     await page.close();
   });
 }
+
+test('the front page has six buttons, in order, three to a row', async () => {
+  const page = await open('.');
+  for (const width of [390, 1600]) {
+    await page.setViewportSize({ width, height: 844 });
+    const b = await page.$$eval('main a', (a) => a.map((e) => ({ t: e.firstChild.textContent, h: e.getAttribute('href'), y: e.getBoundingClientRect().top })));
+    assert.deepStrictEqual(b.map((x) => x.t), ['Year 3', 'Year 4', 'Stage 2', 'Year 5', 'Year 6', 'Stage 3']);
+    assert.ok(b[0].y === b[2].y && b[3].y === b[5].y && b[3].y > b[2].y);
+    assert.ok(b.every((x) => x.h === x.t.toLowerCase().replace(' ', '-') + '/'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.close();
+});
