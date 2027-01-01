@@ -61,6 +61,11 @@ h2{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.05;ma
 .lines svg{flex:0 1 auto;min-height:0}
 .task{font-size:27px;font-weight:800;line-height:1.3}
 .card{background:#fff4d2;border-radius:14px;padding:12px 18px;font-size:25px;font-weight:800;line-height:1.3}
+/* You do, one year: the page as it looks in the student's book */
+.one .sheet{height:100%}.page{flex:1;min-height:0;display:grid;grid-template-columns:262px 1fr;align-content:center}.one .lines{display:block;overflow:visible}
+.steps{position:relative}.step{position:absolute;left:0;right:14px;display:flex;gap:12px;align-items:flex-start;font-size:26px;font-weight:900;line-height:1.15}
+.step b{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;font-size:25px}
+.foot1{flex-wrap:nowrap;min-height:60px}.foot1 .task,.foot1 .card{flex:1;margin-left:8px;font-size:23px;padding-block:8px}.foot1:has(.card:not([hidden])) .task{display:none}
 /* check */
 .chk{display:grid;gap:16px;margin-top:10px}.chk div{display:flex;gap:18px;align-items:center;background:var(--paper);color:var(--ink);border-radius:18px;padding:22px 26px;font-size:34px;font-weight:800}
 .chk i{font-style:normal;flex:none;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:900}
@@ -179,14 +184,35 @@ async function write(el,it,slow=1,keep){const my=run,tok=el._t=(el._t||0)+1,ok=(
   const z=parts[parts.length-1];last=z.e.getPointAtLength(z.L)}
  await wait(160);tool.remove();if(!ok())return false;finish();return true}
 async function wipe(svg,ms=3500){const r=$('clipPath rect',svg);if(!r||still)return;const my=run,W=+r.getAttribute('width'),t0=performance.now();const f=t=>{if(my!==run||!svg.isConnected)return;const u=Math.min(1,(t-t0)/ms);r.setAttribute('width',W*u);if(u<1)requestAnimationFrame(f)};r.setAttribute('width',0);requestAnimationFrame(f)}
+/* ---------- You do for one year: every line the student writes, set out as it will look in the book ---------- */
+const bits=l=>{const sp=D.date[l.f].sp,out=[];let i=0;for(const m of l.s.matchAll(/(\S+)( *)/g)){const g=l.g.slice(i,i+=m[1].length),x=g[0][1],end=l.g[i]?l.g[i][1]-m[2].length*sp:l.w;out.push({g:g.map(([k,a,b])=>[k,a-x,b||0]),w:end-x,s:m[1]})}return out};
+const join=(ps,gap)=>{const g=[];let x=0;ps.forEach(p=>{p.g.forEach(([k,a,b])=>g.push([k,a+x,b||0]));x+=p.w+gap});return{g,w:x-gap,s:ps.map(p=>p.s).join(' ')}};
+// each step is a label and the lines to write. A line is a list of parts that may run on to another row between parts.
+function steps(y){const w=y.write,l=y.lines,sp=D.date[y.f].sp,whole=a=>({parts:a.map(bits).flat(),gap:sp,own:a.map(x=>join(bits(x),sp))}),row={parts:[l[0]],gap:0},
+  words=a=>[{parts:bits(a).map(b=>join([b,b],3*sp)),gap:3*sp}];
+ if(/^Copy the row/.test(w)){const two=/^Copy the row of joins twice/.test(w);return[{t:two?'Copy the row twice':'Copy the row',ls:two?[row,row]:[row]},/each word twice/.test(w)?{t:'Write each word twice',ls:words(l[1])}:{t:'Write the sentence once',ls:[whole(l.slice(1))]}]}
+ if(/^Each word twice/.test(w))return[{t:'Write each word twice',ls:words(l[0])},{t:'Write the sentence twice',ls:[whole(l.slice(1)),whole(l.slice(1))]}];
+ if(/^Write this sign/.test(w))return[1,2].map(n=>({t:n<2?'Print the sign':'Print it again',ls:l.map(a=>whole([a]))}));
+ return[{t:'Write the passage once',ls:[whole(l)]}]}
+// a sentence stays on one row, or breaks where the lesson breaks it, and never leaves one word alone on the last row
+const wrap=(ln,W)=>{if(ln.own){const one=join(ln.parts,ln.gap);if(one.w<=W)return[one];if(ln.own.every(r=>r.w<=W))return ln.own}const rows=[];let cur=[],x=0;ln.parts.forEach(p=>{if(cur.length&&x+p.w>W){rows.push(cur);cur=[];x=0}cur.push(p);x+=p.w+ln.gap});rows.push(cur);const out=rows.map(r=>join(r,ln.gap));return ln.own&&out[out.length-1].w<W*.35?[{g:[],w:1e9,s:''}]:out};
+function youOne(){const y=L.y[ONLY],st=steps(y),W=1200,H=590,P=lineY(4,y.f)-lineY(1,y.f);let z=1.4,rows;
+ for(;z>.3;z-=.01){rows=st.map(t=>t.ls.map(l=>wrap(l,W/z-24)).flat());const f=rows.flat();if(f.every(r=>r.w<=W/z-24)&&(f.length*P+12)*z<=H)break}
+ const f=rows.flat().map(r=>({...r,f:y.f})),s=Math.min(W/(Math.max(...f.map(r=>r.w))+24),H/(f.length*P+12)),tip=y.write.split(/(?<=\.) /).slice(1).join(' ');let n=0;
+ return `<div class="you one" style="height:100%"><div class="sheet col" data-j="${ONLY}"><div class="page"><div class="steps">${st.map((t,i)=>{const top=(n*P+12)*s;n+=rows[i].length;return `<div class="step" style="top:${top}px"><b>${i+1}</b><span>${t.t}</span></div>`}).join('')}</div><div class="lines">${stack(f,W,H)}</div></div>
+ <div class="row foot1"><button class="btn" data-h="help">Need a hand?</button><button class="btn" data-h="stretch">Go further</button>${tip?`<span class="task">${rich(tip)}</span>`:''}<div class="card" hidden></div></div></div></div>`}
 /* ---------- lessons: a list of screens, each with a number of presses ---------- */
-const ONLY=null; // null shows both years side by side; 0 or 1 shows one year on its own
-const YS=ONLY===null?[0,1]:[ONLY];
-const Y=[D.ya,D.yb],ART='../unit-1/art/',PIC=['l1-rocket','l2-real-base','l3-rover','l4-log','l9-greenhouse','l5-crater'],TPIC=['l2-countdown','l5-comms','l11-publish'];
+// #3 opens lesson 3 with both years side by side. #y5-3 opens it for Year 5 alone, from that year's page (year-5/).
+let ONLY=null,YS=[0,1];
+const Y=[D.ya,D.yb],who=()=>YS.map(j=>Y[j]).join(' and '),yearPage=()=>`../${Y[ONLY].toLowerCase().replace(' ','-')}/`;
+// on a single-year page, leave out what is written for the other year
+const mine=s=>ONLY===null?s:s.split(/(?=Year \d|Both years:)/).filter(c=>!c.startsWith(Y[1-ONLY])).join('').replace(/^(?:Both years|Year \d): /,'').trim().replace(/^./,c=>c.toUpperCase());
+const mineAll=a=>a.map(mine).filter(Boolean);
+const ART='../unit-1/art/',PIC=['l1-rocket','l2-real-base','l3-rover','l4-log','l9-greenhouse','l5-crater'],TPIC=['l2-countdown','l5-comms','l11-publish'];
 const all=[1,2,3,4];
 function screens(L){if(L.typ)return[{p:'Start',m:0,n:1,t:'title'},...L.scr.map(s=>({p:s.k,m:s.m,n:presses(s),t:'ty',s})),{p:'Pack up',m:1,n:1,t:'pack'}];
- return[{p:'Start',m:0,n:2,t:'title'},{p:'Date',m:1,n:1,t:'date'},{p:'Warm up',m:1,n:2,t:'warm'},...YS.map(j=>({p:'I do · '+Y[j],m:4/YS.length,n:L.y[j].say.length,t:'ido',j})),{p:'We do',m:3,n:3,t:'we'},{p:'You do',m:5,n:1,t:'you'},{p:'Check',m:1,n:2,t:'check'}]}
-const presses=s=>s.both?(s.both.big?1:s.both.li.length):Math.max(s.a.li.length,s.b.li.length);
+ return[{p:'Start',m:0,n:2,t:'title'},{p:'Date',m:1,n:1,t:'date'},{p:'Warm up',m:1,n:2,t:'warm'},...YS.map(j=>({p:ONLY===null?'I do · '+Y[j]:'I do',m:4/YS.length,n:L.y[j].say.length,t:'ido',j})),{p:'We do',m:3,n:3,t:'we'},{p:'You do',m:5,n:1,t:'you'},{p:'Check',m:1,n:2,t:'check'}]}
+const presses=s=>s.both?(s.both.big?1:mineAll(s.both.li).length):Math.max(...YS.map(j=>[s.a,s.b][j].li.length));
 const CHK=S2?['Tall letters touch the top line. Short letters touch line 2.','Every letter leans the same way.','Spaces between words are one finger wide.']:['My letters stay the same size from first word to last.','Every letter leans the same way.','Someone else can read every word.'];
 // Practice lines stacked like a page of the handwriting book: one row's bottom red line is the next row's top red line.
 const stack=(ls,w,h)=>{const P=lineY(4,ls[0].f)-lineY(1,ls[0].f),n=ls.length,H=P*n+12,s=Math.min(w/(Math.max(...ls.map(t=>t.w))+24),h/H),W=w/s;return `<svg width="${w}" height="${H*s}" viewBox="-12 -106 ${W} ${H}" preserveAspectRatio="xMinYMid meet" role="img" aria-label="${esc(ls.map(t=>t.s).join(', '))}">${ls.map((t,i)=>`<g transform="translate(0 ${P*i})">${rules(-12,W-12,t.f,i?[2,3,4]:all)}</g>`).join('')}${ls.map((t,i)=>`<g transform="translate(0 ${P*i})" fill="var(--ink)">${gpath(t)}</g>`).join('')}</svg>`};
@@ -194,8 +220,8 @@ let L=null,si=0,pi=0,scr=[];
 const KB=[['`','1','2','3','4','5','6','7','8','9','0','-','=','backspace*2'],['tab*1.4','q','w','e','r','t','y','u','i','o','p','[',']','\\'],['caps*1.7','a','s','d','f','g','h','j','k','l',';',"'",'enter*2'],['shift*2.2','z','x','c','v','b','n','m',',','.','/','shift*2.4'],['space*1']];
 const kb=s=>{const on=s.split(' ');return `<div class="kb" aria-hidden="true">${KB.map(r=>`<div>${r.map(k=>{const[n,w]=k.length>1&&k.includes('*')?k.split('*'):[k,1];return `<span class="${on.includes(n)?'lit':''}" style="flex:${w}${n==='space'?';margin:0 24%':''}">${n==='caps'?'caps lock':n.length>1?n:esc(n.toUpperCase())}</span>`}).join('')}</div>`).join('')}</div>`};
 const V={
-title(){const pic=(L.typ?TPIC:PIC)[L.i];return `<div class="ti"><div><div class="k">${L.typ?'Typing':'Handwriting'} · Stage ${D.stage} · Week ${L.wk}</div><h1>${esc(L.title)}</h1><div class="li">${L.typ?'I am learning to type with a good set-up.':D.li}</div>
- <div class="fadein ${pi<1&&!L.typ?'later':''}">${(L.typ?L.can:L.cans).map((c,j,a)=>a.length>1&&!YS.includes(j)?'':`<div class="can"><b>${a.length>1?Y[j]:Y.join(' and ')}</b>${esc(c)}</div>`).join('')}</div><div class="need">You need: ${L.typ?'your device':'handwriting book, whiteboard, pencil'}</div></div><div class="pic" style="background-image:url('${ART+pic}.jpg')"></div></div>`},
+title(){const pic=(L.typ?TPIC:PIC)[L.i];return `<div class="ti"><div><div class="k">${L.typ?'Typing':'Handwriting'} · ${ONLY===null?'Stage '+D.stage:who()} · Week ${L.wk}</div><h1>${esc(L.title)}</h1><div class="li">${L.typ?'I am learning to type with a good set-up.':D.li}</div>
+ <div class="fadein ${pi<1&&!L.typ?'later':''}">${(L.typ?L.can:L.cans).map((c,j,a)=>a.length>1&&!YS.includes(j)?'':`<div class="can"><b>${ONLY!==null?'✓':a.length>1?Y[j]:who()}</b>${esc(c)}</div>`).join('')}</div><div class="need">You need: ${L.typ?'your device':'handwriting book, whiteboard, pencil'}</div></div><div class="pic" style="background-image:url('${ART+pic}.jpg')"></div></div>`},
 date(){const fs=[...new Set(YS.map(j=>L.y[j].f))];return `<div class="col" style="height:100%;gap:20px"><h2 style="margin:0">Start with the long date</h2>${fs.map(f=>`<div class="sheet col" style="flex:1;min-height:0;padding:18px 24px"><div class="yl">${YS.filter(j=>L.y[j].f===f).map(j=>Y[j]).join(' and ')}</div><div style="flex:1;display:grid;place-items:center">${strip(longDate(f),all,1480,fs.length>1?230:300)}</div></div>`).join('')}</div>`},
 warm(){return `<h2>Get ready to write</h2><div class="pos"><div><b>Feet</b>Flat on the floor</div><div><b>Back</b>Against the chair</div><div><b>Page</b>Other hand holds it still</div><div><b>Grip</b>Firm, not tight</div></div>
  <div class="two fadein ${pi<1?'later':''}" style="height:470px">${YS.map(j=>[L.y[j],j]).map(([y,j])=>`<div class="sheet col pat" data-j="${j}" style="padding:20px 24px"><div class="yl">${Y[j]}</div><div style="flex:1;display:grid;place-items:center">${patSvg(y.pat,y.f,YS.length>1?690:1440,290)}</div><div class="task">Watch how it is made, then write one row.</div></div>`).join('')}</div>`},
@@ -205,26 +231,26 @@ ido(s){const y=L.y[s.j],its=y.row.map(k=>D.items[k]),gap=34;let x=0;const xs=its
  <div class="sheet"><svg id="model" width="${W*sc}" height="${158*sc}" viewBox="-30 -108 ${W} 158" role="img" aria-label="Writing model">${rules(-30,W-30,y.f,all)}${sent?`<g class="wipe" clip-path="url(#ws)" fill="var(--ink)">${gpath(its[0])}</g><clipPath id="ws"><rect x="-30" y="-110" width="${W}" height="170"/></clipPath>`:its.map((t,i)=>itemG(t,xs[i],shown.has(i)?'done':'blank',y.row[i])).join('')}</svg></div>
  <div class="cue"><span>${rich(y.say[pi])}</span>${D.loops&&/loop/.test(y.say[pi])?`<img src="${D.loops}" alt="Department sample of looped cursive">`:''}</div></div>`},
 we(){const step=['Trace','Fade','Write it together'][pi];return `<div class="two we">${YS.map(j=>[L.y[j],j]).map(([y,j])=>`<div class="sheet col" data-j="${j}"><div class="row"><span class="yl">${Y[j]} · ${step}</span></div><div class="pad"></div><div class="row tools"></div><div class="say">${rich(pi===y.weAt?y.web:['Trace it in the air. Say the words as you go.','Write it on your whiteboard. Start at the green dot, then hold it up.','Write this together. Then check size and slope.'][pi])}</div></div>`).join('')}</div>`},
-you(){const same=L.y[0].lines.every((l,i)=>l.s===(L.y[1].lines[i]||{}).s&&l.f===L.y[1].lines[i].f);
+you(){if(ONLY!==null)return youOne();const same=L.y[0].lines.every((l,i)=>l.s===(L.y[1].lines[i]||{}).s&&l.f===L.y[1].lines[i].f);
  const help=y=>`<div class="row"><button class="btn" data-h="help">Need a hand?</button><button class="btn" data-h="stretch">Go further</button></div><div class="card" hidden></div>`;
  if(same)return `<div class="col" style="height:100%;gap:18px"><div class="sheet lines" style="align-items:center;gap:4px">${stack(L.y[0].lines,1440,412)}</div><div class="two you" style="height:auto;align-items:start">${YS.map(j=>[L.y[j],j]).map(([y,j])=>`<div class="sheet col" data-j="${j}"><div class="yl">${Y[j]}</div><div class="task">${rich(y.write)}</div>${help(y)}</div>`).join('')}</div></div>`;
  return `<div class="two you">${YS.map(j=>[L.y[j],j]).map(([y,j])=>`<div class="sheet col" data-j="${j}"><div class="yl">${Y[j]}</div><div class="lines">${stack(y.lines,690,420)}</div><div class="task">${rich(y.write)}</div>${help(y)}</div>`).join('')}</div>`},
 check(){return `<h2>Circle your best word. Tell a partner why.</h2><div class="chk fadein ${pi<1?'later':''}">${CHK.map(c=>`<div><i>✓</i>${c}</div>`).join('')}</div>`},
 ty({s}){const part=(o,y)=>`<div class="sheet col"><div class="yl">${y}</div><ul class="${o.big?'big':''}">${o.li.map((t,i)=>`<li class="fadein ${!o.big&&i>pi?'later':''}">${esc(t)}</li>`).join('')}</ul>${o.type?`<div class="type">${esc(o.type)}</div>`:''}${o.keys?kb(o.keys):''}</div>`;
- return `<div class="col ty" style="height:100%"><h2>${s.h}</h2><div class="${s.both?'':'two'}" style="flex:1;min-height:0;${s.both?'display:grid':''}">${s.both?part(s.both,Y.join(' and ')):part(s.a,Y[0])+part(s.b,Y[1])}</div></div>`},
+ return `<div class="col ty" style="height:100%"><h2>${s.h}</h2><div class="${s.both?'':'two'}" style="flex:1;min-height:0;${s.both?'display:grid':''}">${s.both?part({...s.both,li:mineAll(s.both.li)},who()):YS.map(j=>part([s.a,s.b][j],Y[j])).join('')}</div></div>`},
 pack(){return `<h2>Pack up</h2><div class="chk"><div><i>1</i>Save your work.</div><div><i>2</i>Close the program.</div><div><i>3</i>Tell a partner one thing you did well.</div></div>`}};
-function notes(s){const li=a=>`<ul>${a.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`;const y=L.y||[];const two=f=>li([0,1].map(j=>`**${Y[j]}:** ${f(y[j])}`));
+function notes(s){const li=a=>`<ul>${a.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`;const y=L.y||[];const two=f=>li(YS.map(j=>ONLY===null?`**${Y[j]}:** ${f(y[j])}`:f(y[j]).replace(/^./,c=>c.toUpperCase())));
  const N={title:()=>L.typ?li(['15 minutes: I do 4, We do 3, You do 7, pack up 1.','Short of devices? Work in pairs and swap halfway. The partner who isn’t typing checks posture.']):li(['15 minutes: date 1, warm up 1, I do 4, We do 3, You do 5, check 1.','Press Next to show the I can lines. Read them together.','The lines match the handwriting books: red at the top and bottom, blue in between.']),
  date:()=>li(['The board shows today’s date. Students write it on the first line of a new page.','Capital for the day and the month. Comma before the year.']),
- warm:()=>li([L.pattern,'Tap a pattern to see it made again.','Left-handers: page to the left of the body, hold the pencil 2 to 3 cm from the tip and keep the wrist straight.']),
- ido:()=>li(['Each press writes the next part. Say the words on the board as it writes, or write it yourself beside it.','Tap any letter or join to see it again.',`${Y[1-s.j]} watch and air-write.`,`**Watch for:** ${y[s.j].watch}`]),
+ warm:()=>li([mine(L.pattern),'Tap a pattern to see it made again.','Left-handers: page to the left of the body, hold the pencil 2 to 3 cm from the tip and keep the wrist straight.']),
+ ido:()=>li(['Each press writes the next part. Say the words on the board as it writes, or write it yourself beside it.','Tap any letter or join to see it again.',...(ONLY===null?[`${Y[1-s.j]} watch and air-write.`]:[]),`**Watch for:** ${y[s.j].watch}`]),
  we:()=>li(['**Trace:** a student can trace on the board with a finger or pen while everyone traces in the air.','**Fade:** students write on whiteboards and hold them up. Fix one thing and do it again.','**Write it together:** write the word with the class.'])+two(v=>v.we),
  you:()=>li(['Press T to start the 5 minutes when students begin writing.','Check grip and starting points first, then size. Sit with one small group.'])+two(v=>`watch for this. ${v.watch}`),
- check:()=>li(['Students circle first, then press Next for the three checks.','Choose one example to show next time.']),ty:()=>li(s.s?s.s.note:[]),pack:()=>li(['One minute. Check that work is saved.'])};
+ check:()=>li(['Students circle first, then press Next for the three checks.','Choose one example to show next time.']),ty:()=>li(s.s?mineAll(s.s.note):[]),pack:()=>li(['One minute. Check that work is saved.'])};
  return `<h3>${s.p}</h3>${s.m?`<div class="t">${s.m} min</div>`:''}${N[s.t]()}`}
 /* ---------- We do pads ---------- */
 function pads(){$$('.we .sheet').forEach(sh=>{const y=L.y[+sh.dataset.j],pad=$('.pad',sh),tools=$('.tools',sh);let cur=0,hide=false;const list=pi<2?y.trace:null;
- const draw=()=>{const w=700,h=Math.max(200,pad.clientHeight-10);let svg;
+ const draw=()=>{const w=ONLY===null?700:1440,h=Math.max(200,pad.clientHeight-10);let svg;
   if(list){const t=D.items[list[cur]],W=t.w+70,sc=Math.min(w/W,h/158);svg=`<svg width="${w}" height="${158*sc}" viewBox="${-(w/sc-t.w)/2} -108 ${w/sc} 158">${rules(-900,900,y.f,all)}${itemG(t,0,hide?'dot':pi?'fade':'trace',list[cur])}</svg>`}
   else svg=strip(y.word,all,w,h,hide?'transparent':'#c3c9d8',1);
   pad.innerHTML=svg+'<canvas></canvas>';ink(pad)};
@@ -234,8 +260,8 @@ function pads(){$$('.we .sheet').forEach(sh=>{const y=L.y[+sh.dataset.j],pad=$('
   if(b.dataset.a==='clear')draw();if(b.dataset.a==='undo')pad.undo();if(b.dataset.a==='hide'){hide=!hide;b.classList.toggle('on',hide);draw()}
   if(b.dataset.a==='show'){draw();write($('.item',pad),D.items[list[cur]],1.1)}};
  mark();draw()})}
-function ink(pad){const c=$('canvas',pad);c.width=pad.clientWidth;c.height=pad.clientHeight;const g=c.getContext('2d'),P={},S=[];g.lineWidth=12;g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle='#2456c9';
- const q=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]},dot=a=>{g.beginPath();g.arc(a[0],a[1],6,0,7);g.fill()},seg=(a,b)=>{g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()};
+function ink(pad){const c=$('canvas',pad);c.width=pad.clientWidth;c.height=pad.clientHeight;const g=c.getContext('2d'),P={},S=[];const R=ONLY===null?6:9;g.lineWidth=2*R;g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle='#2456c9';
+ const q=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]},dot=a=>{g.beginPath();g.arc(a[0],a[1],R,0,7);g.fill()},seg=(a,b)=>{g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()};
  pad.undo=()=>{S.pop();g.clearRect(0,0,c.width,c.height);S.forEach(s=>{dot(s[0]);s.forEach((p,i)=>i&&seg(s[i-1],p))})};
  c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}const s=P[e.pointerId]=[q(e)];S.push(s);dot(s[0])};
  c.onpointermove=e=>{const s=P[e.pointerId];if(!s||!S.includes(s))return;const b=q(e);seg(s[s.length-1],b);s.push(b)};c.onpointerup=c.onpointercancel=e=>{delete P[e.pointerId]}}
@@ -246,10 +272,11 @@ function timer(){const c=$('#clock');if(!scr[si]?.m)return;if(tick){clearInterva
 /* ---------- show ---------- */
 function shell(){stage.innerHTML=`<div class="top"><div class="logo"></div><div class="part" id="part"></div><div class="track"></div><button id="clock" aria-label="Timer, press T"></button></div><main></main><aside id="notes" hidden></aside>
  <div class="bot"><button id="home">⌂ Base</button><button id="back">← Back</button><button id="nbtn">Teacher notes (N)</button><button id="tbtn">Timer (T)</button><span class="hint">Space or → next · ← back · B base</span><button id="next">Next →</button></div>`;
- $('.logo').textContent=(L.typ?'Typing ':'Lesson ')+(L.typ?L.wk:L.n)+' · '+(L.title.length>34&&!L.typ?'Handwriting':L.title);
+ $('.logo').textContent=(L.typ?'Typing ':'Lesson ')+(L.typ?L.wk:L.n)+' · '+(L.title.length>(ONLY===null?34:46)&&!L.typ?'Handwriting':L.title);
+ if(ONLY!==null)$('#home').textContent='⌂ '+who();
  $('#home').onclick=base;$('#back').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#nbtn').onclick=togNotes;$('#tbtn').onclick=$('#clock').onclick=timer}
 const togNotes=()=>{const n=$('#notes');if(n)n.hidden=!n.hidden};
-const base=()=>{location.hash='';};
+const base=()=>{if(ONLY===null)location.hash='';else location.href=yearPage()};
 let lastS=-1;
 function show(){run++;const s=scr[si],m=$('main');m.innerHTML=V[s.t](s);$('#part').textContent=s.p;$('.track').innerHTML=scr.map((_,i)=>`<i class="${i<si?'on':i===si?'now':''}"></i>`).join('');$('#notes').innerHTML=notes(s);
  if(lastS!==si){setClock(s.m);lastS=si}
@@ -266,7 +293,8 @@ function menu(){run++;clearInterval(tick);tick=null;L=null;const T=TYPING[D.stag
  stage.innerHTML=`<div class="hero"></div><div class="head"><div class="k">Red Planet Juniors · Stage ${D.stage} · Unit 1</div><h1>Handwriting base</h1><p>Two 15-minute handwriting lessons and one typing session a week.</p></div>
  <nav class="wks">${[1,2,3].map(w=>`<div><h2>Week ${w}</h2>${D.lessons.filter(l=>l.wk===w).map(l=>`<a class="tile" href="#${l.n}"><small><span>Lesson ${l.n}</span><span>15 min</span></small><strong>${esc(l.title)}</strong></a>`).join('')}<a class="tile typ" href="#t${w}"><small><span>Typing ${w}</span><span>15 min</span></small><strong>${T[w-1].title}</strong></a></div>`).join('')}</nav>
  <div class="foot"><span>In a lesson: Space or → next · N teacher notes · T timer · B back to this base</span><a class="boards" href="../">← All boards</a></div>`}
-function open_(){const h=location.hash.slice(1),t=/^t([1-3])$/.exec(h);if(t){L={...TYPING[D.stage][t[1]-1],typ:1,i:t[1]-1}}else if(/^[1-6]$/.test(h)){L={...D.lessons[h-1],i:h-1}}else return menu();scr=screens(L);si=pi=0;lastS=-1;shell();show()}
+function open_(){const q=/^y(\d)-?(.*)$/.exec(location.hash.slice(1)),o=q?Y.indexOf('Year '+q[1]):-1;ONLY=o<0?null:o;YS=o<0?[0,1]:[o];
+ const h=q?q[2]:location.hash.slice(1),t=/^t([1-3])$/.exec(h);if(t){L={...TYPING[D.stage][t[1]-1],typ:1,i:t[1]-1}}else if(/^[1-6]$/.test(h)){L={...D.lessons[h-1],i:h-1};if(ONLY!==null)L.title=L.y[ONLY].focus}else if(ONLY!==null)return location.replace(yearPage());else return menu();scr=screens(L);si=pi=0;lastS=-1;shell();show()}
 addEventListener('hashchange',open_);
 addEventListener('keydown',e=>{if(!L||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.target.closest('button'))){e.preventDefault();go(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(-1)}else if(/^n$/i.test(k))togNotes();else if(/^t$/i.test(k))timer();else if(/^b$/i.test(k))base()});
 function fit(){stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1640,innerHeight/940)})`}addEventListener('resize',fit);fit();open_();
