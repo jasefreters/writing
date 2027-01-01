@@ -205,3 +205,51 @@ for (const unit of ['unit-1', 'unit-1-stage-2']) {
     });
   }
 }
+
+// Handwriting and typing: every press of every lesson shows something, fits its card, and the buttons work.
+for (const h of ['handwriting', 'handwriting-stage-2']) {
+  test(`${h}: every press of every lesson fits the board and its buttons work`, async () => {
+    const page = await open(h);
+    assert.strictEqual(await page.locator('a.tile').count(), 9);
+    const bad = await page.evaluate(async () => {
+      const bad = [], later = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (const id of ['1', '2', '3', '4', '5', '6', 't1', 't2', 't3']) {
+        location.hash = id; await later(30);
+        if (scr.reduce((a, s) => a + s.m, 0) !== 15) bad.push(id + ': minutes do not add up to 15');
+        for (let n = 0; n < 60; n++) {
+          const at = `${id} ${scr[si].p} press ${pi}`, main = document.querySelector('main');
+          const fits = (w) => main.querySelectorAll('.sheet, .lines, .ido, .ti > div, .chk').forEach((e) => {
+            if (e.scrollHeight > e.clientHeight + 3 || e.scrollWidth > e.clientWidth + 3) bad.push(`${at} ${w}: ${e.className} is cut off by ${e.scrollHeight - e.clientHeight}, ${e.scrollWidth - e.clientWidth}`);
+          });
+          main.querySelectorAll('.lines svg').forEach((e) => { const r = e.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(); if (r.top < q.top - 1 || r.bottom > q.bottom + 1) bad.push(at + ': a practice line is cut off'); });
+          const box = main.getBoundingClientRect();
+          main.querySelectorAll('.sheet, .cue, .can, .chk div, .btn').forEach((e) => { const r = e.getBoundingClientRect(); if (r.bottom > box.bottom + 2 || r.right > box.right + 2) bad.push(`${at}: ${e.className} runs off the board`); });
+          if (main.innerText.trim().length < 15 || /undefined|NaN|\[object/.test(main.innerHTML + document.querySelector('#notes').innerHTML)) bad.push(at + ': empty or shows a code word');
+          fits('');
+          for (const b of [...main.querySelectorAll('.btn')]) { if (!b.isConnected) continue; b.click(); fits(b.textContent); if (b.dataset.h) b.click(); }
+          if (si === scr.length - 1 && pi === scr[si].n - 1) break;
+          go(1);
+        }
+        if (si !== scr.length - 1) bad.push(id + ': did not reach the end');
+      }
+      return bad;
+    });
+    assert.deepStrictEqual(bad, []);
+    // tracing leaves ink, and Clear removes it
+    await page.evaluate(() => { location.hash = '1'; }); await page.waitForTimeout(50);
+    await page.evaluate(() => { while (scr[si].t !== 'we') go(1); });
+    const box = await page.locator('.we canvas').first().boundingBox();
+    const inked = () => page.evaluate(() => { const c = document.querySelector('.we canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v); });
+    await page.mouse.move(box.x + 60, box.y + 60); await page.mouse.down(); await page.mouse.move(box.x + 160, box.y + 160); await page.mouse.up();
+    assert.strictEqual(await inked(), true);
+    await page.locator('.we [data-a=clear]').first().click();
+    assert.strictEqual(await inked(), false);
+    // the timer counts down, and B goes back to the base
+    await page.keyboard.press('t'); await page.waitForTimeout(1300);
+    assert.match(await page.locator('#clock').innerText(), /^3:5/);
+    await page.keyboard.press('b');
+    await page.locator('a.tile').first().waitFor();
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}
