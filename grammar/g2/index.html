@@ -118,10 +118,35 @@ h2 b{color:var(--yellow);font-weight:400}
 #printables{position:absolute;inset:0;background:var(--paper);color:var(--ink);z-index:9;overflow:auto;padding:30px 40px}
 #printables h2{color:var(--ink)}
 .pnote{font-size:20px;max-width:1100px}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
+[data-at]{transition:opacity .35s}.calm-off{opacity:0;pointer-events:none}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+/* Word Lab and Steady Hands additions (19 Dec 2026) */
+.mk.y3{border-radius:8px;background:var(--apricot)}.mk.y4{border-radius:50%;background:var(--yellow);border:5px solid var(--rust)}
+.mk.mini{display:inline-block;width:20px;height:20px;margin:0 10px -3px 0}
+.sortcols{display:grid;gap:16px}.sortcols .sc{padding:16px 22px}.sortcols .ans{font-size:30px;line-height:1.45}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.brow{display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 18px;font-size:32px;font-weight:900}
+.bop{color:var(--rust)}.beq{color:var(--soft)}.bres{background:#dff7f3;border-radius:10px;padding:2px 12px}.bres small{display:block;font-size:16px;color:var(--soft);font-weight:800}
+.dw{color:var(--teal);font-weight:900}
+.pat{width:100%;height:70px;display:block}.pat path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.pat .base{stroke:#cfd8ea;stroke-width:3}
+.hl{position:relative;height:160px;margin:6px 0 12px;overflow:hidden;background:linear-gradient(#cfd8ea,#cfd8ea) 0 22px/100% 3px no-repeat,linear-gradient(#e6a08a,#e6a08a) 0 62px/100% 2px no-repeat,linear-gradient(#cfd8ea,#cfd8ea) 0 132px/100% 3px no-repeat}
+.hl span{position:absolute;left:10px;top:var(--hlt,-4px);font-family:Andika,var(--body);font-size:140px;line-height:1;letter-spacing:.12em;display:inline-block;transform:skewX(-6deg);color:var(--ink)}
+.hb{padding-left:60px}.hb::before{left:38px}
+.hrow{height:62px;border-bottom:3px solid #cfd8ea;background:linear-gradient(#f0d6cc,#f0d6cc) 0 31px/100% 2px no-repeat;position:relative}
+.ht{position:absolute;left:4px;bottom:2px;font-family:Andika,var(--body);font-size:40px;display:inline-block;transform:skewX(-6deg);color:#6d7898}
+.hl span{white-space:nowrap}
+.hl.sm{height:160px;background:linear-gradient(#cfd8ea,#cfd8ea) 0 54px/100% 3px no-repeat,linear-gradient(#e6a08a,#e6a08a) 0 77px/100% 2px no-repeat,linear-gradient(#cfd8ea,#cfd8ea) 0 132px/100% 3px no-repeat}
+.hl.sm span{font-size:100px;top:40px;letter-spacing:.06em}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
+</style>
+
+<style>[data-at]{transition:opacity .35s}.calm-off{opacity:0;pointer-events:none}</style>
 </head>
 <body>
-<div id="wrap"><div id="stage">
+<div id="wrap"><div id="stage" role="application" aria-label="G2 Link it up lesson board">
   <div class="top"><div class="logo">G2 · Link it up</div><div class="part" id="part"></div><div class="track" id="track"></div><div class="clock" id="clock" title="Timer (T)"></div></div>
   <main id="main"></main>
   <aside id="notes" hidden></aside>
@@ -136,6 +161,7 @@ h2 b{color:var(--yellow);font-weight:400}
 </div></div>
 <script>
 const L={
+ calm:true,
  code:"G2", name:"Link it up", week:"Week 2", books:"English book, Draft Writing book", titleArt:"l5-comms.jpg",
  tools:["Because, when, until: complex sentences","Linking phrases and appositives with commas","Speech marks"],
  sc:{dome:"I can give a reason with because and use speech marks.",surface:"I can write complex sentences, appositives and punctuated speech.",orbit:"I can start paragraphs with linking phrases and vary my dialogue tags."},
@@ -209,7 +235,8 @@ const L={
  notes:[
   {h:"Before the lesson (1 min)", b:`<p><b>You need:</b> English books and Draft Writing books, mini whiteboards and markers, one Sentence Surgery sheet and scissors per pair, and the Human Punctuation cards (one set; keep for next year).</p>
    <p>This lesson comes before the class's Week 2 writing lessons, where students vote, add appositives, plan and write an opening.</p>
-   <div class="say">"Last week you fixed capitals, joins and verbs. This week DUST's messages are broken in a new way: the links between ideas are missing."</div>`},
+   <div class="say">"Last week you fixed capitals, joins and verbs. This week DUST's messages are broken in a new way: the links between ideas are missing."</div>
+   <p><b>Next:</b> on many screens Next first shows the next part (a line, a round or the "I can" lines), then moves on.</p>`},
   {h:"Previously at Waratah Base (2 min)", b:`<div class="say">Read the panel aloud.</div><p>Ask: "Who remembers what DUST is?" (The base computer.) "What's broken on the base?" (The water recycler.) You don't need to know more of the story.</p>`},
   {h:"Repair 1 (5 min)", b:`<ul><li><span class="t">3 min:</span> students copy and repair the message in their English book under <b>Repair 1</b>. No help.</li><li><span class="t">2 min:</span> press <b>Show next fault</b> five times. Students tick and write <b>Start: _/5</b>.</li></ul>
    <p><b>Answers:</b> After the storm, the / Leo, the engineer, / low because the recycler / Priya said, "We need a plan." / Tama.</p><p>Accept "so", "as" or "since" for because.</p>`},
@@ -236,20 +263,21 @@ const L={
 const S=L.steps, $=s=>document.querySelector(s), main=$("#main");
 let i=0, rv=0, timer={left:0,run:false,id:null};
 const art=f=>`art/${f}`;
+const A=n=>L.calm?` data-at="${n}"`:"";
 function fault(p,shown){return Array.isArray(p)?`<span class="f ${shown?'lit':''}">${shown?`<s>${p[1]}</s><span class="fix">${p[2]}</span>`:p[1]}</span>`:p}
-const SC=`<div class="routes">${[["dome","Dome"],["surface","Surface"],["orbit","Orbit"]].map(([k,n])=>`<div class="route"><div class="mk ${k}"></div><div><b>${n}</b>${L.sc[k]}</div></div>`).join("")}</div>`;
+const SC=`<div class="routes">${(L.scRows||[["dome","Dome",L.sc&&L.sc.dome],["surface","Surface",L.sc&&L.sc.surface],["orbit","Orbit",L.sc&&L.sc.orbit]]).map(([k,n,t])=>`<div class="route"><div class="mk ${k}"></div><div><b>${n}</b>${t}</div></div>`).join("")}</div>`;
 const R={
- title:()=>`<div class="title"><div><div class="lbl" style="color:var(--apricot)">Grammar and punctuation · ${L.week}</div><h1>${L.name}</h1>
-   <p class="mid" style="margin:16px 0 0">I am learning to build and punctuate sentences like an author.</p>
-   <div class="tools">${L.tools.map((t,k)=>`<div><span>${"ABC"[k]}</span>${t}</div>`).join("")}</div>
+ title:()=>`<div class="title"><div><div class="lbl" style="color:var(--apricot)">${L.kind||"Grammar and punctuation"} · ${L.week}</div><h1>${L.name}</h1>
+   <p class="mid" style="margin:16px 0 0">${L.li||"I am learning to build and punctuate sentences like an author."}</p>
+   <div class="tools"${A(1)}>${L.tools.map((t,k)=>`<div><span>${"ABC"[k]}</span>${t}</div>`).join("")}</div>
    <p class="mid" style="color:#9fb0e6;margin-top:22px">Books today: ${L.books}</p></div>
-   <div style="display:flex;flex-direction:column;gap:16px"><div class="pic" style="flex:1;background-image:url('${art(L.titleArt)}')"></div>${SC}</div></div>`,
+   <div style="display:flex;flex-direction:column;gap:16px"><div class="pic" style="flex:1;background-image:url('${art(L.titleArt)}')"></div><div${A(2)}>${SC}</div></div></div>`,
  story:()=>`<div class="grid2"><div class="paper" style="display:flex;flex-direction:column;justify-content:center;gap:18px">
-   <div class="lbl">${L.story.lbl}</div>${L.story.p.map((x,k)=>`<p class="big" style="margin:0;font-size:31px${k===L.story.p.length-1?';color:var(--rust)':''}">${x}</p>`).join("")}</div>
+   <div class="lbl">${L.story.lbl}</div>${L.story.p.map((x,k)=>`<p${k?A(k):""} class="big" style="margin:0;font-size:31px${k===L.story.p.length-1?';color:var(--rust)':''}">${x}</p>`).join("")}</div>
    <div style="border-radius:24px;background:center/cover url('${art(L.story.art)}')"></div></div>`,
  tx:st=>{const t=L.tx[st.k],fs=t.parts.filter(Array.isArray);return `<div class="tx"><div class="screen"><div class="hd"><span>INCOMING · ${t.head}</span><span>5 FAULTS HIDDEN</span></div>
    <div id="txt">${t.parts.map(p=>fault(p,false)).join("")}</div><div class="glitch"></div></div>
-   <div class="side"><div class="paper"><div class="lbl">Repair ${st.k==='A'?'1':'2'}</div><div class="mid" style="font-size:23px">Copy the message into your English book and fix the 5 faults.</div></div>
+   <div class="side"><div class="paper"><div class="lbl">${t.lbl||('Repair '+(st.k==='A'?'1':'2'))}</div><div class="mid" style="font-size:23px">Copy the message into your English book and fix the 5 faults.</div></div>
    <div class="paper"><div class="lbl">Faults found</div><div class="score" id="sc">0/5</div>
    <ol class="faultlist" id="fl">${fs.map(f=>`<li>${f[3]}</li>`).join("")}</ol></div>
    <button class="cta" id="rvb">Show next fault</button>
@@ -258,16 +286,16 @@ const R={
    <p class="big" style="margin:0">${L.mine.p}</p><p class="mid" style="margin:0;color:#9fb0e6">${L.mine.p2}</p></div>
    <div class="book"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.mine.ex}</div><div class="ln"></div><div class="ln"></div></div></div>`,
  rule:st=>{const r=L.rules[st.k];return `<h2>${r.h}</h2><div class="grid2" style="height:auto;grid-template-columns:1.15fr .85fr">
-   <div class="ws"><div class="weak"><em>WEAK</em><span>${r.weak}</span></div><div class="strong reveal" id="strong"><em>STRONG</em><span>${r.strong}</span></div>
-   ${r.more?`<div class="strong reveal" id="more" style="background:#2c3866;color:#e8ebf6"><em style="background:var(--apricot)">ALSO</em><span>${r.more}</span></div>`:""}
+   <div class="ws"><div class="weak"><em>${r.wl||"WEAK"}</em><span>${r.weak}</span></div><div class="strong reveal" id="strong"><em>${r.sl||"STRONG"}</em><span>${r.strong}</span></div>
+   ${r.more?`<div class="strong reveal" id="more" style="background:#2c3866;color:#e8ebf6"><em style="background:var(--apricot)">${r.ml||"ALSO"}</em><span>${r.more}</span></div>`:""}
    <div><button class="cta" id="rvb">Show strong</button></div></div>
-   <div class="paper"><div class="lbl">The rule</div><ul class="rules">${r.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+   <div class="paper reveal${L.calm?'':' on'}" id="rulep"><div class="lbl">The rule</div><ul class="rules">${r.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
  human:()=>{const h=L.human;return `<h2>${h.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${h.p}</p>
-   ${h.rounds.map((c,k)=>`<div class="paper" style="margin-bottom:14px;padding:16px 24px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="margin:0">Round ${k+1}${c.lbl?' · '+c.lbl:''}</div>
+   ${h.rounds.map((c,k)=>`<div${k?A(k):""} class="paper" style="margin-bottom:14px;padding:16px 24px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="margin:0">Round ${k+1}${c.lbl?' · '+c.lbl:''}</div>
    <button class="cta alt" style="font-size:20px;padding:8px 18px" data-r="${k}">Check round ${k+1}</button></div>
    <div class="cards" id="c${k}" style="margin:12px 0 6px">${c.w.map(w=>`<div class="card" style="font-size:30px">${w}</div>`).join("")}</div><div class="ans reveal" id="a${k}" style="font-size:24px">${c.fix}</div></div>`).join("")}`},
  surgery:()=>{const s=L.surg;return `<h2>${s.h}</h2><div class="grid2" style="height:auto">
-   ${s.tasks.map((t,k)=>`<div class="paper"><div class="lbl">${t.lbl}</div><p class="mid" style="margin:0 0 10px">${t.p}</p><div class="ans" id="t${k}">${t.lines.map(x=>`<div>${x}</div>`).join("")}</div></div>`).join("")}</div>
+   ${s.tasks.map((t,k)=>`<div${k?A(k):""} class="paper"><div class="lbl">${t.lbl}</div><p class="mid" style="margin:0 0 10px">${t.p}</p><div class="ans" id="t${k}">${t.lines.map(x=>`<div>${x}</div>`).join("")}</div></div>`).join("")}</div>
    <div style="margin-top:18px"><button class="cta" id="rvb">Show answers</button></div>`},
  rounds:()=>`<div class="round"><div class="rq"><div class="n" id="rn"></div><div class="s" id="rs"></div><div class="cue" id="rc"></div>
    <div class="dots" id="dots">${L.rounds.items.map((_,k)=>`<button data-k="${k}" aria-label="Round ${k+1}">${k+1}</button>`).join("")}</div></div>
@@ -275,19 +303,43 @@ const R={
    <div class="paper reveal" id="ra"><div class="lbl">Answer</div><p class="big" style="margin:0" id="rat"></p></div><button class="cta" id="rvb">Show answer</button></div></div>`,
  youdo:st=>{const y=L.you[st.k];return `<div class="yd"><div style="display:flex;flex-direction:column;gap:16px"><h2>Your turn: <b>${y.head}</b></h2>
    <p class="big" style="margin:0">${y.task}</p>
-   <div class="routes"><div class="route"><div class="mk dome"></div><div><b>Dome</b>${y.dome}</div></div>
+   <div class="routes"${A(1)}><div class="route"><div class="mk dome"></div><div><b>Dome</b>${y.dome}</div></div>
    <div class="route"><div class="mk surface"></div><div><b>Surface</b>${y.surface}</div></div>
    <div class="route"><div class="mk orbit"></div><div><b>Orbit</b>${y.orbit}</div></div></div></div>
    <div class="book"><div class="bh">${y.book||"English book"}</div><div class="ln"><b>${y.head}</b></div><div class="ln gh">Example: ${y.ex}</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>`},
  upgrade:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px"><h2>Upgrade <b>my sentence</b></h2>
    <p class="big" style="margin:0">Rewrite your sentence underneath. Use as many tools as you can, then tick them.</p>
    <div class="paper mid">${L.upg.ticks.map(t=>`<div>☐ ${t}</div>`).join("")}</div></div>
-   <div class="book"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.upg.before}</div><div class="ln"><b>Upgraded</b></div>
+   <div class="book"${A(1)}><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.upg.before}</div><div class="ln"><b>Upgraded</b></div>
    <div class="ln gh">${L.upg.after}</div><div class="ln"></div></div></div>`,
+ sort:st=>{const o=L.sort[st.k];return `<h2>${o.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${o.p}</p>
+   <div class="paper" style="padding:16px 24px;margin-bottom:16px"><div class="lbl">Words</div><div class="cards" id="pool" style="margin:4px 0">${o.pool.map(w=>`<div class="card">${w}</div>`).join("")}</div></div>
+   <div class="sortcols" style="grid-template-columns:repeat(${o.cols.length},1fr)">${o.cols.map(c=>`<div class="paper sc"><div class="lbl">${c.g}</div><div class="ans reveal" data-col>${c.words.join("<br>")}</div></div>`).join("")}</div>
+   <div style="margin-top:16px"><button class="cta" id="rvb">Show answers</button></div>`},
+ build:st=>{const o=L.build[st.k];return `<h2>${o.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${o.p}</p>
+   <div class="bgrid">${o.rows.map((r,k)=>`<div class="brow"><span class="bp">${r[0]}</span><span class="bop">${r[1]}</span><span class="beq">=</span><span class="bres reveal" id="b${k}">${r[2]}${r[3]?`<small>${r[3]}</small>`:""}</span></div>`).join("")}</div>
+   <div style="margin-top:14px"><button class="cta" id="rvb">Show next</button></div>`},
+ dict:()=>{const o=L.dict;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><h2>${o.h}</h2>
+   <p class="big" style="margin:0">${o.p}</p><p class="mid" style="margin:0;color:#9fb0e6">${o.p2}</p><button class="cta" id="rvb" style="align-self:flex-start">Show answers</button></div>
+   <div class="book"><div class="bh">English book</div><div class="ln"><b>Mission Dictation</b></div>${o.words.map((w,k)=>`<div class="ln">${k+1}. <span class="reveal dw">${w}</span></div>`).join("")}<div class="ln">S. <span class="reveal dw">${o.sentence}</span></div></div></div>`},
+ warm:()=>{const o=L.warm;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:16px"><h2>${o.h}</h2>
+   ${o.pats.map(p=>`<div class="paper" style="padding:14px 22px"><div class="lbl">${p.who}</div>${pattern(p.kind)}<div class="mid" style="font-size:22px">${p.say}</div></div>`).join("")}</div>
+   <div class="paper"><div class="lbl">Ready to write?</div><ul class="rules">${o.posture.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+ hand:st=>{const o=L.hand[st.k];return `<h2>${o.h}</h2><div class="grid2" style="height:auto">${[["y3","Year 3"],["y4","Year 4"]].map(([k,n])=>{const y=o[k];return `<div class="paper">
+   <div class="lbl"><span class="mk ${k} mini"></span>${n} · ${y.title}</div><div class="hl${y.show.length>9?' sm':''}"><span>${y.show}</span></div>
+   <ul class="rules" style="font-size:23px">${y.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:14px;font-size:22px">${o.foot||"Watch your teacher write each one on the lines. Then trace it in the air."}</p>`},
+ practice:st=>{const o=L.prac[st.k];return `<h2>${o.h}</h2><div class="grid2" style="height:auto">${[["y3","Year 3"],["y4","Year 4"]].map(([k,n])=>`<div class="book hb"><div class="bh">${n} · handwriting book</div>
+   ${o[k].map(x=>`<div class="hrow"><span class="ht">${x}</span></div><div class="hrow"></div>`).join("")}</div>`).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:12px;font-size:22px">${o.foot}</p>`},
+ check:()=>{const o=L.check;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><h2>${o.h}</h2>
+   <p class="big" style="margin:0">${o.p}</p></div><div class="paper mid">${o.ticks.map(t=>`<div style="margin:8px 0">☐ ${t}</div>`).join("")}</div></div>`},
  wrap:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:20px"><h2>Mission <b>debrief</b></h2>
    <p class="big" style="margin:0">Compare your Start and End scores. Did your score go up?</p>
-   <p class="mid" style="margin:0;color:#9fb0e6">${L.wrap}</p></div>${SC}</div>`
+   <p class="mid" style="margin:0;color:#9fb0e6">${L.wrap}</p></div><div${A(1)} style="align-self:center">${SC}</div></div>`
 };
+function pattern(k){if(k==="loops"){let d="M10 70";for(let x=10;x<560;x+=46)d+=` C ${x+40} 70, ${x+50} 10, ${x+24} 10 C ${x} 10, ${x+10} 70, ${x+46} 70`;return `<svg viewBox="0 0 580 80" class="pat"><path d="${d}"/></svg>`}
+ let d="";for(let x=14;x<560;x+=34)d+=`M${x+8} 10 L${x} 70 `;return `<svg viewBox="0 0 580 80" class="pat"><path d="${d}"/><path d="M0 70 H580" class="base"/></svg>`}
 function render(){
   const st=S[i]; rv=0;
   $("#part").textContent=st.part;
@@ -295,6 +347,7 @@ function render(){
   setTimer(st.time*60,false);
   main.innerHTML=R[st.t](st);
   $("#notes").innerHTML=`<h3>${L.notes[i].h}</h3>${L.notes[i].b}`;
+  main.querySelectorAll("[data-at]").forEach(e=>e.classList.add("calm-off"));
   bind(st);
 }
 function bind(st){
@@ -302,13 +355,16 @@ function bind(st){
   if(st.t==="tx"){const spans=[...main.querySelectorAll(".f")],fs=L.tx[st.k].parts.filter(Array.isArray);
     b.onclick=()=>{if(rv>=fs.length)return;spans[rv].outerHTML=fault(fs[rv],true);rv++;$("#sc").textContent=rv+"/5";
       $("#fl").children[rv-1].classList.add("on");if(rv===fs.length)b.textContent="All 5 found";};}
-  if(st.t==="rule"){b.onclick=()=>{if(!rv){$("#strong").classList.add("on");rv=1;if($("#more"))b.textContent="Show more";else b.hidden=true;}else{$("#more").classList.add("on");b.hidden=true;}};}
+  if(st.t==="rule"){b.onclick=()=>{if(!rv){$("#strong").classList.add("on");$("#rulep").classList.add("on");rv=1;if($("#more"))b.textContent="Show more";else b.hidden=true;}else{$("#more").classList.add("on");b.hidden=true;}};}
   if(st.t==="human"){main.querySelectorAll("[data-r]").forEach(btn=>btn.onclick=()=>{const k=+btn.dataset.r,c=L.human.rounds[k],box=$("#c"+k),cs=[...box.children];
     Object.entries(c.rep||{}).forEach(([n,w])=>{cs[n].textContent=w;cs[n].classList.add("cap");});
     (c.ins||[]).slice().sort((a,b)=>b[0]-a[0]).forEach(([n,p])=>{const d=document.createElement("div");d.className="card cap";d.textContent=p;
       if(n<0)box.prepend(d);else cs[n].after(d);});
     $("#a"+k).classList.add("on");btn.hidden=true;});}
   if(st.t==="surgery"){b.onclick=()=>{L.surg.tasks.forEach((t,k)=>$("#t"+k).innerHTML=t.ans.map(x=>`<div>${x}</div>`).join(""));b.hidden=true;};}
+  if(st.t==="sort"){b.onclick=()=>{main.querySelectorAll("[data-col]").forEach(c=>c.classList.add("on"));$("#pool").style.opacity=.35;b.hidden=true;};}
+  if(st.t==="build"){const n=L.build[st.k].rows.length;b.onclick=()=>{$("#b"+rv).classList.add("on");rv++;if(rv>=n)b.hidden=true;};}
+  if(st.t==="dict"){b.onclick=()=>{main.querySelectorAll(".dw").forEach(c=>c.classList.add("on"));b.hidden=true;};}
   if(st.t==="rounds"){const it=L.rounds.items,show=k=>{const r=it[k];$("#rn").textContent=`Round ${k+1} of ${it.length}`;$("#rs").innerHTML=r.s;$("#rc").textContent=r.cue;
       $("#rat").innerHTML=r.a;$("#ra").classList.remove("on");b.hidden=false;[...$("#dots").children].forEach((d,j)=>d.classList.toggle("now",j===k));};
     show(0);$("#dots").onclick=e=>{const d=e.target.closest("button");if(d)show(+d.dataset.k);};
@@ -318,7 +374,8 @@ function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function setTimer(s){clearInterval(timer.id);timer.left=s;timer.run=false;$("#clock").textContent=fmt(s);$("#clock").classList.remove("done");}
 function toggleTimer(){if(timer.run){clearInterval(timer.id);timer.run=false;return;}if(timer.left<=0)timer.left=S[i].time*60;timer.run=true;
   timer.id=setInterval(()=>{timer.left--;$("#clock").textContent=fmt(Math.max(0,timer.left));if(timer.left<=0){clearInterval(timer.id);timer.run=false;$("#clock").classList.add("done");}},1000);}
-function go(d){const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
+function calmStep(){const h=[...main.querySelectorAll(".calm-off")];if(!h.length)return false;const m=Math.min(...h.map(e=>+e.dataset.at));h.filter(e=>+e.dataset.at===m).forEach(e=>e.classList.remove("calm-off"));return true;}
+function go(d){if(d>0&&calmStep())return;const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
 $("#home").onclick=()=>{location.href="../";};
 $("#next").onclick=()=>go(1);$("#back").onclick=()=>go(-1);
 $("#nbtn").onclick=()=>$("#notes").hidden=!$("#notes").hidden;$("#tbtn").onclick=toggleTimer;$("#clock").onclick=toggleTimer;
@@ -326,7 +383,7 @@ addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(1);}else if(e.key==="ArrowLeft")go(-1);
   else if(e.key==="n"||e.key==="N")$("#nbtn").click();else if(e.key==="t"||e.key==="T")toggleTimer();
   else if(e.key==="b"||e.key==="B")$("#home").click();});
-function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`scale(${s})`;}
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener("resize",fit);fit();
 render();
 }

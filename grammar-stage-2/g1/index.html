@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 Build the base</title>
+<meta name="claude:search" content="Stage 2 grammar G1 build the base">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Nunito:wght@500;700;800;900&family=Special+Elite&display=swap">
+<style>
+/* VOICE: a mission-control lesson board for a release teacher, plain and bold.
+   IDEA: DUST's broken transmissions on a Mars base console; students are the repair crew.
+   PICTURE: the transmission itself, large, with faults lighting up as they are fixed.
+   COLOUR and TYPE: Waratah board palette (navy, rust, teal, warning yellow, paper); Saira Stencil + Nunito + Special Elite for DUST.
+   LAYOUT: fixed 1600x900 stage scaled to fit; top track, one step per screen, controls along the bottom. */
+:root{--night:#1B2440;--night2:#24305a;--rust:#B5452A;--apricot:#E8A36C;--teal:#2FA4A0;--yellow:#F2C230;--paper:#F4EFE6;--paper2:#EAE2D4;--ink:#15203A;--soft:#4B5675;--line:#CFC4B2;
+--display:"Saira Stencil One","Arial Black",Impact,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;--log:"Special Elite","Courier New",monospace;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:var(--night);color:var(--paper);font-family:var(--body);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center;background:radial-gradient(circle at 80% 0%,#2b3a6b 0,var(--night) 55%);border-radius:10px;overflow:hidden}
+.top{position:absolute;left:0;right:0;top:0;height:78px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:2px solid #33416e}
+.top .logo{font-family:var(--display);font-size:30px;color:var(--yellow)}
+.top .part{font-weight:900;font-size:20px;padding:6px 16px;border-radius:30px;background:var(--rust);color:#fff}
+.track{display:flex;gap:6px;margin-left:auto}
+.track i{width:26px;height:10px;border-radius:5px;background:#3a4775}.track i.on{background:var(--teal)}.track i.now{background:var(--yellow)}
+.clock{font-family:var(--display);font-size:34px;color:var(--yellow);min-width:110px;text-align:right}
+.clock.done{color:#ff7a5c;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
+main{position:absolute;left:34px;right:34px;top:100px;bottom:96px}
+.bot{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;align-items:center;gap:12px;padding:0 34px;border-top:2px solid #33416e}
+.bot button{font-weight:900;font-size:20px;border:0;border-radius:14px;padding:12px 20px;background:var(--night2);color:var(--paper)}
+.bot .next{background:var(--teal);color:#fff;margin-left:auto}
+.bot .hint{font-size:16px;color:#8d98c2}
+h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:1.02;margin:0;color:var(--paper)}
+h2{font-family:var(--display);font-weight:400;font-size:48px;line-height:1.05;margin:0 0 18px;color:var(--paper)}
+h2 b{color:var(--yellow);font-weight:400}
+.paper{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px 30px}
+.lbl{font-weight:900;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.big{font-size:34px;font-weight:800;line-height:1.35}
+.mid{font-size:27px;font-weight:700;line-height:1.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;height:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cta{font:inherit;font-weight:900;font-size:24px;background:var(--yellow);color:var(--ink);border:0;border-radius:16px;padding:14px 26px}
+.cta.alt{background:var(--teal);color:#fff}
+.route{border-radius:18px;padding:18px 20px;font-size:24px;font-weight:800;line-height:1.3;background:var(--paper);color:var(--ink);display:flex;gap:14px;align-items:flex-start}
+.mk{flex:none;width:30px;height:30px;margin-top:2px}
+.mk.dome{border-radius:50%;background:var(--teal)}.mk.surface{background:var(--rust)}.mk.orbit{background:var(--night);transform:rotate(45deg) scale(.8)}
+.route b{display:block;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+/* title */
+.title{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;height:100%}
+.title .pic{border-radius:24px;background:center/cover no-repeat;position:relative}
+.tools{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.tools div{font-size:28px;font-weight:800;display:flex;gap:14px;align-items:center}
+.tools span{font-family:var(--display);color:var(--ink);background:var(--yellow);border-radius:10px;padding:2px 12px;font-size:24px}
+/* transmission */
+.tx{display:grid;grid-template-columns:1fr 330px;gap:26px;height:100%}
+.screen{background:#0d1428;border:3px solid #3e4f86;border-radius:22px;padding:30px 36px;position:relative;font-family:var(--log);font-size:44px;line-height:1.75;color:#bfe9e4}
+.screen .hd{font-size:22px;color:var(--yellow);letter-spacing:.1em;margin-bottom:14px;display:flex;justify-content:space-between}
+.screen .glitch{position:absolute;inset:0;border-radius:20px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px)}
+.f{border-radius:6px;padding:0 4px;transition:background .3s,color .3s}
+.f.lit{background:var(--yellow);color:var(--ink)}
+.f.lit s{opacity:.55}
+.fix{display:inline-block;margin-left:6px;font-family:var(--body);font-weight:900;font-size:26px;color:var(--ink);background:#8ee0d8;border-radius:8px;padding:0 8px}
+.side{display:flex;flex-direction:column;gap:16px}
+.score{font-family:var(--display);font-size:80px;color:var(--yellow);line-height:1}
+.faultlist{font-size:24px;font-weight:800;line-height:1.35;color:var(--ink);margin:0;padding-left:26px}
+.faultlist li{opacity:.25}.faultlist li.on{opacity:1}
+/* rule */
+.ws{display:grid;grid-template-columns:1fr;gap:16px}
+.weak,.strong{border-radius:18px;padding:18px 24px;font-size:32px;font-weight:800;display:flex;gap:18px;align-items:center}
+.weak{background:#3a2430;color:#f3cfc6}.strong{background:#173f45;color:#dff7f3}
+.weak em,.strong em{font-style:normal;font-family:var(--display);font-size:22px;padding:4px 12px;border-radius:8px;flex:none}
+.weak em{background:var(--rust);color:#fff}.strong em{background:var(--teal);color:#fff}
+.u{background:linear-gradient(transparent 62%,rgba(242,194,48,.55) 62%)}
+.rules{font-size:26px;font-weight:700;line-height:1.45;margin:0;padding-left:28px}
+.rules b{color:var(--rust)}
+.anat{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.anat div{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:8px 14px;text-align:center;font-size:30px;font-weight:900}
+.anat small{display:block;font-size:16px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}.reveal.on{opacity:1;transform:none}
+/* activity */
+.steps{font-size:27px;font-weight:700;line-height:1.45;margin:0;padding-left:34px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 14px}
+.card{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 16px;font-size:34px;font-weight:900;transition:transform .3s,background .3s}
+.card.cap{transform:translateY(-14px);background:var(--yellow);border-color:#c99a10}
+.card.ng{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,164,160,.35)}
+.ans{font-size:28px;font-weight:800;line-height:1.5}
+.ans div{margin-bottom:6px}
+.join{color:var(--rust);font-weight:900}
+/* rounds */
+.round{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:100%}
+.rq{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.rq .n{font-family:var(--display);font-size:30px;color:var(--apricot)}
+.rq .s{font-size:46px;font-weight:900;line-height:1.25}
+.rq .s mark{background:transparent;color:var(--yellow);border-bottom:5px dashed var(--yellow)}
+.rq .cue{font-size:28px;font-weight:800;color:#9fb0e6}
+.dots{display:flex;gap:10px}.dots button{width:46px;height:46px;border-radius:50%;border:3px solid #4a5784;background:transparent;color:var(--paper);font-weight:900;font-size:20px}
+.dots button.now{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+/* you do */
+.yd{display:grid;grid-template-columns:1fr 520px;gap:26px;height:100%}
+.book{background:#fbf8f1;color:var(--ink);border-radius:18px;padding:24px 28px 24px 76px;position:relative;font-size:24px;font-weight:700;line-height:1.5}
+.book::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:3px;background:#e6a08a}
+.book .bh{font-weight:900;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.book .ln{border-bottom:2px solid #cfd8ea;min-height:42px;padding-top:6px}
+.book .gh{color:#9aa3bf}
+.routes{display:flex;flex-direction:column;gap:14px}
+/* notes */
+#notes{position:absolute;right:0;top:78px;bottom:80px;width:620px;background:#fbf8f1;color:var(--ink);padding:26px 30px;overflow:auto;box-shadow:-20px 0 40px rgba(0,0,0,.35);font-size:20px;line-height:1.5;z-index:5}
+#notes h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 10px;color:var(--rust)}
+#notes .say{background:#e7f1fb;border-left:5px solid var(--teal);padding:8px 12px;border-radius:6px;margin:8px 0}
+#notes ul{padding-left:22px;margin:6px 0}
+#notes .t{font-weight:900;color:var(--soft)}
+/* print */
+#printables{position:absolute;inset:0;background:var(--paper);color:var(--ink);z-index:9;overflow:auto;padding:30px 40px}
+#printables h2{color:var(--ink)}
+.pnote{font-size:20px;max-width:1100px}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
+[data-at]{transition:opacity .35s}.calm-off{opacity:0;pointer-events:none}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+/* Word Lab and Steady Hands additions (19 Dec 2026) */
+.mk.y3{border-radius:8px;background:var(--apricot)}.mk.y4{border-radius:50%;background:var(--yellow);border:5px solid var(--rust)}
+.mk.mini{display:inline-block;width:20px;height:20px;margin:0 10px -3px 0}
+.sortcols{display:grid;gap:16px}.sortcols .sc{padding:16px 22px}.sortcols .ans{font-size:30px;line-height:1.45}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.brow{display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 18px;font-size:32px;font-weight:900}
+.bop{color:var(--rust)}.beq{color:var(--soft)}.bres{background:#dff7f3;border-radius:10px;padding:2px 12px}.bres small{display:block;font-size:16px;color:var(--soft);font-weight:800}
+.dw{color:var(--teal);font-weight:900}
+.pat{width:100%;height:70px;display:block}.pat path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.pat .base{stroke:#cfd8ea;stroke-width:3}
+.hl{position:relative;height:160px;margin:6px 0 12px;overflow:hidden;background:linear-gradient(#cfd8ea,#cfd8ea) 0 22px/100% 3px no-repeat,linear-gradient(#e6a08a,#e6a08a) 0 62px/100% 2px no-repeat,linear-gradient(#cfd8ea,#cfd8ea) 0 132px/100% 3px no-repeat}
+.hl span{position:absolute;left:10px;top:var(--hlt,-4px);font-family:Andika,var(--body);font-size:140px;line-height:1;letter-spacing:.12em;display:inline-block;transform:skewX(-6deg);color:var(--ink)}
+.hb{padding-left:60px}.hb::before{left:38px}
+.hrow{height:62px;border-bottom:3px solid #cfd8ea;background:linear-gradient(#f0d6cc,#f0d6cc) 0 31px/100% 2px no-repeat;position:relative}
+.ht{position:absolute;left:4px;bottom:2px;font-family:Andika,var(--body);font-size:40px;display:inline-block;transform:skewX(-6deg);color:#6d7898}
+.hl span{white-space:nowrap}
+.hl.sm{height:160px;background:linear-gradient(#cfd8ea,#cfd8ea) 0 54px/100% 3px no-repeat,linear-gradient(#e6a08a,#e6a08a) 0 77px/100% 2px no-repeat,linear-gradient(#cfd8ea,#cfd8ea) 0 132px/100% 3px no-repeat}
+.hl.sm span{font-size:100px;top:40px;letter-spacing:.06em}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
+</style>
+
+<style>[data-at]{transition:opacity .35s}.calm-off{opacity:0;pointer-events:none}</style>
+</head>
+<body>
+<div id="wrap"><div id="stage" role="application" aria-label="G1 Build the base lesson board">
+  <div class="top"><div class="logo">G1 · Build the base</div><div class="part" id="part"></div><div class="track" id="track"></div><div class="clock" id="clock" title="Timer (T)"></div></div>
+  <main id="main"></main>
+  <aside id="notes" hidden></aside>
+  <div class="bot">
+    <button id="home" title="Grammar base (B)">⌂ Base</button>
+    <button id="back">← Back</button>
+    <button id="nbtn">Teacher notes (N)</button>
+    <button id="tbtn">Timer (T)</button>
+    <span class="hint">Space or → next · ← back · N notes · T timer · B base</span>
+    <button class="next" id="next">Next →</button>
+  </div>
+</div></div>
+<script>
+const L={
+ calm:true, code:"G1", name:"Build the base", week:"Stage 2 · Week 1", books:"English book", titleArt:"menu-base.jpg",
+ tools:["Sentences and capitals","Noun groups","Precise verbs"],
+ sc:{dome:"I can write a sentence with a capital and full stop.",surface:"I can write sentences with noun groups and precise verbs.",orbit:"I can use two adjectives with a comma and precise verbs."},
+ story:{lbl:"Welcome to Waratah Base", art:"l1-rocket.jpg", p:[
+   "Four young crew members are flying to Mars.",
+   "Their new home is Waratah Base. The brochure says it is perfect.",
+   "DUST is the base computer. It sends messages to the crew.",
+   "Today DUST's messages are broken. You are the repair crew."]},
+ tx:{
+  A:{head:"DUST LOG · SOL 0 · 0600", parts:[
+    ["f","the","The","Capital to start"]," crew landed on ",["f","mars","Mars","Place name"]," at dawn. Priya looked at the ",
+    ["f","base Leo","base. Leo","Full stop"]," ",["f","went","raced","Lazy verb"]," to the ",["f","big red","big, red","Comma between adjectives"]," airlock door."]},
+  B:{head:"DUST LOG · SOL 0 · 2300", parts:[
+    ["f","zara","Zara","Name"]," opened the ",["f","shiny silver","shiny, silver","Comma between adjectives"]," toolbox. ",
+    ["f","dust","DUST","Acronym"]," beeped loudly. The recycler was ",["f","broken tama","broken. Tama","Full stop and capital"]," ",
+    ["f","got","grabbed","Lazy verb"]," a spanner."]}
+ },
+ mine:{p:"Write one plain sentence about someone you know going somewhere.", p2:"Keep it simple. You'll upgrade it at the end of the lesson.", ex:"Mum went to the shop."},
+ rules:{
+  A:{h:'Tool 1: <b>sentences</b> and <b>capitals</b>', weak:"the crew on mars",
+     strong:'<span class="join">T</span>he crew <span class="u">landed</span> on <span class="join">M</span>ars<span class="join">.</span>',
+     more:'<span class="join">P</span>riya and <span class="join">DUST</span> live at <span class="join">W</span>aratah <span class="join">B</span>ase.',
+     rules:['A <b>sentence</b> is a complete thought. It tells <b>who</b> and what they <b>do</b>.','Start with a <b>capital letter</b>. End with a <b>full stop</b>.','Names, places and headings get capitals too: <b>Leo</b>, <b>Mars</b>, <b>Waratah Base</b>.','<b>DUST</b> is all capitals because each letter stands for a word.']},
+  B:{h:'Tool 2: <b>noun groups</b>', weak:"There is a window.",
+     strong:'There is a <span class="u">glowing window</span>.',
+     more:'There is a <span class="u">round<span class="join">,</span> glowing window</span>.',
+     rules:['A <b>noun</b> names a thing: window, rover, dome.','An <b>adjective</b> describes it: round, glowing, rusty.','A <b>noun group</b> is adjective + noun: <b>a rusty rover</b>.','Two adjectives? Put a <b>comma</b> between them: a round, glowing window.']},
+  C:{h:'Tool 3: <b>precise verbs</b>', weak:"Leo went to the rover.",
+     strong:'Leo <span class="u">raced</span> to the rover.',
+     more:'Zara <span class="u">whispered</span> a warning. Tama <span class="u">wondered</span> why.',
+     rules:['A <b>verb</b> tells what someone does, says or thinks.','<b>Lazy verbs</b> (went, got, said) tell us very little.','<b>Doing:</b> raced, crept, grabbed. <b>Saying:</b> shouted, whispered. <b>Thinking:</b> wondered, hoped, worried.']}
+ },
+ human:{h:'Capital Crew: <b>which words need a capital?</b>', p:"Card holders stand in order. The class decides which words need a capital, and where the full stop goes.", rounds:[
+   {w:["on","monday","priya","fixed","the","pump"], rep:{0:"On",1:"Monday",2:"Priya"}, ins:[[5,"."]], fix:"On Monday Priya fixed the pump."},
+   {w:["leo","and","dust","flew","to","mars"], rep:{0:"Leo",2:"DUST",5:"Mars"}, ins:[[5,"."]], fix:"Leo and DUST flew to Mars."},
+   {w:["zara","lives","at","waratah","base"], rep:{0:"Zara",3:"Waratah",4:"Base"}, ins:[[4,"."]], fix:"Zara lives at Waratah Base.", lbl:"a two-word place"}]},
+ surg:{h:'Noun group builders <b>in pairs</b>', tasks:[
+   {lbl:"Task 1 · Build a noun group", p:"Put one adjective card in front of each noun card.", lines:["___ rover","___ window","___ storm","___ tank"],
+    ans:['a <span class="join">rusty</span> rover','a <span class="join">round</span> window','a <span class="join">wild</span> storm','an <span class="join">empty</span> tank','<span class="u">Any adjective that makes sense is right.</span>']},
+   {lbl:"Task 2 · Add a second adjective", p:"Add another adjective and a comma card to two of your noun groups.", lines:["a rusty ___ rover","a wild ___ storm"],
+    ans:['a <span class="join">rusty, old</span> rover','a <span class="join">wild, dusty</span> storm','<span class="u">Any two</span>, with a comma between the adjectives.']}]},
+ sheet:[{h:"Noun cards",items:["rover","window","storm","tank","dome","helmet"]},
+   {h:"Adjective cards",items:["rusty","round","wild","empty","old","dusty","glowing","heavy","silver","tiny","noisy","red"]},
+   {h:"Comma cards",items:[",",",",",",","],cls:"fs"}],
+ sheetTitle:"Noun Group Builders", sheetShort:"Noun groups", humanName:"Capital Crew",
+ sheetTip:"Any adjective that makes sense is right. Read your noun group aloud: can you picture it?",
+ punct:[".",".","."],
+ rounds:{board:"Swap the lazy verb. Write the new sentence. 3, 2, 1, show me!", items:[
+   {s:'Leo <mark>went</mark> to the rover.', cue:"He is late.", a:"raced · rushed · dashed · sprinted"},
+   {s:'Tama <mark>went</mark> into the dark tunnel.', cue:"He is scared.", a:"crept · tiptoed · edged"},
+   {s:'Zara <mark>got</mark> the spanner.', cue:"She is in a hurry.", a:"grabbed · snatched"},
+   {s:'Priya <mark>said</mark> the storm was coming.', cue:"She is worried. Saying verb.", a:"whispered · warned · shouted"},
+   {s:'Leo <mark>thought</mark> about the broken pump.', cue:"Thinking verb that shows he is worried.", a:"worried · wondered · puzzled"}]},
+ you:{
+  A:{task:"Write two sentences about Waratah Base. Use a capital for a name or a place.", head:"Sentences and capitals",
+     ex:"Priya walked into Waratah Base.", dome:'I can start with a capital and end with a full stop. Frame: "___ lives at Waratah Base."',
+     surface:"I can write two sentences with capitals for names and places.", orbit:"I can use a name, a place and DUST in my sentences."},
+  B:{task:"Describe one thing you might see on Mars. Use a noun group.", head:"Noun groups",
+     ex:"I can see a rusty, old rover.", dome:'I can put an adjective before a noun. Frame: "I can see a ___ rover."',
+     surface:"I can write a sentence with a noun group.", orbit:"I can use two adjectives with a comma between them."},
+  C:{task:"Write two sentences about a crew member. Use a doing verb and a saying or thinking verb.", head:"Precise verbs",
+     ex:"Tama crept to the hatch. He wondered what was inside.", dome:"I can pick a better doing word. Swap went for raced, crept or stomped.",
+     surface:"I can swap lazy verbs for precise verbs.", orbit:"I can use a doing, a saying and a thinking verb."}
+ },
+ upg:{ticks:["A capital to start and a full stop to end","A noun group (adjective + noun)","A precise verb"], before:"Mum went to the shop.",
+   after:"Mum raced to the busy, noisy shop."},
+ wrap:"This week in writing you will describe the perfect base, invent your own crew member and fix Leo's log.",
+ steps:[
+  {t:"title",part:"Start",time:1},{t:"story",part:"Start",time:2},{t:"tx",k:"A",part:"Repair 1",time:5},{t:"mine",part:"Repair 1",time:1},
+  {t:"rule",k:"A",part:"Part A",time:4},{t:"human",part:"Part A",time:7},{t:"youdo",k:"A",part:"Part A",time:4},
+  {t:"rule",k:"B",part:"Part B",time:4},{t:"surgery",part:"Part B",time:7},{t:"youdo",k:"B",part:"Part B",time:4},
+  {t:"rule",k:"C",part:"Part C",time:4},{t:"rounds",part:"Part C",time:5},{t:"youdo",k:"C",part:"Part C",time:3},
+  {t:"upgrade",part:"Upgrade",time:4},{t:"tx",k:"B",part:"Repair 2",time:4},{t:"wrap",part:"Finish",time:1}],
+ notes:[
+  {h:"Before the lesson (1 min)", b:`<p><b>You need:</b> English books, mini whiteboards and markers, the Capital Crew word cards and three full stop cards (one set), and one Noun Group Builders sheet and scissors per pair. All are in the printables PDF.</p>
+   <p>This Stage 2 lesson comes before the class's first Mars writing lessons. Students don't need to know the story yet; the next screen introduces it.</p>
+   <div class="say">"Today you are the repair crew for a base on Mars. Its computer keeps sending broken messages. By the end of the hour you'll fix them better than at the start."</div>
+   <p>The class teacher has set the groups (Dome, Surface, Orbit). Read the three "I can" lines aloud.</p>
+   <p><b>Next:</b> on many screens Next first shows the next part (a line, a round or the "I can" lines), then moves on.</p>`},
+  {h:"Welcome to Waratah Base (2 min)", b:`<div class="say">Read the panel aloud.</div><p>Ask: "What do you think a base computer does?" Take two answers. Then: "DUST's message system is broken. Let's see the damage."</p>`},
+  {h:"Repair 1 (5 min)", b:`<ul><li><span class="t">3 min:</span> students copy the message into their English book under <b>Repair 1</b> and fix what they can. No help: this is their starting point.</li><li><span class="t">2 min:</span> press <b>Show next fault</b> five times. Students tick each one they fixed and write <b>Start: _/5</b>.</li></ul>
+   <p><b>Answers:</b> The / Mars / base. Leo / any better verb for went (raced, rushed, ran) / big, red.</p><p>Dome students can copy just the first two sentences.</p>`},
+  {h:"My sentence (1 min)", b:`<p>Students write one plain sentence about someone going somewhere, under <b>My sentence</b>. They upgrade it at the end.</p><div class="say">"Keep it simple. Don't try to make it good yet."</div>`},
+  {h:"Part A: sentences and capitals (4 min, I do)", b:`<div class="say">"'the crew on mars'. Is that a sentence? What's missing?" (A doing word, a capital, a full stop.)</div>
+   <p>Press <b>Show strong</b>: point to the capital T, the verb landed, the capital M and the full stop. Press <b>Show more</b> for names and places. Explain DUST is all capitals because each letter stands for a word.</p>`},
+  {h:"Part A: Capital Crew (7 min, we do)", b:`<ul><li>Give Round 1's six word cards to six students. They stand in order at the front.</li><li>The class says which words need a capital (those students hold their card up high) and who holds the full stop card. Press <b>Check round 1</b>.</li><li>Rounds 2 and 3 use new cards.</li></ul>
+   <p><b>Answers:</b> On Monday Priya fixed the pump. / Leo and DUST flew to Mars. / Zara lives at Waratah Base.</p><p>Ask: "Why does Monday need a capital?" (Days are names.)</p>`},
+  {h:"Part A: you do (4 min)", b:`<p>Students write the heading and two sentences in their English book. Read the "I can" lines and start the timer.</p><p>Go to Dome students first: check for a capital and full stop on every sentence.</p>`},
+  {h:"Part B: noun groups (4 min, I do)", b:`<div class="say">"'There is a window.' Can you picture it? Not really. Watch me add an adjective."</div><p>Press <b>Show strong</b> (glowing), then <b>Show more</b> (round, glowing). Point at the comma between the two adjectives.</p><p>Quick test: "Can you say 'round and glowing window'? Then a comma works."</p>`},
+  {h:"Part B: Noun Group Builders (7 min, pairs)", b:`<ul><li><span class="t">1 min:</span> pairs cut out the cards.</li><li><span class="t">4 min:</span> Task 1, an adjective in front of each noun. Task 2, add a second adjective and a comma card to two noun groups.</li><li><span class="t">2 min:</span> press <b>Show answers</b>. Pairs read theirs aloud.</li></ul><p>Any adjective that makes sense is right.</p>`},
+  {h:"Part B: you do (4 min)", b:`<p>One sentence describing something on Mars with a noun group. Dome uses the frame; Orbit uses two adjectives and a comma.</p>`},
+  {h:"Part C: precise verbs (4 min, I do)", b:`<div class="say">"'Went' doesn't tell me how Leo moved. Was he late? Scared? Watch."</div><p>Press <b>Show strong</b> (raced), then <b>Show more</b>: a saying verb (whispered) and a thinking verb (wondered). Read the three kinds of verbs on the rule panel.</p>`},
+  {h:"Part C: whiteboard rounds (5 min, we do)", b:`<p>Students write the whole new sentence on their whiteboard (30 seconds). "3, 2, 1, show me." Press <b>Show answer</b>. Click the round numbers to move on.</p><p>Any verb that fits the cue is right.</p>`},
+  {h:"Part C: you do (3 min)", b:`<p>Two sentences about a crew member: one doing verb, one saying or thinking verb. Students can invent their own crew member; they'll make one properly in writing Lesson 3.</p>`},
+  {h:"Upgrade my sentence (4 min)", b:`<p>Students rewrite <b>My sentence</b> with today's tools and tick the ones they used. Two volunteers read their before and after.</p>`},
+  {h:"Repair 2 (4 min)", b:`<ul><li><span class="t">2.5 min:</span> repair it alone under <b>Repair 2</b>.</li><li><span class="t">1.5 min:</span> reveal; students write <b>End: _/5</b>.</li></ul><p><b>Answers:</b> Zara / shiny, silver / DUST / broken. Tama / any better verb for got (grabbed, snatched).</p>`},
+  {h:"Finish (1 min)", b:`<p>Hands up if your score went up. Thumbs up, sideways or down for your "I can" line.</p><p><b>For the class teacher:</b> note students who scored 2 or less on Repair 2, and anyone who still misses capitals on names.</p>`}]
+};
+
+{
+/* Grammar board engine (G2 onward). Lesson data is in const L, defined before this block. */
+const S=L.steps, $=s=>document.querySelector(s), main=$("#main");
+let i=0, rv=0, timer={left:0,run:false,id:null};
+const art=f=>`art/${f}`;
+const A=n=>L.calm?` data-at="${n}"`:"";
+function fault(p,shown){return Array.isArray(p)?`<span class="f ${shown?'lit':''}">${shown?`<s>${p[1]}</s><span class="fix">${p[2]}</span>`:p[1]}</span>`:p}
+const SC=`<div class="routes">${(L.scRows||[["dome","Dome",L.sc&&L.sc.dome],["surface","Surface",L.sc&&L.sc.surface],["orbit","Orbit",L.sc&&L.sc.orbit]]).map(([k,n,t])=>`<div class="route"><div class="mk ${k}"></div><div><b>${n}</b>${t}</div></div>`).join("")}</div>`;
+const R={
+ title:()=>`<div class="title"><div><div class="lbl" style="color:var(--apricot)">${L.kind||"Grammar and punctuation"} · ${L.week}</div><h1>${L.name}</h1>
+   <p class="mid" style="margin:16px 0 0">${L.li||"I am learning to build and punctuate sentences like an author."}</p>
+   <div class="tools"${A(1)}>${L.tools.map((t,k)=>`<div><span>${"ABC"[k]}</span>${t}</div>`).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:22px">Books today: ${L.books}</p></div>
+   <div style="display:flex;flex-direction:column;gap:16px"><div class="pic" style="flex:1;background-image:url('${art(L.titleArt)}')"></div><div${A(2)}>${SC}</div></div></div>`,
+ story:()=>`<div class="grid2"><div class="paper" style="display:flex;flex-direction:column;justify-content:center;gap:18px">
+   <div class="lbl">${L.story.lbl}</div>${L.story.p.map((x,k)=>`<p${k?A(k):""} class="big" style="margin:0;font-size:31px${k===L.story.p.length-1?';color:var(--rust)':''}">${x}</p>`).join("")}</div>
+   <div style="border-radius:24px;background:center/cover url('${art(L.story.art)}')"></div></div>`,
+ tx:st=>{const t=L.tx[st.k],fs=t.parts.filter(Array.isArray);return `<div class="tx"><div class="screen"><div class="hd"><span>INCOMING · ${t.head}</span><span>5 FAULTS HIDDEN</span></div>
+   <div id="txt">${t.parts.map(p=>fault(p,false)).join("")}</div><div class="glitch"></div></div>
+   <div class="side"><div class="paper"><div class="lbl">${t.lbl||('Repair '+(st.k==='A'?'1':'2'))}</div><div class="mid" style="font-size:23px">Copy the message into your English book and fix the 5 faults.</div></div>
+   <div class="paper"><div class="lbl">Faults found</div><div class="score" id="sc">0/5</div>
+   <ol class="faultlist" id="fl">${fs.map(f=>`<li>${f[3]}</li>`).join("")}</ol></div>
+   <button class="cta" id="rvb">Show next fault</button>
+   <div class="mid" style="font-size:22px;color:var(--apricot)">Write <b>${st.k==='A'?'Start':'End'}: _/5</b> in your book.</div></div></div>`},
+ mine:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:22px"><h2>Choose <b>my sentence</b></h2>
+   <p class="big" style="margin:0">${L.mine.p}</p><p class="mid" style="margin:0;color:#9fb0e6">${L.mine.p2}</p></div>
+   <div class="book"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.mine.ex}</div><div class="ln"></div><div class="ln"></div></div></div>`,
+ rule:st=>{const r=L.rules[st.k];return `<h2>${r.h}</h2><div class="grid2" style="height:auto;grid-template-columns:1.15fr .85fr">
+   <div class="ws"><div class="weak"><em>${r.wl||"WEAK"}</em><span>${r.weak}</span></div><div class="strong reveal" id="strong"><em>${r.sl||"STRONG"}</em><span>${r.strong}</span></div>
+   ${r.more?`<div class="strong reveal" id="more" style="background:#2c3866;color:#e8ebf6"><em style="background:var(--apricot)">${r.ml||"ALSO"}</em><span>${r.more}</span></div>`:""}
+   <div><button class="cta" id="rvb">Show strong</button></div></div>
+   <div class="paper reveal${L.calm?'':' on'}" id="rulep"><div class="lbl">The rule</div><ul class="rules">${r.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+ human:()=>{const h=L.human;return `<h2>${h.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${h.p}</p>
+   ${h.rounds.map((c,k)=>`<div${k?A(k):""} class="paper" style="margin-bottom:14px;padding:16px 24px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="margin:0">Round ${k+1}${c.lbl?' · '+c.lbl:''}</div>
+   <button class="cta alt" style="font-size:20px;padding:8px 18px" data-r="${k}">Check round ${k+1}</button></div>
+   <div class="cards" id="c${k}" style="margin:12px 0 6px">${c.w.map(w=>`<div class="card" style="font-size:30px">${w}</div>`).join("")}</div><div class="ans reveal" id="a${k}" style="font-size:24px">${c.fix}</div></div>`).join("")}`},
+ surgery:()=>{const s=L.surg;return `<h2>${s.h}</h2><div class="grid2" style="height:auto">
+   ${s.tasks.map((t,k)=>`<div${k?A(k):""} class="paper"><div class="lbl">${t.lbl}</div><p class="mid" style="margin:0 0 10px">${t.p}</p><div class="ans" id="t${k}">${t.lines.map(x=>`<div>${x}</div>`).join("")}</div></div>`).join("")}</div>
+   <div style="margin-top:18px"><button class="cta" id="rvb">Show answers</button></div>`},
+ rounds:()=>`<div class="round"><div class="rq"><div class="n" id="rn"></div><div class="s" id="rs"></div><div class="cue" id="rc"></div>
+   <div class="dots" id="dots">${L.rounds.items.map((_,k)=>`<button data-k="${k}" aria-label="Round ${k+1}">${k+1}</button>`).join("")}</div></div>
+   <div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="paper"><div class="lbl">On your whiteboard</div><p class="big" style="margin:0">${L.rounds.board}</p></div>
+   <div class="paper reveal" id="ra"><div class="lbl">Answer</div><p class="big" style="margin:0" id="rat"></p></div><button class="cta" id="rvb">Show answer</button></div></div>`,
+ youdo:st=>{const y=L.you[st.k];return `<div class="yd"><div style="display:flex;flex-direction:column;gap:16px"><h2>Your turn: <b>${y.head}</b></h2>
+   <p class="big" style="margin:0">${y.task}</p>
+   <div class="routes"${A(1)}><div class="route"><div class="mk dome"></div><div><b>Dome</b>${y.dome}</div></div>
+   <div class="route"><div class="mk surface"></div><div><b>Surface</b>${y.surface}</div></div>
+   <div class="route"><div class="mk orbit"></div><div><b>Orbit</b>${y.orbit}</div></div></div></div>
+   <div class="book"><div class="bh">${y.book||"English book"}</div><div class="ln"><b>${y.head}</b></div><div class="ln gh">Example: ${y.ex}</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>`},
+ upgrade:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px"><h2>Upgrade <b>my sentence</b></h2>
+   <p class="big" style="margin:0">Rewrite your sentence underneath. Use as many tools as you can, then tick them.</p>
+   <div class="paper mid">${L.upg.ticks.map(t=>`<div>☐ ${t}</div>`).join("")}</div></div>
+   <div class="book"${A(1)}><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.upg.before}</div><div class="ln"><b>Upgraded</b></div>
+   <div class="ln gh">${L.upg.after}</div><div class="ln"></div></div></div>`,
+ sort:st=>{const o=L.sort[st.k];return `<h2>${o.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${o.p}</p>
+   <div class="paper" style="padding:16px 24px;margin-bottom:16px"><div class="lbl">Words</div><div class="cards" id="pool" style="margin:4px 0">${o.pool.map(w=>`<div class="card">${w}</div>`).join("")}</div></div>
+   <div class="sortcols" style="grid-template-columns:repeat(${o.cols.length},1fr)">${o.cols.map(c=>`<div class="paper sc"><div class="lbl">${c.g}</div><div class="ans reveal" data-col>${c.words.join("<br>")}</div></div>`).join("")}</div>
+   <div style="margin-top:16px"><button class="cta" id="rvb">Show answers</button></div>`},
+ build:st=>{const o=L.build[st.k];return `<h2>${o.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${o.p}</p>
+   <div class="bgrid">${o.rows.map((r,k)=>`<div class="brow"><span class="bp">${r[0]}</span><span class="bop">${r[1]}</span><span class="beq">=</span><span class="bres reveal" id="b${k}">${r[2]}${r[3]?`<small>${r[3]}</small>`:""}</span></div>`).join("")}</div>
+   <div style="margin-top:14px"><button class="cta" id="rvb">Show next</button></div>`},
+ dict:()=>{const o=L.dict;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><h2>${o.h}</h2>
+   <p class="big" style="margin:0">${o.p}</p><p class="mid" style="margin:0;color:#9fb0e6">${o.p2}</p><button class="cta" id="rvb" style="align-self:flex-start">Show answers</button></div>
+   <div class="book"><div class="bh">English book</div><div class="ln"><b>Mission Dictation</b></div>${o.words.map((w,k)=>`<div class="ln">${k+1}. <span class="reveal dw">${w}</span></div>`).join("")}<div class="ln">S. <span class="reveal dw">${o.sentence}</span></div></div></div>`},
+ warm:()=>{const o=L.warm;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:16px"><h2>${o.h}</h2>
+   ${o.pats.map(p=>`<div class="paper" style="padding:14px 22px"><div class="lbl">${p.who}</div>${pattern(p.kind)}<div class="mid" style="font-size:22px">${p.say}</div></div>`).join("")}</div>
+   <div class="paper"><div class="lbl">Ready to write?</div><ul class="rules">${o.posture.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+ hand:st=>{const o=L.hand[st.k];return `<h2>${o.h}</h2><div class="grid2" style="height:auto">${[["y3","Year 3"],["y4","Year 4"]].map(([k,n])=>{const y=o[k];return `<div class="paper">
+   <div class="lbl"><span class="mk ${k} mini"></span>${n} · ${y.title}</div><div class="hl${y.show.length>9?' sm':''}"><span>${y.show}</span></div>
+   <ul class="rules" style="font-size:23px">${y.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:14px;font-size:22px">${o.foot||"Watch your teacher write each one on the lines. Then trace it in the air."}</p>`},
+ practice:st=>{const o=L.prac[st.k];return `<h2>${o.h}</h2><div class="grid2" style="height:auto">${[["y3","Year 3"],["y4","Year 4"]].map(([k,n])=>`<div class="book hb"><div class="bh">${n} · handwriting book</div>
+   ${o[k].map(x=>`<div class="hrow"><span class="ht">${x}</span></div><div class="hrow"></div>`).join("")}</div>`).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:12px;font-size:22px">${o.foot}</p>`},
+ check:()=>{const o=L.check;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><h2>${o.h}</h2>
+   <p class="big" style="margin:0">${o.p}</p></div><div class="paper mid">${o.ticks.map(t=>`<div style="margin:8px 0">☐ ${t}</div>`).join("")}</div></div>`},
+ wrap:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:20px"><h2>Mission <b>debrief</b></h2>
+   <p class="big" style="margin:0">Compare your Start and End scores. Did your score go up?</p>
+   <p class="mid" style="margin:0;color:#9fb0e6">${L.wrap}</p></div><div${A(1)} style="align-self:center">${SC}</div></div>`
+};
+function pattern(k){if(k==="loops"){let d="M10 70";for(let x=10;x<560;x+=46)d+=` C ${x+40} 70, ${x+50} 10, ${x+24} 10 C ${x} 10, ${x+10} 70, ${x+46} 70`;return `<svg viewBox="0 0 580 80" class="pat"><path d="${d}"/></svg>`}
+ let d="";for(let x=14;x<560;x+=34)d+=`M${x+8} 10 L${x} 70 `;return `<svg viewBox="0 0 580 80" class="pat"><path d="${d}"/><path d="M0 70 H580" class="base"/></svg>`}
+function render(){
+  const st=S[i]; rv=0;
+  $("#part").textContent=st.part;
+  $("#track").innerHTML=S.map((_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join("");
+  setTimer(st.time*60,false);
+  main.innerHTML=R[st.t](st);
+  $("#notes").innerHTML=`<h3>${L.notes[i].h}</h3>${L.notes[i].b}`;
+  main.querySelectorAll("[data-at]").forEach(e=>e.classList.add("calm-off"));
+  bind(st);
+}
+function bind(st){
+  const b=$("#rvb");
+  if(st.t==="tx"){const spans=[...main.querySelectorAll(".f")],fs=L.tx[st.k].parts.filter(Array.isArray);
+    b.onclick=()=>{if(rv>=fs.length)return;spans[rv].outerHTML=fault(fs[rv],true);rv++;$("#sc").textContent=rv+"/5";
+      $("#fl").children[rv-1].classList.add("on");if(rv===fs.length)b.textContent="All 5 found";};}
+  if(st.t==="rule"){b.onclick=()=>{if(!rv){$("#strong").classList.add("on");$("#rulep").classList.add("on");rv=1;if($("#more"))b.textContent="Show more";else b.hidden=true;}else{$("#more").classList.add("on");b.hidden=true;}};}
+  if(st.t==="human"){main.querySelectorAll("[data-r]").forEach(btn=>btn.onclick=()=>{const k=+btn.dataset.r,c=L.human.rounds[k],box=$("#c"+k),cs=[...box.children];
+    Object.entries(c.rep||{}).forEach(([n,w])=>{cs[n].textContent=w;cs[n].classList.add("cap");});
+    (c.ins||[]).slice().sort((a,b)=>b[0]-a[0]).forEach(([n,p])=>{const d=document.createElement("div");d.className="card cap";d.textContent=p;
+      if(n<0)box.prepend(d);else cs[n].after(d);});
+    $("#a"+k).classList.add("on");btn.hidden=true;});}
+  if(st.t==="surgery"){b.onclick=()=>{L.surg.tasks.forEach((t,k)=>$("#t"+k).innerHTML=t.ans.map(x=>`<div>${x}</div>`).join(""));b.hidden=true;};}
+  if(st.t==="sort"){b.onclick=()=>{main.querySelectorAll("[data-col]").forEach(c=>c.classList.add("on"));$("#pool").style.opacity=.35;b.hidden=true;};}
+  if(st.t==="build"){const n=L.build[st.k].rows.length;b.onclick=()=>{$("#b"+rv).classList.add("on");rv++;if(rv>=n)b.hidden=true;};}
+  if(st.t==="dict"){b.onclick=()=>{main.querySelectorAll(".dw").forEach(c=>c.classList.add("on"));b.hidden=true;};}
+  if(st.t==="rounds"){const it=L.rounds.items,show=k=>{const r=it[k];$("#rn").textContent=`Round ${k+1} of ${it.length}`;$("#rs").innerHTML=r.s;$("#rc").textContent=r.cue;
+      $("#rat").innerHTML=r.a;$("#ra").classList.remove("on");b.hidden=false;[...$("#dots").children].forEach((d,j)=>d.classList.toggle("now",j===k));};
+    show(0);$("#dots").onclick=e=>{const d=e.target.closest("button");if(d)show(+d.dataset.k);};
+    b.onclick=()=>{$("#ra").classList.add("on");b.hidden=true;};}
+}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function setTimer(s){clearInterval(timer.id);timer.left=s;timer.run=false;$("#clock").textContent=fmt(s);$("#clock").classList.remove("done");}
+function toggleTimer(){if(timer.run){clearInterval(timer.id);timer.run=false;return;}if(timer.left<=0)timer.left=S[i].time*60;timer.run=true;
+  timer.id=setInterval(()=>{timer.left--;$("#clock").textContent=fmt(Math.max(0,timer.left));if(timer.left<=0){clearInterval(timer.id);timer.run=false;$("#clock").classList.add("done");}},1000);}
+function calmStep(){const h=[...main.querySelectorAll(".calm-off")];if(!h.length)return false;const m=Math.min(...h.map(e=>+e.dataset.at));h.filter(e=>+e.dataset.at===m).forEach(e=>e.classList.remove("calm-off"));return true;}
+function go(d){if(d>0&&calmStep())return;const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
+$("#home").onclick=()=>{location.href="../";};
+$("#next").onclick=()=>go(1);$("#back").onclick=()=>go(-1);
+$("#nbtn").onclick=()=>$("#notes").hidden=!$("#notes").hidden;$("#tbtn").onclick=toggleTimer;$("#clock").onclick=toggleTimer;
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(1);}else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key==="n"||e.key==="N")$("#nbtn").click();else if(e.key==="t"||e.key==="T")toggleTimer();
+  else if(e.key==="b"||e.key==="B")$("#home").click();});
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener("resize",fit);fit();
+render();
+}
+
+</script>
+</body>
+</html>

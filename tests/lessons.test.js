@@ -48,9 +48,9 @@ for (const unit of ['unit-1', 'unit-1-stage-2']) {
   });
 }
 
-for (const g of ['g1', 'g2', 'g3']) {
-  test(`grammar ${g}: every slide opens`, async () => {
-    const page = await open('grammar/' + g);
+for (const g of ['grammar/g1', 'grammar/g2', 'grammar/g3', 'grammar-stage-2/g1', 'grammar-stage-2/g2', 'grammar-stage-2/g3']) {
+  test(`${g}: every slide opens`, async () => {
+    const page = await open(g);
     const r = { bad: [], n: 0 };
     let last = '', same = 0;
     while (same < 6 && r.n < 200) { // the last slide stops changing

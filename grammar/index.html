@@ -39,12 +39,13 @@ a.tile:hover,a.tile:focus-visible{transform:translateY(-6px);border-color:var(--
 .go{align-self:flex-start;font-weight:900;font-size:21px;background:var(--teal);color:#fff;border-radius:14px;padding:10px 20px}
 .foot{position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#8d98c2}
 .foot a{color:var(--apricot);font-weight:900;text-decoration:none}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
 </style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
   <div class="hero"></div>
-  <div class="head"><div class="k">Red Planet Juniors · Unit 1</div><h1>Grammar base</h1>
+  <div class="head"><div class="k">Red Planet Juniors · Stage 3 · Unit 1</div><h1>Grammar base</h1>
     <p>One 1-hour lesson a week, taught before that week's writing. Pick this week's lesson.</p></div>
   <nav class="tiles" id="tiles"></nav>
   <div class="foot"><span>In a lesson: Space or → next · N teacher notes · T timer · B back to this base</span><a href="../">← All boards</a></div>
@@ -57,7 +58,7 @@ const L=[
  {c:"G3",n:"Edit like an author",w:"Week 3",before:"Before writing Lesson 9",t:["New speaker, new line","Suspense: short sentences and ellipsis","Edit with CAPS"]}];
 document.getElementById("tiles").innerHTML=L.map(l=>`<a class="tile" href="${l.c.toLowerCase()}/"><div class="wk"><span>${l.w}</span><b>${l.c}</b></div><h2>${l.n}</h2>
  <ul>${l.t.map((x,k)=>`<li><i>${"ABC"[k]}</i>${x}</li>`).join("")}</ul><div class="before">${l.before}</div><span class="go">Start lesson →</span></a>`).join("");
-function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);document.getElementById("stage").style.transform=`scale(${s})`;}
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);document.getElementById("stage").style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener("resize",fit);fit();
 }
 </script>

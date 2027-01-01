@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G3 Check your sentences</title>
+<meta name="claude:search" content="Stage 2 grammar G3 check your sentences full stops question marks run-ons">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Nunito:wght@500;700;800;900&family=Special+Elite&display=swap">
+<style>
+/* VOICE: a mission-control lesson board for a release teacher, plain and bold.
+   IDEA: DUST's broken transmissions on a Mars base console; students are the repair crew.
+   PICTURE: the transmission itself, large, with faults lighting up as they are fixed.
+   COLOUR and TYPE: Waratah board palette (navy, rust, teal, warning yellow, paper); Saira Stencil + Nunito + Special Elite for DUST.
+   LAYOUT: fixed 1600x900 stage scaled to fit; top track, one step per screen, controls along the bottom. */
+:root{--night:#1B2440;--night2:#24305a;--rust:#B5452A;--apricot:#E8A36C;--teal:#2FA4A0;--yellow:#F2C230;--paper:#F4EFE6;--paper2:#EAE2D4;--ink:#15203A;--soft:#4B5675;--line:#CFC4B2;
+--display:"Saira Stencil One","Arial Black",Impact,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;--log:"Special Elite","Courier New",monospace;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:var(--night);color:var(--paper);font-family:var(--body);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center;background:radial-gradient(circle at 80% 0%,#2b3a6b 0,var(--night) 55%);border-radius:10px;overflow:hidden}
+.top{position:absolute;left:0;right:0;top:0;height:78px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:2px solid #33416e}
+.top .logo{font-family:var(--display);font-size:30px;color:var(--yellow)}
+.top .part{font-weight:900;font-size:20px;padding:6px 16px;border-radius:30px;background:var(--rust);color:#fff}
+.track{display:flex;gap:6px;margin-left:auto}
+.track i{width:26px;height:10px;border-radius:5px;background:#3a4775}.track i.on{background:var(--teal)}.track i.now{background:var(--yellow)}
+.clock{font-family:var(--display);font-size:34px;color:var(--yellow);min-width:110px;text-align:right}
+.clock.done{color:#ff7a5c;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
+main{position:absolute;left:34px;right:34px;top:100px;bottom:96px}
+.bot{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;align-items:center;gap:12px;padding:0 34px;border-top:2px solid #33416e}
+.bot button{font-weight:900;font-size:20px;border:0;border-radius:14px;padding:12px 20px;background:var(--night2);color:var(--paper)}
+.bot .next{background:var(--teal);color:#fff;margin-left:auto}
+.bot .hint{font-size:16px;color:#8d98c2}
+h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:1.02;margin:0;color:var(--paper)}
+h2{font-family:var(--display);font-weight:400;font-size:48px;line-height:1.05;margin:0 0 18px;color:var(--paper)}
+h2 b{color:var(--yellow);font-weight:400}
+.paper{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px 30px}
+.lbl{font-weight:900;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.big{font-size:34px;font-weight:800;line-height:1.35}
+.mid{font-size:27px;font-weight:700;line-height:1.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;height:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cta{font:inherit;font-weight:900;font-size:24px;background:var(--yellow);color:var(--ink);border:0;border-radius:16px;padding:14px 26px}
+.cta.alt{background:var(--teal);color:#fff}
+.route{border-radius:18px;padding:18px 20px;font-size:24px;font-weight:800;line-height:1.3;background:var(--paper);color:var(--ink);display:flex;gap:14px;align-items:flex-start}
+.mk{flex:none;width:30px;height:30px;margin-top:2px}
+.mk.dome{border-radius:50%;background:var(--teal)}.mk.surface{background:var(--rust)}.mk.orbit{background:var(--night);transform:rotate(45deg) scale(.8)}
+.route b{display:block;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+/* title */
+.title{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;height:100%}
+.title .pic{border-radius:24px;background:center/cover no-repeat;position:relative}
+.tools{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.tools div{font-size:28px;font-weight:800;display:flex;gap:14px;align-items:center}
+.tools span{font-family:var(--display);color:var(--ink);background:var(--yellow);border-radius:10px;padding:2px 12px;font-size:24px}
+/* transmission */
+.tx{display:grid;grid-template-columns:1fr 330px;gap:26px;height:100%}
+.screen{background:#0d1428;border:3px solid #3e4f86;border-radius:22px;padding:30px 36px;position:relative;font-family:var(--log);font-size:44px;line-height:1.75;color:#bfe9e4}
+.screen .hd{font-size:22px;color:var(--yellow);letter-spacing:.1em;margin-bottom:14px;display:flex;justify-content:space-between}
+.screen .glitch{position:absolute;inset:0;border-radius:20px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px)}
+.f{border-radius:6px;padding:0 4px;transition:background .3s,color .3s}
+.f.lit{background:var(--yellow);color:var(--ink)}
+.f.lit s{opacity:.55}
+.fix{display:inline-block;margin-left:6px;font-family:var(--body);font-weight:900;font-size:26px;color:var(--ink);background:#8ee0d8;border-radius:8px;padding:0 8px}
+.side{display:flex;flex-direction:column;gap:16px}
+.score{font-family:var(--display);font-size:80px;color:var(--yellow);line-height:1}
+.faultlist{font-size:24px;font-weight:800;line-height:1.35;color:var(--ink);margin:0;padding-left:26px}
+.faultlist li{opacity:.25}.faultlist li.on{opacity:1}
+/* rule */
+.ws{display:grid;grid-template-columns:1fr;gap:16px}
+.weak,.strong{border-radius:18px;padding:18px 24px;font-size:32px;font-weight:800;display:flex;gap:18px;align-items:center}
+.weak{background:#3a2430;color:#f3cfc6}.strong{background:#173f45;color:#dff7f3}
+.weak em,.strong em{font-style:normal;font-family:var(--display);font-size:22px;padding:4px 12px;border-radius:8px;flex:none}
+.weak em{background:var(--rust);color:#fff}.strong em{background:var(--teal);color:#fff}
+.u{background:linear-gradient(transparent 62%,rgba(242,194,48,.55) 62%)}
+.rules{font-size:26px;font-weight:700;line-height:1.45;margin:0;padding-left:28px}
+.rules b{color:var(--rust)}
+.anat{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.anat div{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:8px 14px;text-align:center;font-size:30px;font-weight:900}
+.anat small{display:block;font-size:16px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}.reveal.on{opacity:1;transform:none}
+/* activity */
+.steps{font-size:27px;font-weight:700;line-height:1.45;margin:0;padding-left:34px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 14px}
+.card{background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 16px;font-size:34px;font-weight:900;transition:transform .3s,background .3s}
+.card.cap{transform:translateY(-14px);background:var(--yellow);border-color:#c99a10}
+.card.ng{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,164,160,.35)}
+.ans{font-size:28px;font-weight:800;line-height:1.5}
+.ans div{margin-bottom:6px}
+.join{color:var(--rust);font-weight:900}
+/* rounds */
+.round{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:100%}
+.rq{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.rq .n{font-family:var(--display);font-size:30px;color:var(--apricot)}
+.rq .s{font-size:46px;font-weight:900;line-height:1.25}
+.rq .s mark{background:transparent;color:var(--yellow);border-bottom:5px dashed var(--yellow)}
+.rq .cue{font-size:28px;font-weight:800;color:#9fb0e6}
+.dots{display:flex;gap:10px}.dots button{width:46px;height:46px;border-radius:50%;border:3px solid #4a5784;background:transparent;color:var(--paper);font-weight:900;font-size:20px}
+.dots button.now{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+/* you do */
+.yd{display:grid;grid-template-columns:1fr 520px;gap:26px;height:100%}
+.book{background:#fbf8f1;color:var(--ink);border-radius:18px;padding:24px 28px 24px 76px;position:relative;font-size:24px;font-weight:700;line-height:1.5}
+.book::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:3px;background:#e6a08a}
+.book .bh{font-weight:900;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.book .ln{border-bottom:2px solid #cfd8ea;min-height:42px;padding-top:6px}
+.book .gh{color:#9aa3bf}
+.routes{display:flex;flex-direction:column;gap:14px}
+/* notes */
+#notes{position:absolute;right:0;top:78px;bottom:80px;width:620px;background:#fbf8f1;color:var(--ink);padding:26px 30px;overflow:auto;box-shadow:-20px 0 40px rgba(0,0,0,.35);font-size:20px;line-height:1.5;z-index:5}
+#notes h3{font-family:var(--display);font-weight:400;font-size:30px;margin:0 0 10px;color:var(--rust)}
+#notes .say{background:#e7f1fb;border-left:5px solid var(--teal);padding:8px 12px;border-radius:6px;margin:8px 0}
+#notes ul{padding-left:22px;margin:6px 0}
+#notes .t{font-weight:900;color:var(--soft)}
+/* print */
+#printables{position:absolute;inset:0;background:var(--paper);color:var(--ink);z-index:9;overflow:auto;padding:30px 40px}
+#printables h2{color:var(--ink)}
+.pnote{font-size:20px;max-width:1100px}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
+[data-at]{transition:opacity .35s}.calm-off{opacity:0;pointer-events:none}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+/* Word Lab and Steady Hands additions (19 Dec 2026) */
+.mk.y3{border-radius:8px;background:var(--apricot)}.mk.y4{border-radius:50%;background:var(--yellow);border:5px solid var(--rust)}
+.mk.mini{display:inline-block;width:20px;height:20px;margin:0 10px -3px 0}
+.sortcols{display:grid;gap:16px}.sortcols .sc{padding:16px 22px}.sortcols .ans{font-size:30px;line-height:1.45}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.brow{display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 18px;font-size:32px;font-weight:900}
+.bop{color:var(--rust)}.beq{color:var(--soft)}.bres{background:#dff7f3;border-radius:10px;padding:2px 12px}.bres small{display:block;font-size:16px;color:var(--soft);font-weight:800}
+.dw{color:var(--teal);font-weight:900}
+.pat{width:100%;height:70px;display:block}.pat path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}.pat .base{stroke:#cfd8ea;stroke-width:3}
+.hl{position:relative;height:160px;margin:6px 0 12px;overflow:hidden;background:linear-gradient(#cfd8ea,#cfd8ea) 0 22px/100% 3px no-repeat,linear-gradient(#e6a08a,#e6a08a) 0 62px/100% 2px no-repeat,linear-gradient(#cfd8ea,#cfd8ea) 0 132px/100% 3px no-repeat}
+.hl span{position:absolute;left:10px;top:var(--hlt,-4px);font-family:Andika,var(--body);font-size:140px;line-height:1;letter-spacing:.12em;display:inline-block;transform:skewX(-6deg);color:var(--ink)}
+.hb{padding-left:60px}.hb::before{left:38px}
+.hrow{height:62px;border-bottom:3px solid #cfd8ea;background:linear-gradient(#f0d6cc,#f0d6cc) 0 31px/100% 2px no-repeat;position:relative}
+.ht{position:absolute;left:4px;bottom:2px;font-family:Andika,var(--body);font-size:40px;display:inline-block;transform:skewX(-6deg);color:#6d7898}
+.hl span{white-space:nowrap}
+.hl.sm{height:160px;background:linear-gradient(#cfd8ea,#cfd8ea) 0 54px/100% 3px no-repeat,linear-gradient(#e6a08a,#e6a08a) 0 77px/100% 2px no-repeat,linear-gradient(#cfd8ea,#cfd8ea) 0 132px/100% 3px no-repeat}
+.hl.sm span{font-size:100px;top:40px;letter-spacing:.06em}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
+</style>
+
+<style>[data-at]{transition:opacity .35s}.calm-off{opacity:0;pointer-events:none}</style>
+</head>
+<body>
+<div id="wrap"><div id="stage" role="application" aria-label="G3 Check your sentences lesson board">
+  <div class="top"><div class="logo">G3 · Check your sentences</div><div class="part" id="part"></div><div class="track" id="track"></div><div class="clock" id="clock" title="Timer (T)"></div></div>
+  <main id="main"></main>
+  <aside id="notes" hidden></aside>
+  <div class="bot">
+    <button id="home" title="Grammar base (B)">⌂ Base</button>
+    <button id="back">← Back</button>
+    <button id="nbtn">Teacher notes (N)</button>
+    <button id="tbtn">Timer (T)</button>
+    <span class="hint">Space or → next · ← back · N notes · T timer · B base</span>
+    <button class="next" id="next">Next →</button>
+  </div>
+</div></div>
+<script>
+const L={
+ calm:true, code:"G3", name:"Check your sentences", week:"Stage 2 · Week 3", books:"English book, Draft Writing book", titleArt:"l9-greenhouse.jpg",
+ tools:["Full stop, question mark or exclamation mark","Fix run-on sentences","The 3-point check"],
+ sc:{dome:"I can end a sentence with . ? or !",surface:"I can fix run-ons and check my punctuation.",orbit:"I can use questions and exclamations to build tension."},
+ story:{lbl:"Previously at Waratah Base", art:"l8-storm.jpg", p:[
+   "The crew voted and set out to find parts for the broken water recycler.",
+   "Each of you has planned a story about a crew member, with a surprise.",
+   "This week you write the scary part and the ending, then check your story.",
+   "DUST's messages are full of mistakes again. Time to check like an author."]},
+ tx:{
+  A:{head:"DUST LOG · SOL 9 · 0000", parts:[
+    ["f","the pumps","The pumps","Capital to start"]," stopped. ",["f","Is anyone there.","Is anyone there?","Question mark"]," Zara looked around. ",
+    ["f","The lights flickered the door","The lights flickered. The door","Run-on"]," creaked. She grabbed ",
+    ["f","a torch rope and a map","a torch, rope and a map","List commas"],". ",["f","Run.","Run!","Exclamation mark"]]},
+  B:{head:"DUST LOG · SOL 9 · 0500", parts:[
+    "Before sunrise, ",["f","leo","Leo","Name"]," crept into the greenhouse. ",["f","What was that.","What was that?","Question mark"]," Something rustled. ",
+    ["f","He stopped his heart","He stopped. His heart","Run-on"]," thumped. He saw ",["f","seeds soil and footprints","seeds, soil and footprints","List commas"],". ",
+    ["f","Watch out.","Watch out!","Exclamation mark"]]}
+ },
+ mine:{p:"Open your Draft Writing book. Copy one sentence from your story.", p2:"Choose one that could be better. You'll fix it at the end of the lesson.", ex:"mia went into the greenhouse she heard a noise"},
+ rules:{
+  A:{h:'Tool 1: <b>. ? or !</b>', weak:"Is anyone there. The hatch creaked. Run.",
+     strong:'Is anyone there<span class="join">?</span> The hatch creaked<span class="join">.</span> Run<span class="join">!</span>',
+     rules:['A <b>statement</b> tells something. It ends with a <b>full stop</b>.','A <b>question</b> asks something. It ends with a <b>question mark</b>. Question words: who, what, where, when, why, is, can.','An <b>exclamation</b> shows a strong feeling or a warning. It ends with an <b>exclamation mark</b>. Use only one!']},
+  B:{h:'Tool 2: <b>fix run-on sentences</b>', weak:"The lights went out the pumps stopped Mia was alone.",
+     strong:'The lights went out<span class="join">.</span> The pumps stopped<span class="join">.</span> Mia was alone.',
+     more:'The lights went out<span class="join">, and</span> the pumps stopped.', ml:"OR JOIN",
+     rules:['A <b>run-on</b> squashes two or more ideas together with nothing between them.','Fix it with a <b>full stop</b> and a <b>capital</b>.','Or join the ideas with <b>and</b>, <b>but</b> or <b>so</b>.','Read it aloud: where your voice stops, the sentence stops.']},
+  C:{h:'Tool 3: <b>the 3-point check</b>', weak:"mia found seeds soil and a torch it was dark",
+     strong:'<span class="join">M</span>ia found seeds<span class="join">,</span> soil and a torch<span class="join">.</span> <span class="join">I</span>t was dark<span class="join">.</span>',
+     rules:['<b>1. Capitals:</b> at the start of every sentence and for names.','<b>2. End marks:</b> every sentence ends with . ? or !','<b>3. Commas:</b> between the things in a list.','Check one point at a time. Read your writing three times.']}
+ },
+ human:{h:'Mark It: <b>. ? or !</b>', p:"The class chooses the end mark and fixes the capital.", rounds:[
+   {w:["where","is","Leo"], rep:{0:"Where"}, ins:[[2,"?"]], fix:"Where is Leo? (A question: it asks something.)"},
+   {w:["the","hatch","is","open"], rep:{0:"The"}, ins:[[3,"."]], fix:"The hatch is open. (A statement: it tells something.)"},
+   {w:["watch","out"], rep:{0:"Watch"}, ins:[[1,"!"]], fix:"Watch out! (An exclamation: a warning.)", lbl:"you choose"}]},
+ punct:["?",".","!"], humanName:"Mark It",
+ surg:{h:'Sentence Repair <b>in pairs</b>', tasks:[
+   {lbl:"Task 1 · Fix the run-ons", p:"Cut each strip where one idea ends. Lay a full stop card in the gap and write a capital.", lines:["The lights went out the pumps stopped.","Mia grabbed a torch she ran to the greenhouse.","Something moved Leo froze."],
+    ans:['The lights went out<span class="join">.</span> <span class="join">T</span>he pumps stopped.','Mia grabbed a torch<span class="join">.</span> <span class="join">S</span>he ran to the greenhouse.','Something moved<span class="join">.</span> <span class="join">L</span>eo froze.']},
+   {lbl:"Task 2 · Finish the half sentences", p:"Each one is missing who or what. Add it so it makes sense.", lines:["Behind the door.","Ran to the hatch."],
+    ans:['<span class="u">Something waited</span> behind the door.','<span class="u">Zara</span> ran to the hatch.','Any who or what that makes sense is right.']}]},
+ sheet:[{h:"Run-on strips",items:["The lights went out the pumps stopped.","Mia grabbed a torch she ran to the greenhouse.","Something moved Leo froze."]},
+   {h:"Half sentences",items:["Behind the door.","Ran to the hatch."]},
+   {h:"Full stop cards",items:[".",".","."],cls:"j"}],
+ sheetTitle:"Sentence Repair", sheetShort:"Sentence repair",
+ sheetTip:"Read each strip aloud. Where does your voice stop? Cut there, add a full stop card and write a capital on the next word. Joining with and, but or so is also right.",
+ rounds:{board:"Write the sentence correctly. 3, 2, 1, show me!", items:[
+   {s:'<mark>leo crept into the greenhouse</mark>', cue:"Capital and end mark.", a:"Leo crept into the greenhouse."},
+   {s:'Who left the door open<mark>.</mark>', cue:"Does it ask something?", a:"Who left the door open?"},
+   {s:'Mia packed <mark>a torch rope and water</mark>.', cue:"List commas.", a:"Mia packed a torch, rope and water."},
+   {s:'<mark>The storm is coming we have to hide</mark>', cue:"Run-on! Fix it.", a:"The storm is coming. We have to hide!"},
+   {s:'<mark>"</mark>Is anyone there?<mark>"</mark> called Zara.', cue:"Just spot it: what are these marks?", a:"Speech marks. They go around the words Zara says. You will learn them later."}]},
+ you:{
+  A:{task:"Write three sentences about a noise in the greenhouse: a statement, a question and an exclamation.", head:". ? !",
+     ex:"Mia heard a scratch. What was that? Run!", dome:'I can end a sentence with . or ? Frame: "Mia heard a ___. What was ___?"',
+     surface:"I can write a statement, a question and an exclamation.", orbit:"I can use a question and an exclamation to build tension."},
+  B:{task:"Write three short sentences about what happens next. No run-ons!", head:"No run-ons",
+     ex:"The light flickered. Something moved. Mia held her breath.", dome:'I can put a full stop between two ideas. Frame: "The light ___. Mia ___."',
+     surface:"I can write sentences with no run-ons.", orbit:"I can fix a run-on two ways: a full stop or a join."},
+  C:{task:"Use the 3-point check on two sentences in your Draft Writing book. Fix what you find.", head:"The 3-point check",
+     ex:"Mia ran to the hatch, grabbed the rope and pulled!", dome:"I can check capitals and full stops.",
+     surface:"I can check capitals, end marks and list commas.", orbit:"I can check a partner's sentences and explain each fix."}
+ },
+ upg:{ticks:["A question or an exclamation","No run-ons","The 3-point check"], before:"mia went into the greenhouse she heard a noise",
+   after:"Mia crept into the greenhouse. What was that noise?"},
+ wrap:"This week in writing you will build up to the surprise, write the ending and check your story before you publish it.",
+ steps:[
+  {t:"title",part:"Start",time:1},{t:"story",part:"Start",time:2},{t:"tx",k:"A",part:"Repair 1",time:5},{t:"mine",part:"Repair 1",time:1},
+  {t:"rule",k:"A",part:"Part A",time:4},{t:"human",part:"Part A",time:7},{t:"youdo",k:"A",part:"Part A",time:4},
+  {t:"rule",k:"B",part:"Part B",time:4},{t:"surgery",part:"Part B",time:7},{t:"youdo",k:"B",part:"Part B",time:4},
+  {t:"rule",k:"C",part:"Part C",time:4},{t:"rounds",part:"Part C",time:5},{t:"youdo",k:"C",part:"Part C",time:3},
+  {t:"upgrade",part:"Upgrade",time:4},{t:"tx",k:"B",part:"Repair 2",time:4},{t:"wrap",part:"Finish",time:1}],
+ notes:[
+  {h:"Before the lesson (1 min)", b:`<p><b>You need:</b> English books and Draft Writing books, mini whiteboards and markers, one Sentence Repair sheet and scissors per pair, and the Mark It cards (one set). All are in the printables PDF.</p>
+   <p>This lesson comes before the class's Week 3 writing lessons: the build-up to the surprise, the ending, and the edit before publishing.</p>
+   <div class="say">"You've fixed capitals, verbs, joins and lists. This week you learn to check your sentences like a real author, so your story is ready to publish."</div>
+   <p><b>Next:</b> on many screens Next first shows the next part (a line, a round or the "I can" lines), then moves on.</p>`},
+  {h:"Previously at Waratah Base (2 min)", b:`<div class="say">Read the panel aloud. Press Next to show each line.</div><p>Ask: "What has your crew member planned?" Take two answers. "Today DUST's messages are broken in every way you know."</p>`},
+  {h:"Repair 1 (5 min)", b:`<ul><li><span class="t">3 min:</span> students copy and repair the message under <b>Repair 1</b>. No help.</li><li><span class="t">2 min:</span> press <b>Show next fault</b> five times. Students tick and write <b>Start: _/5</b>.</li></ul>
+   <p><b>Answers:</b> The pumps / there? / flickered. The door / a torch, rope and a map / Run!</p><p>Dome students can copy just the first three sentences.</p>`},
+  {h:"My sentence (1 min)", b:`<p>Students copy one sentence from their story in the Draft Writing book into the English book under <b>My sentence</b>. Pick one that could be better. They fix it at the end.</p>`},
+  {h:"Part A: . ? or ! (4 min, I do)", b:`<div class="say">"Every sentence needs an end mark. Listen: 'Is anyone there.' Does that sound like a question? It needs a question mark."</div>
+   <p>Press <b>Show strong</b>, then read the rule. Read each sentence aloud in the right voice: telling, asking, warning. Students copy the three marks into their book with one example each.</p><p>Point out: one exclamation mark, not three.</p>`},
+  {h:"Part A: Mark It (7 min, we do)", b:`<ul><li>Give out the word cards for Round 1 and the three end mark cards (., ?, !).</li><li>Students hold the words in order at the front. The class says which end mark fits; that student stands at the end. Ask who needs a capital. Press <b>Check round</b>.</li><li>Press Next for Round 2, then Round 3. In Round 3 the class chooses and explains why.</li></ul>
+   <p><b>Answers:</b> Where is Leo? / The hatch is open. / Watch out!</p>`},
+  {h:"Part A: you do (4 min)", b:`<p>Press Next to show the "I can" lines and read them aloud. Start the timer.</p><p>Students write a statement, a question and an exclamation about a noise in the greenhouse. Go to Dome students first.</p>`},
+  {h:"Part B: fix run-ons (4 min, I do)", b:`<div class="say">"Read this without stopping. 'The lights went out the pumps stopped Mia was alone.' Out of breath? That's a run-on. Three ideas, no stops."</div>
+   <p>Press <b>Show strong</b>: full stops and capitals. Press <b>Show more</b>: the other fix, a join from last week. Read the rule: "where your voice stops, the sentence stops".</p>`},
+  {h:"Part B: Sentence Repair (7 min, pairs)", b:`<ul><li><span class="t">1 min:</span> pairs cut out the strips and full stop cards.</li><li><span class="t">4 min:</span> Task 1, cut each run-on where one idea ends and lay a full stop card. Press Next to show Task 2: add who or what to each half sentence.</li><li><span class="t">2 min:</span> press <b>Show answers</b>; pairs check.</li></ul>
+   <p>A join with and, but or so is also right for Task 1.</p>`},
+  {h:"Part B: you do (4 min)", b:`<p>Press Next for the "I can" lines. Students write three short sentences about what happens next in their story. They read each one aloud to check it stops where their voice stops.</p>`},
+  {h:"Part C: the 3-point check (4 min, I do)", b:`<div class="say">"Authors check their writing more than once. We check three things, one at a time."</div>
+   <p>Press <b>Show strong</b>. Go through the sentence three times: capitals, then end marks, then commas. Students copy the 3-point check into their English book. They use it in writing Lesson 11.</p>`},
+  {h:"Part C: whiteboard rounds (5 min, we do)", b:`<p>Students write the sentence correctly on their whiteboard (30 seconds). "3, 2, 1, show me." Press <b>Show answer</b>. Click the round numbers to move on.</p>
+   <p>Round 5 is a spotting round only. Speech marks are not taught in Stage 2 Unit 1: students just say what the marks are for.</p>`},
+  {h:"Part C: you do (3 min)", b:`<p>Press Next for the "I can" lines. Students use the 3-point check on two sentences in their Draft Writing book and fix what they find. Orbit students swap with a partner and explain each fix.</p>`},
+  {h:"Fix my sentence (4 min)", b:`<p>Students rewrite <b>My sentence</b> with today's tools and tick the ones they used. Press Next to show the example. Two volunteers read their before and after.</p>`},
+  {h:"Repair 2 (4 min)", b:`<ul><li><span class="t">2.5 min:</span> repair it alone under <b>Repair 2</b>.</li><li><span class="t">1.5 min:</span> reveal; students write <b>End: _/5</b>.</li></ul><p><b>Answers:</b> Leo / that? / stopped. His heart / seeds, soil and footprints / Watch out!</p>`},
+  {h:"Finish (1 min)", b:`<p>Hands up if your score went up. Press Next to show the "I can" lines: thumbs up, sideways or down.</p><p><b>For the class teacher:</b> note students who scored 2 or less on Repair 2 and anyone still writing run-ons. The 3-point check is used again in writing Lesson 11.</p>`}]
+};
+
+{
+/* Grammar board engine (G2 onward). Lesson data is in const L, defined before this block. */
+const S=L.steps, $=s=>document.querySelector(s), main=$("#main");
+let i=0, rv=0, timer={left:0,run:false,id:null};
+const art=f=>`art/${f}`;
+const A=n=>L.calm?` data-at="${n}"`:"";
+function fault(p,shown){return Array.isArray(p)?`<span class="f ${shown?'lit':''}">${shown?`<s>${p[1]}</s><span class="fix">${p[2]}</span>`:p[1]}</span>`:p}
+const SC=`<div class="routes">${(L.scRows||[["dome","Dome",L.sc&&L.sc.dome],["surface","Surface",L.sc&&L.sc.surface],["orbit","Orbit",L.sc&&L.sc.orbit]]).map(([k,n,t])=>`<div class="route"><div class="mk ${k}"></div><div><b>${n}</b>${t}</div></div>`).join("")}</div>`;
+const R={
+ title:()=>`<div class="title"><div><div class="lbl" style="color:var(--apricot)">${L.kind||"Grammar and punctuation"} · ${L.week}</div><h1>${L.name}</h1>
+   <p class="mid" style="margin:16px 0 0">${L.li||"I am learning to build and punctuate sentences like an author."}</p>
+   <div class="tools"${A(1)}>${L.tools.map((t,k)=>`<div><span>${"ABC"[k]}</span>${t}</div>`).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:22px">Books today: ${L.books}</p></div>
+   <div style="display:flex;flex-direction:column;gap:16px"><div class="pic" style="flex:1;background-image:url('${art(L.titleArt)}')"></div><div${A(2)}>${SC}</div></div></div>`,
+ story:()=>`<div class="grid2"><div class="paper" style="display:flex;flex-direction:column;justify-content:center;gap:18px">
+   <div class="lbl">${L.story.lbl}</div>${L.story.p.map((x,k)=>`<p${k?A(k):""} class="big" style="margin:0;font-size:31px${k===L.story.p.length-1?';color:var(--rust)':''}">${x}</p>`).join("")}</div>
+   <div style="border-radius:24px;background:center/cover url('${art(L.story.art)}')"></div></div>`,
+ tx:st=>{const t=L.tx[st.k],fs=t.parts.filter(Array.isArray);return `<div class="tx"><div class="screen"><div class="hd"><span>INCOMING · ${t.head}</span><span>5 FAULTS HIDDEN</span></div>
+   <div id="txt">${t.parts.map(p=>fault(p,false)).join("")}</div><div class="glitch"></div></div>
+   <div class="side"><div class="paper"><div class="lbl">${t.lbl||('Repair '+(st.k==='A'?'1':'2'))}</div><div class="mid" style="font-size:23px">Copy the message into your English book and fix the 5 faults.</div></div>
+   <div class="paper"><div class="lbl">Faults found</div><div class="score" id="sc">0/5</div>
+   <ol class="faultlist" id="fl">${fs.map(f=>`<li>${f[3]}</li>`).join("")}</ol></div>
+   <button class="cta" id="rvb">Show next fault</button>
+   <div class="mid" style="font-size:22px;color:var(--apricot)">Write <b>${st.k==='A'?'Start':'End'}: _/5</b> in your book.</div></div></div>`},
+ mine:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:22px"><h2>Choose <b>my sentence</b></h2>
+   <p class="big" style="margin:0">${L.mine.p}</p><p class="mid" style="margin:0;color:#9fb0e6">${L.mine.p2}</p></div>
+   <div class="book"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.mine.ex}</div><div class="ln"></div><div class="ln"></div></div></div>`,
+ rule:st=>{const r=L.rules[st.k];return `<h2>${r.h}</h2><div class="grid2" style="height:auto;grid-template-columns:1.15fr .85fr">
+   <div class="ws"><div class="weak"><em>${r.wl||"WEAK"}</em><span>${r.weak}</span></div><div class="strong reveal" id="strong"><em>${r.sl||"STRONG"}</em><span>${r.strong}</span></div>
+   ${r.more?`<div class="strong reveal" id="more" style="background:#2c3866;color:#e8ebf6"><em style="background:var(--apricot)">${r.ml||"ALSO"}</em><span>${r.more}</span></div>`:""}
+   <div><button class="cta" id="rvb">Show strong</button></div></div>
+   <div class="paper reveal${L.calm?'':' on'}" id="rulep"><div class="lbl">The rule</div><ul class="rules">${r.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+ human:()=>{const h=L.human;return `<h2>${h.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${h.p}</p>
+   ${h.rounds.map((c,k)=>`<div${k?A(k):""} class="paper" style="margin-bottom:14px;padding:16px 24px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="margin:0">Round ${k+1}${c.lbl?' · '+c.lbl:''}</div>
+   <button class="cta alt" style="font-size:20px;padding:8px 18px" data-r="${k}">Check round ${k+1}</button></div>
+   <div class="cards" id="c${k}" style="margin:12px 0 6px">${c.w.map(w=>`<div class="card" style="font-size:30px">${w}</div>`).join("")}</div><div class="ans reveal" id="a${k}" style="font-size:24px">${c.fix}</div></div>`).join("")}`},
+ surgery:()=>{const s=L.surg;return `<h2>${s.h}</h2><div class="grid2" style="height:auto">
+   ${s.tasks.map((t,k)=>`<div${k?A(k):""} class="paper"><div class="lbl">${t.lbl}</div><p class="mid" style="margin:0 0 10px">${t.p}</p><div class="ans" id="t${k}">${t.lines.map(x=>`<div>${x}</div>`).join("")}</div></div>`).join("")}</div>
+   <div style="margin-top:18px"><button class="cta" id="rvb">Show answers</button></div>`},
+ rounds:()=>`<div class="round"><div class="rq"><div class="n" id="rn"></div><div class="s" id="rs"></div><div class="cue" id="rc"></div>
+   <div class="dots" id="dots">${L.rounds.items.map((_,k)=>`<button data-k="${k}" aria-label="Round ${k+1}">${k+1}</button>`).join("")}</div></div>
+   <div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="paper"><div class="lbl">On your whiteboard</div><p class="big" style="margin:0">${L.rounds.board}</p></div>
+   <div class="paper reveal" id="ra"><div class="lbl">Answer</div><p class="big" style="margin:0" id="rat"></p></div><button class="cta" id="rvb">Show answer</button></div></div>`,
+ youdo:st=>{const y=L.you[st.k];return `<div class="yd"><div style="display:flex;flex-direction:column;gap:16px"><h2>Your turn: <b>${y.head}</b></h2>
+   <p class="big" style="margin:0">${y.task}</p>
+   <div class="routes"${A(1)}><div class="route"><div class="mk dome"></div><div><b>Dome</b>${y.dome}</div></div>
+   <div class="route"><div class="mk surface"></div><div><b>Surface</b>${y.surface}</div></div>
+   <div class="route"><div class="mk orbit"></div><div><b>Orbit</b>${y.orbit}</div></div></div></div>
+   <div class="book"><div class="bh">${y.book||"English book"}</div><div class="ln"><b>${y.head}</b></div><div class="ln gh">Example: ${y.ex}</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>`},
+ upgrade:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px"><h2>Upgrade <b>my sentence</b></h2>
+   <p class="big" style="margin:0">Rewrite your sentence underneath. Use as many tools as you can, then tick them.</p>
+   <div class="paper mid">${L.upg.ticks.map(t=>`<div>☐ ${t}</div>`).join("")}</div></div>
+   <div class="book"${A(1)}><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">${L.upg.before}</div><div class="ln"><b>Upgraded</b></div>
+   <div class="ln gh">${L.upg.after}</div><div class="ln"></div></div></div>`,
+ sort:st=>{const o=L.sort[st.k];return `<h2>${o.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${o.p}</p>
+   <div class="paper" style="padding:16px 24px;margin-bottom:16px"><div class="lbl">Words</div><div class="cards" id="pool" style="margin:4px 0">${o.pool.map(w=>`<div class="card">${w}</div>`).join("")}</div></div>
+   <div class="sortcols" style="grid-template-columns:repeat(${o.cols.length},1fr)">${o.cols.map(c=>`<div class="paper sc"><div class="lbl">${c.g}</div><div class="ans reveal" data-col>${c.words.join("<br>")}</div></div>`).join("")}</div>
+   <div style="margin-top:16px"><button class="cta" id="rvb">Show answers</button></div>`},
+ build:st=>{const o=L.build[st.k];return `<h2>${o.h}</h2><p class="mid" style="margin:-6px 0 14px;color:#9fb0e6">${o.p}</p>
+   <div class="bgrid">${o.rows.map((r,k)=>`<div class="brow"><span class="bp">${r[0]}</span><span class="bop">${r[1]}</span><span class="beq">=</span><span class="bres reveal" id="b${k}">${r[2]}${r[3]?`<small>${r[3]}</small>`:""}</span></div>`).join("")}</div>
+   <div style="margin-top:14px"><button class="cta" id="rvb">Show next</button></div>`},
+ dict:()=>{const o=L.dict;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><h2>${o.h}</h2>
+   <p class="big" style="margin:0">${o.p}</p><p class="mid" style="margin:0;color:#9fb0e6">${o.p2}</p><button class="cta" id="rvb" style="align-self:flex-start">Show answers</button></div>
+   <div class="book"><div class="bh">English book</div><div class="ln"><b>Mission Dictation</b></div>${o.words.map((w,k)=>`<div class="ln">${k+1}. <span class="reveal dw">${w}</span></div>`).join("")}<div class="ln">S. <span class="reveal dw">${o.sentence}</span></div></div></div>`},
+ warm:()=>{const o=L.warm;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:16px"><h2>${o.h}</h2>
+   ${o.pats.map(p=>`<div class="paper" style="padding:14px 22px"><div class="lbl">${p.who}</div>${pattern(p.kind)}<div class="mid" style="font-size:22px">${p.say}</div></div>`).join("")}</div>
+   <div class="paper"><div class="lbl">Ready to write?</div><ul class="rules">${o.posture.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+ hand:st=>{const o=L.hand[st.k];return `<h2>${o.h}</h2><div class="grid2" style="height:auto">${[["y3","Year 3"],["y4","Year 4"]].map(([k,n])=>{const y=o[k];return `<div class="paper">
+   <div class="lbl"><span class="mk ${k} mini"></span>${n} · ${y.title}</div><div class="hl${y.show.length>9?' sm':''}"><span>${y.show}</span></div>
+   <ul class="rules" style="font-size:23px">${y.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div>`}).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:14px;font-size:22px">${o.foot||"Watch your teacher write each one on the lines. Then trace it in the air."}</p>`},
+ practice:st=>{const o=L.prac[st.k];return `<h2>${o.h}</h2><div class="grid2" style="height:auto">${[["y3","Year 3"],["y4","Year 4"]].map(([k,n])=>`<div class="book hb"><div class="bh">${n} · handwriting book</div>
+   ${o[k].map(x=>`<div class="hrow"><span class="ht">${x}</span></div><div class="hrow"></div>`).join("")}</div>`).join("")}</div>
+   <p class="mid" style="color:#9fb0e6;margin-top:12px;font-size:22px">${o.foot}</p>`},
+ check:()=>{const o=L.check;return `<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><h2>${o.h}</h2>
+   <p class="big" style="margin:0">${o.p}</p></div><div class="paper mid">${o.ticks.map(t=>`<div style="margin:8px 0">☐ ${t}</div>`).join("")}</div></div>`},
+ wrap:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:20px"><h2>Mission <b>debrief</b></h2>
+   <p class="big" style="margin:0">Compare your Start and End scores. Did your score go up?</p>
+   <p class="mid" style="margin:0;color:#9fb0e6">${L.wrap}</p></div><div${A(1)} style="align-self:center">${SC}</div></div>`
+};
+function pattern(k){if(k==="loops"){let d="M10 70";for(let x=10;x<560;x+=46)d+=` C ${x+40} 70, ${x+50} 10, ${x+24} 10 C ${x} 10, ${x+10} 70, ${x+46} 70`;return `<svg viewBox="0 0 580 80" class="pat"><path d="${d}"/></svg>`}
+ let d="";for(let x=14;x<560;x+=34)d+=`M${x+8} 10 L${x} 70 `;return `<svg viewBox="0 0 580 80" class="pat"><path d="${d}"/><path d="M0 70 H580" class="base"/></svg>`}
+function render(){
+  const st=S[i]; rv=0;
+  $("#part").textContent=st.part;
+  $("#track").innerHTML=S.map((_,k)=>`<i class="${k<i?'on':k===i?'now':''}"></i>`).join("");
+  setTimer(st.time*60,false);
+  main.innerHTML=R[st.t](st);
+  $("#notes").innerHTML=`<h3>${L.notes[i].h}</h3>${L.notes[i].b}`;
+  main.querySelectorAll("[data-at]").forEach(e=>e.classList.add("calm-off"));
+  bind(st);
+}
+function bind(st){
+  const b=$("#rvb");
+  if(st.t==="tx"){const spans=[...main.querySelectorAll(".f")],fs=L.tx[st.k].parts.filter(Array.isArray);
+    b.onclick=()=>{if(rv>=fs.length)return;spans[rv].outerHTML=fault(fs[rv],true);rv++;$("#sc").textContent=rv+"/5";
+      $("#fl").children[rv-1].classList.add("on");if(rv===fs.length)b.textContent="All 5 found";};}
+  if(st.t==="rule"){b.onclick=()=>{if(!rv){$("#strong").classList.add("on");$("#rulep").classList.add("on");rv=1;if($("#more"))b.textContent="Show more";else b.hidden=true;}else{$("#more").classList.add("on");b.hidden=true;}};}
+  if(st.t==="human"){main.querySelectorAll("[data-r]").forEach(btn=>btn.onclick=()=>{const k=+btn.dataset.r,c=L.human.rounds[k],box=$("#c"+k),cs=[...box.children];
+    Object.entries(c.rep||{}).forEach(([n,w])=>{cs[n].textContent=w;cs[n].classList.add("cap");});
+    (c.ins||[]).slice().sort((a,b)=>b[0]-a[0]).forEach(([n,p])=>{const d=document.createElement("div");d.className="card cap";d.textContent=p;
+      if(n<0)box.prepend(d);else cs[n].after(d);});
+    $("#a"+k).classList.add("on");btn.hidden=true;});}
+  if(st.t==="surgery"){b.onclick=()=>{L.surg.tasks.forEach((t,k)=>$("#t"+k).innerHTML=t.ans.map(x=>`<div>${x}</div>`).join(""));b.hidden=true;};}
+  if(st.t==="sort"){b.onclick=()=>{main.querySelectorAll("[data-col]").forEach(c=>c.classList.add("on"));$("#pool").style.opacity=.35;b.hidden=true;};}
+  if(st.t==="build"){const n=L.build[st.k].rows.length;b.onclick=()=>{$("#b"+rv).classList.add("on");rv++;if(rv>=n)b.hidden=true;};}
+  if(st.t==="dict"){b.onclick=()=>{main.querySelectorAll(".dw").forEach(c=>c.classList.add("on"));b.hidden=true;};}
+  if(st.t==="rounds"){const it=L.rounds.items,show=k=>{const r=it[k];$("#rn").textContent=`Round ${k+1} of ${it.length}`;$("#rs").innerHTML=r.s;$("#rc").textContent=r.cue;
+      $("#rat").innerHTML=r.a;$("#ra").classList.remove("on");b.hidden=false;[...$("#dots").children].forEach((d,j)=>d.classList.toggle("now",j===k));};
+    show(0);$("#dots").onclick=e=>{const d=e.target.closest("button");if(d)show(+d.dataset.k);};
+    b.onclick=()=>{$("#ra").classList.add("on");b.hidden=true;};}
+}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function setTimer(s){clearInterval(timer.id);timer.left=s;timer.run=false;$("#clock").textContent=fmt(s);$("#clock").classList.remove("done");}
+function toggleTimer(){if(timer.run){clearInterval(timer.id);timer.run=false;return;}if(timer.left<=0)timer.left=S[i].time*60;timer.run=true;
+  timer.id=setInterval(()=>{timer.left--;$("#clock").textContent=fmt(Math.max(0,timer.left));if(timer.left<=0){clearInterval(timer.id);timer.run=false;$("#clock").classList.add("done");}},1000);}
+function calmStep(){const h=[...main.querySelectorAll(".calm-off")];if(!h.length)return false;const m=Math.min(...h.map(e=>+e.dataset.at));h.filter(e=>+e.dataset.at===m).forEach(e=>e.classList.remove("calm-off"));return true;}
+function go(d){if(d>0&&calmStep())return;const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
+$("#home").onclick=()=>{location.href="../";};
+$("#next").onclick=()=>go(1);$("#back").onclick=()=>go(-1);
+$("#nbtn").onclick=()=>$("#notes").hidden=!$("#notes").hidden;$("#tbtn").onclick=toggleTimer;$("#clock").onclick=toggleTimer;
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(1);}else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key==="n"||e.key==="N")$("#nbtn").click();else if(e.key==="t"||e.key==="T")toggleTimer();
+  else if(e.key==="b"||e.key==="B")$("#home").click();});
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener("resize",fit);fit();
+render();
+}
+
+</script>
+</body>
+</html>

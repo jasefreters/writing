@@ -118,10 +118,12 @@ h2 b{color:var(--yellow);font-weight:400}
 #printables{position:absolute;inset:0;background:var(--paper);color:var(--ink);z-index:9;overflow:auto;padding:30px 40px}
 #printables h2{color:var(--ink)}
 .pnote{font-size:20px;max-width:1100px}
+#wrap{display:block}#stage{position:absolute;left:50%;top:50%;transform-origin:center}
+[data-at]{transition:opacity .35s}.calm-off{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="wrap"><div id="stage">
+<div id="wrap"><div id="stage" role="application" aria-label="G1 Build the base lesson board">
   <div class="top"><div class="logo">G1 · Build the base</div><div class="part" id="part"></div><div class="track" id="track"></div><div class="clock" id="clock" title="Timer (T)"></div></div>
   <main id="main"></main>
   <aside id="notes" hidden></aside>
@@ -202,7 +204,7 @@ const NOTES = [
  {h:"Before the lesson (1 min)", b:`<p><b>You need:</b> English books, mini whiteboards and markers (one each), the Capital Crew word cards (one set, from Printables), one Sentence Surgery sheet and scissors per pair.</p>
   <p>This is the first of three grammar lessons that feed the class's Mars writing unit. Students do not need to know the story; step 2 introduces it.</p>
   <div class="say">"Today you are the repair crew for a base on Mars. Its computer keeps sending broken messages. By the end of the hour you'll fix them faster and better than at the start."</div>
-  <p>Read the three "I can" lines on the next screens aloud. You don't need to sort students into groups; the class teacher has set them (Dome, Surface, Orbit).</p>`},
+  <p>Read the three "I can" lines on the next screens aloud.</p><p><b>Next:</b> on many screens Next first shows the next part (a line, a round or the "I can" lines), then moves on.</p><p> You don't need to sort students into groups; the class teacher has set them (Dome, Surface, Orbit).</p>`},
  {h:"Welcome to Waratah Base (2 min)", b:`<div class="say">Read the panel aloud.</div><p>Ask: "What is a base computer for?" Take two answers. Then: "DUST types in capital letters, but today its capitals chip is fried. Let's see the damage."</p>`},
  {h:"Repair 1: broken transmission (5 min)", b:`<ul><li><span class="t">3 min:</span> students copy and repair the message in their English book under the heading <b>Repair 1</b>. Timer is set to 3 minutes. No help: this is their starting point.</li>
   <li><span class="t">2 min:</span> press <b>Show next fault</b> five times. Students tick each fault they fixed and write <b>Start: _/5</b>.</li></ul>
@@ -243,6 +245,7 @@ function render(){
   setTimer(st.time*60,false);
   main.innerHTML=R[st.t](st);
   $("#notes").innerHTML=`<h3>${NOTES[i].h}</h3>${NOTES[i].b}`;
+  main.querySelectorAll("[data-at]").forEach(e=>e.classList.add("calm-off"));
   bind(st);
 }
 const SC=`<div class="routes">
@@ -252,14 +255,14 @@ const SC=`<div class="routes">
 const R={
  title:()=>`<div class="title"><div><div class="lbl" style="color:var(--apricot)">Grammar and punctuation · Week 1</div><h1>Build the base</h1>
    <p class="mid" style="margin:16px 0 0">I am learning to build and punctuate sentences like an author.</p>
-   <div class="tools"><div><span>A</span>Noun groups and capitals</div><div><span>B</span>Join ideas, then cut one short</div><div><span>C</span>Precise verbs</div></div>
+   <div class="tools" data-at="1"><div><span>A</span>Noun groups and capitals</div><div><span>B</span>Join ideas, then cut one short</div><div><span>C</span>Precise verbs</div></div>
    <p class="mid" style="color:#9fb0e6;margin-top:22px">Books today: English book</p></div>
-   <div style="display:flex;flex-direction:column;gap:16px"><div class="pic" style="flex:1;background-image:url('${art('menu-base.jpg')}')"></div>${SC}</div></div>`,
+   <div style="display:flex;flex-direction:column;gap:16px"><div class="pic" style="flex:1;background-image:url('${art('menu-base.jpg')}')"></div><div data-at="2">${SC}</div></div></div>`,
  story:()=>`<div class="grid2"><div class="paper" style="display:flex;flex-direction:column;justify-content:center;gap:18px">
    <div class="lbl">Welcome to Waratah Base</div>
    <p class="big" style="margin:0">Four students from Ambarvale have won places on <b>Waratah Base</b>, the first base on Mars run by young people.</p>
-   <p class="big" style="margin:0">The base computer, <b>DUST</b>, sends messages back to Earth.</p>
-   <p class="big" style="margin:0;color:var(--rust)">Today DUST's capitals chip is fried. Its messages are coming through broken.</p></div>
+   <p class="big" data-at="1" style="margin:0">The base computer, <b>DUST</b>, sends messages back to Earth.</p>
+   <p class="big" data-at="2" style="margin:0;color:var(--rust)">Today DUST's capitals chip is fried. Its messages are coming through broken.</p></div>
    <div style="border-radius:24px;background:center/cover url('${art('dust.jpg')}')"></div></div>`,
  tx:st=>{const t=st.tx,fs=t.parts.filter(Array.isArray);return `<div class="tx"><div class="screen"><div class="hd"><span>INCOMING · ${t.head}</span><span>5 FAULTS HIDDEN</span></div>
    <div id="txt">${t.parts.map(p=>fault(p,false)).join("")}</div><div class="glitch"></div></div>
@@ -275,21 +278,21 @@ const R={
    <div class="ws"><div class="weak"><em>WEAK</em>${r.weak}</div><div class="strong reveal" id="strong"><em>STRONG</em><span>${r.strong}</span></div>
    ${r.anat?`<div class="anat reveal" id="anat">${r.anat.map((a,k)=>`<div class="reveal ap" data-k="${k}">${a[0]}<small>${a[1]}</small></div>`).join("")}</div>`:""}
    <div><button class="cta" id="rvb">${r.anat?'Build it':'Show strong'}</button></div></div>
-   <div class="paper"><div class="lbl">The rule</div><ul class="rules">${r.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
+   <div class="paper reveal" id="rulep"><div class="lbl">The rule</div><ul class="rules">${r.rules.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`},
  capcrew:()=>`<h2>Capital Crew: <b>stand tall</b> if you need a capital</h2>
-   ${CAP.map((c,k)=>`<div class="paper" style="margin-bottom:18px"><div class="lbl">Round ${k+1}${k?' · then: who is in the noun group?':''}</div>
+   ${CAP.map((c,k)=>`<div${k?` data-at="${k}"`:""} class="paper" style="margin-bottom:18px"><div class="lbl">Round ${k+1}${k?' · then: who is in the noun group?':''}</div>
    <div class="cards" id="c${k}">${c.w.map(w=>`<div class="card">${w}</div>`).join("")}</div><div class="ans reveal" id="a${k}">${c.fix}</div>
    <button class="cta alt" data-r="${k}">Check round ${k+1}</button></div>`).join("")}`,
  youdo:st=>{const y=YOU[st.key];return `<div class="yd"><div style="display:flex;flex-direction:column;gap:16px"><h2>Your turn: <b>${y.head.toLowerCase()}</b></h2>
    <p class="big" style="margin:0">${y.task}</p>
-   <div class="routes"><div class="route"><div class="mk dome"></div><div><b>Dome</b>${y.dome}</div></div>
+   <div class="routes" data-at="1"><div class="route"><div class="mk dome"></div><div><b>Dome</b>${y.dome}</div></div>
    <div class="route"><div class="mk surface"></div><div><b>Surface</b>${y.surface}</div></div>
    <div class="route"><div class="mk orbit"></div><div><b>Orbit</b>${y.orbit}</div></div></div></div>
    <div class="book"><div class="bh">English book</div><div class="ln"><b>${y.head}</b></div><div class="ln gh">Example: ${y.ex}</div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div>`},
  surgery:()=>`<h2>Sentence Surgery <b>in pairs</b></h2><div class="grid2" style="height:auto">
    <div class="paper"><div class="lbl">Task 1 · Join</div><p class="mid" style="margin:0 0 10px">Join each pair with <b>and</b>, <b>but</b> or <b>so</b>.</p>
    <div class="ans" id="j"><div>The crew opened the hatch. / Red dust poured in.</div><div>Zara wanted to explore. / Priya said no.</div><div>The water tank was nearly empty. / Tama turned off the shower.</div></div></div>
-   <div class="paper"><div class="lbl">Task 2 · Cut</div><p class="mid" style="margin:0 0 10px">Lay full-stop cards over two of the <b>and</b>s so the sentence ends short.</p>
+   <div class="paper" data-at="1"><div class="lbl">Task 2 · Cut</div><p class="mid" style="margin:0 0 10px">Lay full-stop cards over two of the <b>and</b>s so the sentence ends short.</p>
    <div class="ans" id="k">The lights flickered and the pumps hissed and the fans slowed down and everything went silent.</div></div></div>
    <div style="margin-top:18px"><button class="cta" id="rvb">Show answers</button></div>`,
  rounds:()=>`<div class="round"><div class="rq"><div class="n" id="rn"></div><div class="s" id="rs"></div><div class="cue" id="rc"></div>
@@ -299,11 +302,11 @@ const R={
  upgrade:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;gap:18px"><h2>Upgrade <b>my sentence</b></h2>
    <p class="big" style="margin:0">Rewrite your sentence underneath. Use as many tools as you can, then tick them.</p>
    <div class="paper mid"><div>☐ A noun group and capitals</div><div>☐ A join (and, but, so) or a short sentence</div><div>☐ A precise verb</div></div></div>
-   <div class="book"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">I like the beach.</div><div class="ln"><b>Upgraded</b></div>
+   <div class="book" data-at="1"><div class="bh">English book</div><div class="ln"><b>My sentence</b></div><div class="ln gh">I like the beach.</div><div class="ln"><b>Upgraded</b></div>
    <div class="ln gh">Every summer, my cousins and I race across the hot sand at Kiama Beach. Then we dive.</div><div class="ln"></div></div></div>`,
  wrap:()=>`<div class="grid2"><div style="display:flex;flex-direction:column;justify-content:center;gap:20px"><h2>Mission <b>debrief</b></h2>
    <p class="big" style="margin:0">Compare your Start and End scores. Did your score go up?</p>
-   <p class="mid" style="margin:0;color:#9fb0e6">This week in writing you will use all three tools to describe Waratah Base, set up a surprise and fix the base log.</p></div>${SC}</div>`
+   <p class="mid" style="margin:0;color:#9fb0e6">This week in writing you will use all three tools to describe Waratah Base, set up a surprise and fix the base log.</p></div><div data-at="1" style="align-self:center">${SC}</div></div>`
 };
 function bind(st){
   const b=$("#rvb");
@@ -312,7 +315,7 @@ function bind(st){
       $("#fl").children[rv-1].classList.add("on");if(rv===fs.length)b.textContent="All 5 found";};}
   if(st.t==="rule"){const aps=[...main.querySelectorAll(".ap")];
     b.onclick=()=>{if(aps.length){$("#anat").classList.add("on");if(rv<aps.length){aps[rv].classList.add("on");rv++;if(rv===aps.length){b.textContent="Show strong";}return;}}
-      $("#strong").classList.add("on");b.hidden=true;};}
+      $("#strong").classList.add("on");$("#rulep").classList.add("on");b.hidden=true;};}
   if(st.t==="capcrew"){main.querySelectorAll("[data-r]").forEach(btn=>btn.onclick=()=>{const k=+btn.dataset.r,c=CAP[k],cs=[...$("#c"+k).children];
     c.cap.forEach(n=>{cs[n].classList.add("cap");cs[n].textContent=cs[n].textContent.toLowerCase()==="dust"?"DUST":cs[n].textContent.replace(/^./,m=>m.toUpperCase());});
     c.ng.forEach(n=>cs[n].classList.add("ng"));$("#a"+k).classList.add("on");btn.hidden=true;});}
@@ -329,7 +332,8 @@ function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 function setTimer(s,run){clearInterval(timer.id);timer.left=s;timer.run=false;$("#clock").textContent=fmt(s);$("#clock").classList.remove("done");if(run)toggleTimer();}
 function toggleTimer(){if(timer.run){clearInterval(timer.id);timer.run=false;return;}if(timer.left<=0)timer.left=S[i].time*60;timer.run=true;
   timer.id=setInterval(()=>{timer.left--;$("#clock").textContent=fmt(Math.max(0,timer.left));if(timer.left<=0){clearInterval(timer.id);timer.run=false;$("#clock").classList.add("done");}},1000);}
-function go(d){const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
+function calmStep(){const h=[...main.querySelectorAll(".calm-off")];if(!h.length)return false;const m=Math.min(...h.map(e=>+e.dataset.at));h.filter(e=>+e.dataset.at===m).forEach(e=>e.classList.remove("calm-off"));return true;}
+function go(d){if(d>0&&calmStep())return;const n=i+d;if(n<0||n>=S.length)return;i=n;render();}
 $("#home").onclick=()=>{location.href="../";};
 $("#next").onclick=()=>go(1);$("#back").onclick=()=>go(-1);
 $("#nbtn").onclick=()=>$("#notes").hidden=!$("#notes").hidden;$("#tbtn").onclick=toggleTimer;$("#clock").onclick=toggleTimer;
@@ -337,7 +341,7 @@ addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;
   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();go(1);}else if(e.key==="ArrowLeft")go(-1);
   else if(e.key==="n"||e.key==="N")$("#nbtn").click();else if(e.key==="t"||e.key==="T")toggleTimer();
   else if(e.key==="b"||e.key==="B")$("#home").click();});
-function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`scale(${s})`;}
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);$("#stage").style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener("resize",fit);fit();
 render();
 }
