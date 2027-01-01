@@ -222,6 +222,11 @@ for (const h of ['handwriting', 'handwriting-stage-2']) {
             if (e.scrollHeight > e.clientHeight + 3 || e.scrollWidth > e.clientWidth + 3) bad.push(`${at} ${w}: ${e.className} is cut off by ${e.scrollHeight - e.clientHeight}, ${e.scrollWidth - e.clientWidth}`);
           });
           main.querySelectorAll('.lines svg').forEach((e) => { const r = e.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(); if (r.top < q.top - 1 || r.bottom > q.bottom + 1) bad.push(at + ': a practice line is cut off'); });
+          // rows of practice lines sit together like a book page: three more lines a row, so neighbours share one red line
+          main.querySelectorAll('.lines').forEach((e) => {
+            const s = e.querySelectorAll('svg'), red = s[0].querySelectorAll('line[stroke*=red]').length, base = s[0].querySelectorAll('line[stroke*=base]').length;
+            if (s.length !== 1 || red !== base + 1) bad.push(`${at}: practice rows do not share their red lines`);
+          });
           const box = main.getBoundingClientRect();
           main.querySelectorAll('.sheet, .cue, .can, .chk div, .btn').forEach((e) => { const r = e.getBoundingClientRect(); if (r.bottom > box.bottom + 2 || r.right > box.right + 2) bad.push(`${at}: ${e.className} runs off the board`); });
           if (main.innerText.trim().length < 15 || /undefined|NaN|\[object/.test(main.innerHTML + document.querySelector('#notes').innerHTML)) bad.push(at + ': empty or shows a code word');
