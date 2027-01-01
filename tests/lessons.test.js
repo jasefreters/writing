@@ -284,3 +284,45 @@ test('the writing bases have an All boards button that goes to the front page', 
     await page.close();
   }
 });
+
+for (const unit of ['unit-1', 'unit-1-stage-2']) {
+  test(`${unit}: Our groups keeps, moves and removes names, fits the board and stays out of a reset`, async () => {
+    const page = await open(unit);
+    const fits = () => page.evaluate(() => {
+      const st = document.querySelector('#stage').getBoundingClientRect();
+      return [...document.querySelectorAll('.grp *, .menu-foot *')].filter((e) => {
+        const b = e.getBoundingClientRect();
+        return b.width && (b.bottom > st.bottom + 2 || b.right > st.right + 2 || (/auto|hidden/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 3));
+      }).map((e) => e.className || e.id || e.tagName);
+    });
+    assert.deepStrictEqual(await fits(), []);
+    await page.click('#grpBtn');
+    await page.click('#grpEdit');
+    const add = async (names, g) => { await page.fill('#grpNew', names.join('\n')); await page.click(`[data-add="${g}"]`); };
+    await add(['Test One', '<b>Two</b>', 'Christopher'], 'dome');
+    await add(Array.from({ length: 12 }, (_, i) => 'Alexandria ' + i), 'surface');
+    await add(Array.from({ length: 15 }, (_, i) => 'Orbit ' + i), 'orbit');
+    assert.deepStrictEqual(await fits(), [], 'change groups, 30 names');
+    await page.click('.g-dome .names button >> nth=0');
+    await page.click('.here[data-to="orbit"]');
+    await page.click('.g-dome .names button >> nth=0');
+    await page.click('#grpDel');
+    await page.click('#grpDone');
+    assert.deepStrictEqual(await fits(), [], 'student view, 29 names');
+    const names = (g) => page.$$eval(`.g-${g} .names li`, (l) => l.map((e) => e.textContent));
+    assert.deepStrictEqual(await names('dome'), ['Christopher']);
+    assert.strictEqual((await names('orbit')).at(-1), 'Test One');
+    await page.click('#grpBack');
+    const other = unit === 'unit-1' ? 'wb2:t3' : 'wb:t3';
+    await page.evaluate((k) => { store.set('t3', 'this board'); localStorage.setItem(k, '"other board"'); }, other);
+    await page.click('#resetBtn'); await page.click('#resetBtn');
+    assert.deepStrictEqual(await page.evaluate((k) => [store.get('t3', null), localStorage.getItem(k)], other), [null, '"other board"'], 'a reset clears this board only');
+    await page.reload();
+    await page.click('#grpBtn');
+    assert.deepStrictEqual(await names('dome'), ['Christopher'], 'kept after a reset and a reload');
+    await page.keyboard.press('Escape');
+    assert.ok(await page.$('.menu'), 'Escape goes back to the base');
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}

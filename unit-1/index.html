@@ -206,6 +206,46 @@ textarea.ideas::placeholder{color:#a59b8a}
 .menu-foot .allboards:focus-visible{outline:4px solid #F2C230;outline-offset:3px}
 .menu-foot button{background:transparent;border:0;color:#7d87ad;font-weight:800;font-size:16px;text-decoration:underline}
 
+/* ---------- OUR GROUPS (opens from the base screen; names live in this browser only) ---------- */
+.menu-foot .grpbtn{display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:14px;padding:10px 20px;font-size:22px;font-weight:900;text-decoration:none;margin-right:18px}
+.menu-foot .grpbtn .route-mark{width:16px;height:16px}
+.grp{position:absolute;inset:0;padding:34px;display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+.grp .gh{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.grp .gh h1{font-family:var(--display);font-size:64px;line-height:1;color:var(--paper);margin:0}
+.grp .gh p{margin:8px 0 0;font-size:26px;font-weight:800;color:var(--apricot)}
+.grp .gb{display:flex;gap:12px;flex:none}
+.grp button.b{border:0;border-radius:14px;padding:13px 22px;font-size:21px;font-weight:900;background:#33406f;color:var(--paper)}
+.grp button.b.go{background:var(--teal);color:var(--night)}
+.grp button.b:disabled{opacity:.45;cursor:default}
+.grp .gcols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;min-height:0}
+.grp .gcol{background:var(--paper);color:var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.grp .gcol .gt{display:flex;align-items:center;gap:14px;padding:14px 22px;color:#fff;font-family:var(--display);font-size:38px;line-height:1.1}
+.grp .gcol .gt .route-mark{width:30px;height:30px;border:3px solid var(--paper)}
+.grp .g-dome .gt{background:var(--teal-ink)}.grp .g-surface .gt{background:var(--rust)}.grp .g-orbit .gt{background:#33406f}
+.grp .gcol .here{margin-left:auto;font-family:var(--body);font-size:19px;font-weight:900;border:0;border-radius:12px;padding:9px 16px;background:var(--yellow);color:var(--ink)}
+.grp .names{list-style:none;margin:0;padding:16px 22px;display:grid;grid-template-columns:1fr;align-content:start;gap:8px 14px;font-size:36px;font-weight:900;line-height:1.15;overflow:auto;min-height:0}
+.grp .names.two{grid-template-columns:1fr 1fr;font-size:28px}
+.grp .names.many{font-size:24px;gap:4px 14px}
+.grp .names li{overflow-wrap:anywhere;min-width:0}
+.grp .names button{width:100%;text-align:left;font:inherit;color:inherit;background:var(--paper-2);border:3px solid transparent;border-radius:12px;padding:5px 12px;overflow-wrap:anywhere}
+.grp .names button[aria-pressed="true"]{background:var(--yellow);border-color:var(--ink)}
+.grp.edit .names{font-size:26px;gap:8px 12px}
+.grp.edit .names.two{font-size:22px}
+.grp.edit .names.many{font-size:18px;gap:5px 10px}
+.grp.edit .names.many button{padding:2px 10px}
+.grp .none{font-size:22px;font-weight:700;color:var(--ink-soft)}
+.grp .gadd{background:#26325c;border-radius:18px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center}
+.grp .gadd label{grid-column:1/-1;font-size:20px;font-weight:800;color:var(--paper)}
+.grp .gadd textarea{width:100%;height:88px;resize:none;border:3px solid var(--line);border-radius:12px;background:#fffaf2;color:var(--ink);font:700 21px/1.3 var(--body);padding:8px 12px}
+.grp .gadd .to{display:flex;gap:10px}
+.grp .gadd .safe{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:17px;font-weight:700;color:#c9cfe6}
+.grp .gadd .safe button{background:transparent;border:0;color:#c9cfe6;font-weight:800;font-size:17px;text-decoration:underline}
+body.portrait .grp{display:flex;flex-direction:column;padding:8px 0 0}
+body.portrait .grp .gh,body.portrait .grp .gadd{display:flex;flex-direction:column;align-items:flex-start}
+body.portrait .grp .gcols{grid-template-columns:1fr}
+body.portrait .grp .gadd textarea{min-height:140px}
+body.portrait .menu-foot{flex-wrap:wrap;gap:14px}
+
 /* ---------- START screen ---------- */
 .start{position:absolute;inset:0;display:grid;grid-template-columns:1fr 520px;gap:28px}
 .start .main{padding:44px 50px;display:flex;flex-direction:column;gap:22px}
@@ -2099,19 +2139,59 @@ function renderMenu(){
       <div class="unit-head"><div><span class="eyebrow">Unit 1</span><h2>Nothing Like the Brochure</h2></div>
         <div class="li">${LI}<br><span class="small" style="color:#F2C230">Your mission: write <i>My First Shift at Waratah Base</i></span></div></div>
       <div class="weeks">${weeks}</div>
-      <div class="menu-foot"><a class="allboards" href="../">← All boards</a><span>Dome lights: ${lit} of 12</span><span><button id="menuMute"></button> · <button id="resetBtn">Reset this board</button></span></div>
+      <div class="menu-foot"><a class="allboards" href="../">← All boards</a><button class="grpbtn" id="grpBtn"><span class="route-mark rm-dome"></span><span class="route-mark rm-surface"></span><span class="route-mark rm-orbit"></span>Our groups</button><span>Dome lights: ${lit} of 12</span><span><button id="menuMute"></button> · <button id="resetBtn">Reset this board</button></span></div>
     </section></div>`;
   screen.querySelectorAll(".tile:not(.locked)").forEach(b=>b.addEventListener("click",()=>{ sfx("open"); openLesson(+b.dataset.lesson); }));
   const mm = $("#menuMute"); const setMM=()=>{ mm.textContent = muted() ? "Sound is off" : "Sound is on"; }; setMM();
   mm.addEventListener("click",()=>{ toggleMute(); setMM(); });
+  $("#grpBtn").addEventListener("click",()=>{ sfx("open"); renderGroups(); });
   $("#resetBtn").addEventListener("click", e=>{
     const b=e.currentTarget;
-    if(b.dataset.confirm){ try{ Object.keys(localStorage).filter(k=>k.startsWith("wb:") && k!=="wb:mute").forEach(k=>localStorage.removeItem(k)); }catch(err){} renderMenu(); }
+    if(b.dataset.confirm){ try{ Object.keys(localStorage).filter(k=>k.startsWith("wb:") && k!=="wb:mute" && k!=="wb:groups").forEach(k=>localStorage.removeItem(k)); }catch(err){} renderMenu(); }
     else { b.dataset.confirm="1"; b.textContent="Tap again to clear logged lessons and class writing"; setTimeout(()=>{ if(b.isConnected){b.textContent="Reset this board"; delete b.dataset.confirm;} },4000); }
   });
   view = {screen:"menu", lesson:null, step:0, sub:0};
 }
 function goBase(){ if(view.screen==="lesson") sfx("base"); renderMenu(); }
+
+/* ================= OUR GROUPS =================
+   Who is in which route group today. Students see names only; "Change groups" lets the teacher add, move and remove names.
+   Names are kept in this browser (store "groups") and are never part of this file or the website. */
+const GROUP_NAMES = {dome:"Dome", surface:"Surface", orbit:"Orbit"};
+function groupsNow(){ const g = store.get("groups", null) || {}; return {dome:g.dome||[], surface:g.surface||[], orbit:g.orbit||[]}; }
+function renderGroups(edit=false, picked=null, focus=null){
+  stopSpeech(); window.scrollTo(0,0);
+  const G = groupsNow(), keys = Object.keys(GROUP_NAMES), total = keys.reduce((n,k)=>n+G[k].length,0);
+  view = {screen:"groups", lesson:null, step:0, sub:0};
+  const mark = k=>`<span class="route-mark rm-${k}"></span>`;
+  const col = k=>{
+    const n = G[k].length, size = n>20 ? "two many" : n>(edit?6:9) ? "two" : "";
+    const names = G[k].map((s,i)=> edit ? `<li><button data-g="${k}" data-i="${i}" aria-pressed="${!!picked && picked.g===k && picked.i===i}">${esc(s)}</button></li>` : `<li>${esc(s)}</li>`).join("");
+    return `<section class="gcol g-${k}"><div class="gt">${mark(k)}<span>${GROUP_NAMES[k]}</span>${picked && picked.g!==k ? `<button class="here" data-to="${k}">Move here</button>` : ""}</div>
+      ${n ? `<ul class="names ${size}">${names}</ul>` : `<div class="names"><span class="none">${total||edit ? "No names yet" : ""}</span></div>`}</section>`; };
+  const who = picked ? esc(G[picked.g][picked.i]) : "";
+  const sub = edit ? (picked ? `Move ${who}: tap the new group.` : "Tap a name, then tap the new group.")
+    : total ? "Find your name. That is your group for today." : "Tap Change groups to add the class.";
+  screen.innerHTML = `<div class="grp fade${edit?" edit":""}">
+    <div class="gh"><div><h1>${edit?"Change groups":"Our groups"}</h1><p>${sub}</p></div>
+      <div class="gb">${edit ? `<button class="b" id="grpDel" ${picked?"":"disabled"}>Remove name</button><button class="b go" id="grpDone">Done</button>`
+        : `<button class="b" id="grpEdit">Change groups</button><button class="b go" id="grpBack">Back to base</button>`}</div></div>
+    <div class="gcols">${keys.map(col).join("")}</div>
+    ${edit ? `<div class="gadd"><label for="grpNew">Add names, one on each line. First names only.</label><textarea id="grpNew"></textarea>
+      <div class="to">${keys.map(k=>`<button class="b" data-add="${k}">Add to ${GROUP_NAMES[k]}</button>`).join("")}</div>
+      <div class="safe"><span>Names stay in this browser on this computer. They never go on the website.</span><button id="grpClear">Clear all names</button></div></div>` : ""}</div>`;
+  const on = (s,f)=>screen.querySelectorAll(s).forEach(b=>b.addEventListener("click",()=>f(b)));
+  on("#grpBack", goBaseFromGroups); on("#grpEdit", ()=>{ sfx("open"); renderGroups(true); }); on("#grpDone", ()=>{ sfx("open"); renderGroups(); });
+  on(".names button", b=>{ const p={g:b.dataset.g, i:+b.dataset.i}; const same = picked && picked.g===p.g && picked.i===p.i; renderGroups(true, same?null:p, same?null:`.names button[data-g="${p.g}"][data-i="${p.i}"]`); });
+  on(".here", b=>{ const s=G[picked.g].splice(picked.i,1)[0]; G[b.dataset.to].push(s); store.set("groups",G); sfx("next"); renderGroups(true); });
+  on("#grpDel", ()=>{ G[picked.g].splice(picked.i,1); store.set("groups",G); renderGroups(true); });
+  on("[data-add]", b=>{ const t=$("#grpNew"), list=t.value.split(/[\n,;]+/).map(s=>s.trim().slice(0,24)).filter(Boolean); if(!list.length){ t.focus(); return; }
+    G[b.dataset.add].push(...list); store.set("groups",G); sfx("next"); renderGroups(true); });
+  on("#grpClear", b=>{ if(b.dataset.confirm){ store.set("groups",{}); renderGroups(true); return; }
+    b.dataset.confirm="1"; b.textContent="Tap again to clear every name"; setTimeout(()=>{ if(b.isConnected){ b.textContent="Clear all names"; delete b.dataset.confirm; } },4000); });
+  if(focus){ const f=screen.querySelector(focus); if(f) f.focus({preventScroll:true}); }
+}
+function goBaseFromGroups(){ sfx("base"); renderMenu(); }
 
 /* ================= LESSON shell ================= */
 function openLesson(n){ view = {screen:"lesson", lesson:n, step:0, sub:0}; renderLesson(); }
