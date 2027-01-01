@@ -326,3 +326,85 @@ for (const unit of ['unit-1', 'unit-1-stage-2']) {
     await page.close();
   });
 }
+
+// The same for one year on its own, and every line of You do is set out in full.
+for (const [h, y] of [['handwriting-stage-2', 3], ['handwriting-stage-2', 4], ['handwriting', 5], ['handwriting', 6]]) {
+  test(`Year ${y} handwriting and typing: every press fits the board and shows only Year ${y}`, async () => {
+    const page = await open(h);
+    const other = 'Year ' + (y % 2 ? y + 1 : y - 1);
+    const bad = await page.evaluate(async ([y, other]) => {
+      const bad = [], later = (ms) => new Promise((r) => setTimeout(r, ms));
+      for (const id of ['1', '2', '3', '4', '5', '6', 't1', 't2', 't3']) {
+        location.hash = `y${y}-${id}`; await later(30);
+        if (scr.reduce((a, s) => a + s.m, 0) !== 15) bad.push(id + ': minutes do not add up to 15');
+        for (let n = 0; n < 60; n++) {
+          const at = `${id} ${scr[si].p} press ${pi}`, main = document.querySelector('main');
+          const fits = (w) => main.querySelectorAll('.sheet, .lines, .ido, .ti > div, .chk').forEach((e) => {
+            if (e.scrollHeight > e.clientHeight + 3 || e.scrollWidth > e.clientWidth + 3) bad.push(`${at} ${w}: ${e.className} is cut off by ${e.scrollHeight - e.clientHeight}, ${e.scrollWidth - e.clientWidth}`);
+          });
+          main.querySelectorAll('.lines svg').forEach((e) => { const r = e.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(); if (r.top < q.top - 1 || r.bottom > q.bottom + 1) bad.push(at + ': a practice line is cut off'); });
+          // rows of practice lines sit together like a book page: three more lines a row, so neighbours share one red line
+          main.querySelectorAll('.lines').forEach((e) => {
+            const s = e.querySelectorAll('svg'), red = s[0].querySelectorAll('line[stroke*=red]').length, base = s[0].querySelectorAll('line[stroke*=base]').length;
+            if (s.length !== 1 || red !== base + 1) bad.push(`${at}: practice rows do not share their red lines`);
+          });
+          const box = main.getBoundingClientRect();
+          main.querySelectorAll('.sheet, .cue, .can, .chk div, .btn').forEach((e) => { const r = e.getBoundingClientRect(); if (r.bottom > box.bottom + 2 || r.right > box.right + 2) bad.push(`${at}: ${e.className} runs off the board`); });
+          if (main.innerText.trim().length < 15 || /undefined|NaN|\[object/.test(main.innerHTML + document.querySelector('#notes').innerHTML)) bad.push(at + ': empty or shows a code word');
+          if ((stage.innerText + document.querySelector('#notes').textContent).includes(other)) bad.push(at + ': shows ' + other);
+          if (scr[si].t === 'you') {
+            const s = L.y[ONLY], made = [...main.querySelectorAll('.page svg')].map((e) => e.getAttribute('aria-label')).join(' ').split(/\s+/), n = (l) => l.s.split(/ +/).length, sum = (a) => a.reduce((t, l) => t + n(l), 0);
+            const want = /^Copy the row/.test(s.write) ? n(s.lines[0]) * (/joins twice/.test(s.write) ? 2 : 1) + sum(s.lines.slice(1)) * (/each word twice/.test(s.write) ? 2 : 1) : sum(s.lines) * (/twice/.test(s.write) ? 2 : 1);
+            if (made.length !== want) bad.push(`${at}: ${made.length} words set out, ${want} asked for`);
+            const p = main.querySelector('.page'); if (p.scrollHeight > p.clientHeight + 2) bad.push(at + ': the page is cut off');
+          }
+          fits('');
+          for (const b of [...main.querySelectorAll('.btn')]) { if (!b.isConnected) continue; b.click(); fits(b.textContent); if (b.dataset.h) b.click(); }
+          if (si === scr.length - 1 && pi === scr[si].n - 1) break;
+          go(1);
+        }
+        if (si !== scr.length - 1) bad.push(id + ': did not reach the end');
+      }
+      return bad;
+    }, [y, other]);
+    assert.deepStrictEqual(bad, []);
+    await page.route((u) => u.protocol === 'file:' && u.pathname.endsWith('/'), (r) => r.fulfill({ contentType: 'text/html', body: 'folder' }));
+    await page.keyboard.press('b'); // B goes back to the year's page
+    await page.waitForURL(`**/year-${y}/**`);
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}
+
+// Year pages: every link opens the right lesson, and the way back is that year's page.
+for (const y of [3, 4, 5, 6]) {
+  test(`year-${y}: every lesson opens and leads back`, async () => {
+    const page = await open('year-' + y);
+    const back = `/year-${y}/`;
+    const links = await page.$$eval('main a', (a) => a.map((e) => ({ href: e.getAttribute('href'), name: e.lastChild.textContent })));
+    assert.strictEqual(links.length, 24);
+    const go = async (href) => { // folders have no index page on disk, so add it
+      await page.goto('about:blank');
+      await page.goto(new URL(href.replace('/#', '/index.html#'), url('year-' + y)).href);
+    };
+    await page.route((u) => u.protocol === 'file:' && u.pathname.endsWith('/'), (r) => r.fulfill({ contentType: 'text/html', body: 'folder' }));
+    for (const { href, name } of links) {
+      await go(href);
+      if (href.includes('unit-1')) {
+        const st = await page.evaluate(() => ({ n: view.lesson, t: LESSONS[view.lesson].title }));
+        assert.ok(href.endsWith('-l' + st.n)); assert.strictEqual(st.t, name);
+        await page.evaluate(() => goBase());
+        assert.strictEqual(await page.locator('a.allboards').innerText(), '← Year ' + y);
+        await page.locator('a.allboards').click();
+      } else {
+        assert.ok((await page.locator('#stage').innerText()).length > 20, href);
+        if (href.includes('grammar')) assert.ok((await page.locator('#stage').innerText()).toLowerCase().includes(name.toLowerCase()), href + ' is not ' + name);
+        else if (/-t\d$/.test(href)) assert.strictEqual(await page.evaluate(() => L.title), name);
+        await page.evaluate(() => document.querySelector('#home').click());
+      }
+      await page.waitForURL((u) => u.pathname.endsWith(back), { timeout: 5000 });
+    }
+    assert.deepStrictEqual(page.errors, []);
+    await page.close();
+  });
+}
