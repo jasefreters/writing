@@ -1,6 +1,6 @@
 # Red Planet Juniors writing boards: guidance for changes
 
-Interactive boards for a Stage 3 writing program (multi-age Year 5/6), plus a Stage 2 version. Static pages on GitHub Pages (`main`, root). Each board is one HTML file: `unit-1/` (12 lessons, art and audio), `unit-1-stage-2/` (same story, Stage 2 skills, uses the art and audio from `unit-1/`), `grammar/g1` to `g3` (weekly grammar and punctuation lessons), `handwriting/` and `handwriting-stage-2/` (six 15-minute handwriting lessons and three typing sessions each, one HTML file per stage; the letter shapes come from the Edu NSW ACT fonts, so no font is loaded).
+Interactive boards for a Stage 3 writing program (multi-age Year 5/6), plus a Stage 2 version. Static pages on GitHub Pages (`main`, root). Each board is one HTML file: `unit-1/` (12 lessons, art and audio), `unit-1-stage-2/` (same story, Stage 2 skills, uses the art and audio from `unit-1/`), `grammar/g1` to `g3` (weekly grammar and punctuation lessons), `handwriting/` and `handwriting-stage-2/` (six 15-minute handwriting lessons and three typing sessions each, one HTML file per stage; the letter shapes come from the Edu NSW ACT fonts, so no font is loaded; the source is in the project files, and `ONLY` in the page shows one year on its own).
 
 - **Ask first.** Anything that changes how the site looks or works is shown to Jason as a plain before-and-after, and waits for a yes. Tests, notes and fixes nobody sees can go ahead.
 - Australian spelling. Plain words, no Oxford comma.

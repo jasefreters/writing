@@ -202,6 +202,8 @@ textarea.ideas::placeholder{color:#a59b8a}
 .tile.done .st{color:var(--night)}
 .tile.vote{outline:3px dashed var(--apricot);outline-offset:-3px}
 .menu-foot{display:flex;justify-content:space-between;align-items:center;color:#7d87ad;font-weight:700;font-size:16px}
+.menu-foot .allboards{background:#2FA4A0;color:#fff;font-weight:900;font-size:19px;text-decoration:none;border-radius:12px;padding:9px 18px}
+.menu-foot .allboards:focus-visible{outline:4px solid #F2C230;outline-offset:3px}
 .menu-foot button{background:transparent;border:0;color:#7d87ad;font-weight:800;font-size:16px;text-decoration:underline}
 
 /* ---------- START screen ---------- */
@@ -2097,7 +2099,7 @@ function renderMenu(){
       <div class="unit-head"><div><span class="eyebrow">Unit 1</span><h2>Nothing Like the Brochure</h2></div>
         <div class="li">${LI}<br><span class="small" style="color:#F2C230">Your mission: write <i>My First Shift at Waratah Base</i></span></div></div>
       <div class="weeks">${weeks}</div>
-      <div class="menu-foot"><span>Dome lights: ${lit} of 12</span><span><button id="menuMute"></button> · <button id="resetBtn">Reset this board</button></span></div>
+      <div class="menu-foot"><a class="allboards" href="../">← All boards</a><span>Dome lights: ${lit} of 12</span><span><button id="menuMute"></button> · <button id="resetBtn">Reset this board</button></span></div>
     </section></div>`;
   screen.querySelectorAll(".tile:not(.locked)").forEach(b=>b.addEventListener("click",()=>{ sfx("open"); openLesson(+b.dataset.lesson); }));
   const mm = $("#menuMute"); const setMM=()=>{ mm.textContent = muted() ? "Sound is off" : "Sound is on"; }; setMM();

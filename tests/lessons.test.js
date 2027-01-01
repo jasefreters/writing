@@ -242,14 +242,40 @@ for (const h of ['handwriting', 'handwriting-stage-2']) {
     const inked = () => page.evaluate(() => { const c = document.querySelector('.we canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v); });
     await page.mouse.move(box.x + 60, box.y + 60); await page.mouse.down(); await page.mouse.move(box.x + 160, box.y + 160); await page.mouse.up();
     assert.strictEqual(await inked(), true);
+    // Undo takes back the last line only
+    await page.mouse.move(box.x + 260, box.y + 60); await page.mouse.down(); await page.mouse.move(box.x + 300, box.y + 120); await page.mouse.up();
+    await page.locator('.we [data-a=undo]').first().click();
+    assert.strictEqual(await inked(), true);
+    await page.locator('.we [data-a=undo]').first().click();
+    assert.strictEqual(await inked(), false);
+    await page.mouse.move(box.x + 60, box.y + 60); await page.mouse.down(); await page.mouse.move(box.x + 160, box.y + 160); await page.mouse.up();
     await page.locator('.we [data-a=clear]').first().click();
     assert.strictEqual(await inked(), false);
+    // every month and day of the year can be written as a long date, and letters are written by a pencil or pen
+    const gone = await page.evaluate(() => { const bad = []; for (let i = 0; i < 366; i++) for (const f in D.date) { const t = longDate(f, new Date(2028, 0, 1 + i)); if (t.g.length < 15 || t.g.some(([k]) => !D.glyphs[k]) || !(t.w > 300)) bad.push(f + i); } return bad; });
+    assert.deepStrictEqual(gone, []);
+    await page.evaluate(() => { while (scr[si].t !== 'ido') go(-1); });
+    await page.locator('.tool').first().waitFor({ state: 'attached' });
+    await page.locator('.tool').first().waitFor({ state: 'detached', timeout: 20000 });
+    await page.evaluate(() => { while (scr[si].t !== 'we') go(1); });
     // the timer counts down, and B goes back to the base
     await page.keyboard.press('t'); await page.waitForTimeout(1300);
-    assert.match(await page.locator('#clock').innerText(), /^3:5/);
+    assert.match(await page.locator('#clock').innerText(), /^2:5/);
     await page.keyboard.press('b');
     await page.locator('a.tile').first().waitFor();
     assert.deepStrictEqual(page.errors, []);
     await page.close();
   });
 }
+
+test('the writing bases have an All boards button that goes to the front page', async () => {
+  for (const unit of ['unit-1', 'unit-1-stage-2']) {
+    const page = await open(unit);
+    const b = page.locator('#screen a.allboards');
+    assert.strictEqual(await b.innerText(), '← All boards');
+    const fits = await page.evaluate(() => { const f = document.querySelector('.menu-foot'), r = f.getBoundingClientRect(), m = document.querySelector('.menu').getBoundingClientRect(); return r.bottom <= m.bottom + 1; });
+    assert.ok(fits, unit + ': the button runs off the menu');
+    assert.strictEqual(new URL(await b.evaluate((e) => e.href)).pathname, path.join(__dirname, '..') + '/');
+    await page.close();
+  }
+});
