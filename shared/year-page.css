@@ -18,3 +18,4 @@ footer a{color:#fff;font-weight:900;background:var(--teal);border-radius:12px;pa
 @media(max-width:800px){main{grid-template-columns:1fr}}
 .box a.base{justify-content:space-between;min-height:76px;font-size:clamp(21px,1.6vw,26px);font-weight:900}.base span{font-size:.72em;font-weight:800;color:var(--soft)}
 footer a.in{background:none;padding:11px 4px;text-decoration:underline}
+.m{grid-column:1/-1;margin:0}.m h3{background:#2449D8}.m div{display:flex;flex-wrap:wrap}.m a{flex:1 1 260px}.m a+a{border-left:1px solid #ddd5c6}

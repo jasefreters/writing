@@ -383,13 +383,15 @@ for (const y of ['Year 3', 'Year 4', 'Stage 2', 'Year 5', 'Year 6', 'Stage 3']) 
     const page = await open(dir);
     const back = `/${dir}/`;
     const links = await page.$$eval('main a', (a) => a.map((e) => ({ href: e.getAttribute('href'), name: e.lastChild.textContent })));
-    assert.strictEqual(links.length, 15);
+    const maths = links.filter((l) => l.href.includes('/mathswarmup/')).map((l) => l.href.split('#')[1]); // its own site, so only the address is checked
+    assert.deepStrictEqual(maths, { 'Stage 2': ['s2-3', 's2-4'], 'Stage 3': ['s3-5', 's3-6'] }[y] || ['y' + y.slice(-1)]);
+    assert.strictEqual(links.length, 15 + maths.length);
     const go = async (href) => { // folders have no index page on disk, so add it
       await page.goto('about:blank');
       await page.goto(new URL(href.replace('/#', '/index.html#'), url(dir)).href);
     };
     await page.route((u) => u.protocol === 'file:' && u.pathname.endsWith('/'), (r) => r.fulfill({ contentType: 'text/html', body: 'folder' }));
-    for (const { href, name } of links) {
+    for (const { href, name } of links.slice(maths.length)) {
       await go(href);
       if (href.includes('unit-1')) {
         assert.strictEqual(await page.evaluate(() => view.screen), 'menu');

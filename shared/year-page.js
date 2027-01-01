@@ -17,7 +17,11 @@ const HAND = {
 const write = '../unit-1' + (S2 ? '-stage-2' : '') + '/', gram = '../grammar' + (S2 ? '-stage-2' : '') + '/', hand = '../handwriting' + (S2 ? '-stage-2' : '') + '/';
 const row = (href, n, t) => `<a href="${href}"><b>${n}</b>${t}</a>`;
 const box = (c, t, rows) => `<section class="box ${c}"><h3>${t}</h3>${rows.join('')}</section>`;
-document.querySelector('main').innerHTML = [0, 1, 2].map(w => `<div><h2>Week ${w + 1}</h2>` +
+// The Daily Dash is its own site (jasefreters/mathswarmup). Every day, so it sits above the weeks. It opens on the year after the #.
+const DASH = 'https://jasefreters.github.io/mathswarmup/';
+const maths = `<section class="box m"><h3>Maths warm-up, every day</h3><div>` + (STAGE ? (S2 ? [3, 4] : [5, 6]).map(y => `<a class="base" href="${DASH}#${FROM}-${y}">Year ${y}<span>The Daily Dash</span></a>`).join('')
+  : `<a class="base" href="${DASH}#${FROM}">The Daily Dash<span>Five questions a day</span></a>`) + '</div></section>';
+document.querySelector('main').innerHTML = maths + [0, 1, 2].map(w => `<div><h2>Week ${w + 1}</h2>` +
   box('g', 'Grammar, before writing', [row(`${gram}g${w + 1}/#${FROM}`, 'G' + (w + 1), GRAMMAR[w])]) +
   box('w', 'Writing', [`<a class="base" href="${write}#${FROM}">Waratah Base<span>Lessons ${w * 4 + 1} to ${w * 4 + 4}</span></a>`]) +
   box('h', (STAGE ? 'Handwriting and typing' : `Year ${YEAR} handwriting and typing`), [1, 2].map(i => w * 2 + i).map(n => row(`${hand}#${HASH}${n}`, 'H' + n, HAND[n - 1])).concat(row(`${hand}#${HASH}t${w + 1}`, 'T' + (w + 1), TYPING[w]))) +
