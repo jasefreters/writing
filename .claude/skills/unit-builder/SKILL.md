@@ -26,7 +26,7 @@ Warm-up "8 words that…" (2 to 4 min) · story moment, different every lesson �
 - A writing unit (EN3-CWT-01) of three weeks that ends in something assessable. Reading, spelling and handwriting are taught elsewhere; grammar is one lesson a week, just before the writing lesson that needs it.
 - One text for everyone. No levelled reads and one model answer (Orbit level).
 - **Together is the whole-class "we do". Nobody copies it.**
-- Three route groups work at the same time: Dome, Surface, Orbit. The teacher places students and moves them; students don't choose. Every group gets guided time.
+- Three route groups work at the same time: Dome, Surface, Orbit. The teacher places students, looks at their writing after every lesson and moves them for the next one (the board's Our groups screen shows the names, saved in that browser only); students don't choose. Every group gets guided time.
 - Dome tasks suit a Kindergarten-level writer: plain words, a frame and an example per sentence, and drawing. A frame has exactly as many sentences as the task asks for.
 - One learning intention per unit ("I am learning to…"), three success criteria a lesson ("I can…"), 12 words or fewer each.
 - Student pages have no grammar-program labels, no spoilers, no teacher talk, and never the words support, core or stretch.
