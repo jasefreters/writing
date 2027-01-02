@@ -19,7 +19,13 @@ Unit 1 took two weeks, and about a third of that was rework from building ahead 
 
 ## Lesson flow (45 minutes, warm-up included)
 
-Warm-up "8 words that…" (2 to 4 min) · story moment, different every lesson · writer's move with a one-sentence weak and strong example · First lines (3 min) · Watch it built · Together (5 to 12 min) · Your turn (10 min; 22 for finish-and-publish lessons) · check and log with a character line.
+Warm-up "8 words that…" (3 to 4 min; 4 words when it is 2 min, Dome draws or writes 2) · story moment, different every lesson · writer's move with a one-sentence weak and strong example · First lines (3 min) · Watch it built · Together (5 to 12 min) · Your turn (10 min; 13 for long drafting lessons such as 8 and 9, with Together at 9; 22 for finish-and-publish lessons) · check and log with a character line.
+
+Checked as four kinds of student (January 2027), so keep these in every new lesson:
+- Every Dome word bank fits its sentence frame as written ("a robot", "some food"). Read each word in the gap aloud.
+- The notes give a "Running late? Cut this first" line, a line for students who were away, the first minute for reading Dome's steps aloud, and three key pictures for EAL/D before a long listen.
+- The page a task points to has room for it. Good copies go in the Draft Writing book.
+- The full edit comes the lesson before the good copy, with a 10-minute finishing slot after it. Broadcasts run in crews of three with one star and one wish.
 
 ## Rules
 
